@@ -8,14 +8,9 @@
   >
     <header class="the-sub-header" :class="{ 'is-hidden': !showSubHeader }" data-v-26cc3512 data-v-20d2d4d9>
       <div class="the-sub-header__content container" data-v-20d2d4d9>
-        <a href="/" class="the-sub-header__back" data-v-20d2d4d9 @click.prevent="closeToHome">{{ t("case.files") }}</a>
         <a class="the-sub-header__title logo" href="#hero" data-v-20d2d4d9 @click.prevent="scrollToTop">
           {{ caseObj.name }}
         </a>
-        <div class="the-sub-header__controls" data-v-20d2d4d9>
-          <NuxtLink :to="`/cases/${prevSlug}`" title="Previous" style="color:#fff;text-decoration:none;opacity:.75;font-size:1.1rem;" data-v-20d2d4d9>←</NuxtLink>
-          <NuxtLink :to="`/cases/${nextCase.slug}`" title="Next" style="color:#fff;text-decoration:none;opacity:.75;font-size:1.1rem;" data-v-20d2d4d9>→</NuxtLink>
-        </div>
       </div>
     </header>
 
