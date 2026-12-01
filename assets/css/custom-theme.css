@@ -1,0 +1,415 @@
+/* ==========================================================================
+   CUSTOM THEME & EASY OVERRIDES
+   Edit bagian ini jika ingin mengubah warna global, font, atau animasi!
+   ========================================================================== */
+
+:root {
+  /* Warna dasar website — ubah sesuai selera */
+  --custom-page-bg: #191919;
+  --custom-text-light: #ffffff;
+  --custom-text-dark: #191919;
+}
+
+/* Smooth fade-in on initial load & route switch */
+.__app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Remove debug blue pseudo-element below __app if visible */
+.__app:after {
+  display: none !important;
+}
+
+/* Custom editable header logo matching Founders Grotesk condensed style */
+.the-header__logo-text {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.85rem;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-light, #fdfaf7);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(2px);
+}
+
+/* Header EN / DE Language Switcher (left of About) */
+.the-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(253, 250, 247, 0.5);
+}
+.lang-switcher__btn {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.2rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.lang-switcher__btn:hover {
+  color: #fdfaf7;
+}
+.lang-switcher__btn.is-active {
+  color: #fdfaf7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lang-switcher__sep {
+  opacity: 0.35;
+  user-select: none;
+}
+@media only screen and (max-width: 480px) {
+  .the-nav {
+    gap: 0.75rem;
+  }
+  .lang-switcher {
+    font-size: 0.72rem;
+  }
+}
+
+/* Home entrance animations */
+@keyframes mosbyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mosbyStackRise {
+  from {
+    opacity: 0;
+    transform: translateY(10vh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-home.is-entering .section-hero__title {
+  animation: mosbyFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-home.is-entering .section-hero__desc {
+  animation: mosbyFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.page-home.is-entering .stack {
+  animation: mosbyStackRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* About entrance animation */
+.page-about.is-entering .page-about__inner {
+  animation: mosbyFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Case Hero split-character reveal + 3D folder entrance */
+.case-hero-title .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-60%);
+  animation: mosbyCharIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms) forwards;
+}
+
+@keyframes mosbyCharIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mosbyFolderRise {
+  from {
+    transform: translateY(26vh);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mosbyFolderCoverOpen {
+  from {
+    transform: rotateY(-12deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes mosbySheetRise {
+  from {
+    transform: translateY(8rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.page-case.is-entering .case-folder {
+  animation: mosbyFolderRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-case.is-entering .case-folder__cover {
+  animation: mosbyFolderCoverOpen 1.15s cubic-bezier(0.33, 1, 0.68, 1) 0.1s both;
+}
+
+.page-case.is-entering .case-folder-sheet {
+  animation: mosbySheetRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Smooth overscroll lift on case content */
+.page-case__content {
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  width: 100%;
+}
+
+/* CaseNextWidget link reset */
+.case-next-widget {
+  text-decoration: none;
+}
+
+.case-next-folder {
+  text-decoration: none;
+}
+
+/* Interactive cursor hints */
+.stack-page {
+  cursor: pointer;
+}
+
+.content-photo[data-has-popup="true"],
+.content-stack,
+.content-video,
+.content-film-reel,
+.content-pdf {
+  cursor: pointer;
+}
+
+.draggable-item {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.draggable-item.is-dragging {
+  cursor: grabbing !important;
+  z-index: 999 !important;
+}
+
+/* Subtle hover lift on interactive photos and film reel */
+.content-film-reel .content-film-reel__image {
+  transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.content-film-reel:hover .content-film-reel__image {
+  transform: rotate(35deg) scale(1.03);
+}
+
+/* Interactive stacked photo deck */
+.content-stack__inner .content-photo {
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.35s ease;
+}
+
+/* About gallery smooth stacking & active slide */
+.about-gallery__images {
+  cursor: pointer;
+}
+.about-gallery__images img {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Audio player waveform bar */
+.audio-player__waves {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2rem;
+  flex: 1;
+}
+.audio-player__bar {
+  flex: 1;
+  background: currentColor;
+  opacity: 0.28;
+  border-radius: 2px;
+  transition: opacity 0.15s ease;
+}
+.audio-player__bar.is-played {
+  opacity: 1;
+}
+
+/* Lightbox Popup Modal */
+.mosby-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.mosby-popup.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mosby-popup__bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.88);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.mosby-popup__close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 2010;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(25, 25, 25, 0.85);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mosby-popup__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.06);
+}
+.mosby-popup__main {
+  position: relative;
+  z-index: 2005;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  max-width: min(92vw, 1300px);
+  max-height: 86vh;
+  padding: 1.5rem;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.mosby-popup.is-open .mosby-popup__main {
+  transform: translateY(0) scale(1);
+}
+.mosby-popup__view {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 82vh;
+}
+.mosby-popup__view img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.mosby-popup__view iframe {
+  width: min(76vw, 960px);
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.mosby-popup__sidebar {
+  width: 22rem;
+  max-width: 100%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: Signifier, serif;
+}
+.mosby-popup__sidebar-desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+.mosby-popup__sidebar-source {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 0.75rem;
+}
+.mosby-popup__sidebar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+@media only screen and (max-width: 900px) {
+  .mosby-popup__main {
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow-y: auto;
+  }
+  .mosby-popup__sidebar {
+    width: 100%;
+  }
+  .mosby-popup__view iframe {
+    width: 90vw;
+  }
+}
+
+/* Sub-header nav controls on case page */
+.the-sub-header__controls {
+  position: absolute;
+  right: var(--container-offset, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.the-sub-header__back {
+  position: absolute;
+  left: var(--container-offset, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-family: Signifier, serif;
+  font-size: 0.95rem;
+  opacity: 0.75;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: opacity 0.2s ease;
+}
+.the-sub-header__back:hover {
+  opacity: 1;
+}
