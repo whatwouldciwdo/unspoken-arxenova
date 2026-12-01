@@ -18,7 +18,6 @@ function saveCache(map: Record<string, string>) {
 }
 
 async function translateSingle(text: string, target = "de"): Promise<string> {
-  // Preserve HTML tags by splitting on tags and translating text segments
   const parts = text.split(/(<[^>]+>)/g);
   const out: string[] = [];
   for (const part of parts) {

@@ -180,8 +180,6 @@ function resetHover() {
   unfoldedGroup.value = -1;
 }
 
-// Exact 1:1 FolderOpenLeave (Dct in DwAQhwlc.js):
-// Drops all other folder groups & fades hero out, leaving only the selected folder ready to rotate upright!
 function openFolder(slug: string, gIdx: number, pIdx: number) {
   if (isOpening) return;
   isOpening = true;
@@ -245,8 +243,6 @@ onMounted(() => {
   }
 
   if (mode === "folder-close") {
-    // Exact 1:1 FolderCloseEnter (zct in DwAQhwlc.js):
-    // Closed group is ALREADY at yPercent: 0, opacity: 1 from Frame 0 — ZERO BLINK!
     const tl = $gsap.timeline({
       defaults: { duration: 0.75, ease: "power2.out" },
       onComplete: () => {
@@ -268,7 +264,6 @@ onMounted(() => {
     if (coverDescs?.length) tl.from(coverDescs, { opacity: 0, duration: 0.45, clearProps: "opacity" }, 0.9);
   } else {
     initialFolderClose.value = false;
-    // Exact 1:1 Initial Refresh / Home Load animation (Ge in CVQ6qitU.js)
     const tl = $gsap.timeline({ defaults: { ease: "power4.out" } });
     if (stackRef.value) {
       tl.fromTo(stackRef.value, { yPercent: -50 }, { yPercent: 0, clearProps: "transform" }, 0);

@@ -1,7 +1,3 @@
-// ============================================================================
-// KONFIGURASI UTAMA WEBSITE (MUDAH DIEDIT)
-// Ubah judul, menu navigasi, teks hero, footer, atau kelompok folder di sini.
-// ============================================================================
 
 export const SITE_CONFIG = {
   "seo": {

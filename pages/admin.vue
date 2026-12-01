@@ -1,6 +1,5 @@
 <template>
   <div class="admin-wrap">
-    <!-- LOGIN SCREEN -->
     <div v-if="!authenticated" class="admin-login">
       <div class="admin-card">
         <p class="admin-eyebrow">ARCHIVE CMS</p>
@@ -23,7 +22,6 @@
       </div>
     </div>
 
-    <!-- DASHBOARD -->
     <div v-else class="admin-shell">
       <header class="admin-topbar">
         <div class="admin-topbar__left">
@@ -42,7 +40,6 @@
         <button :class="{ active: tab === 'about' }" @click="tab = 'about'">About page</button>
       </nav>
 
-      <!-- TAB 1: FOLDER CERITA -->
       <section v-if="tab === 'cases' && db" class="admin-grid">
         <aside class="admin-sidebar">
           <button type="button" class="admin-btn admin-btn--primary" style="width:100%;margin-bottom:1rem;" @click="createNewFolder">
@@ -257,7 +254,6 @@
         </div>
       </section>
 
-      <!-- TAB 2: HOME & KATEGORI -->
       <section v-if="tab === 'home' && db" class="admin-editor" style="max-width:900px;margin:0 auto;">
         <div class="editor-head">
           <h2>Home & folder settings</h2>
@@ -307,7 +303,6 @@
         </div>
       </section>
 
-      <!-- TAB 3: ABOUT -->
       <section v-if="tab === 'about' && db" class="admin-editor" style="max-width:900px;margin:0 auto;">
         <div class="editor-head">
           <h2>About page</h2>

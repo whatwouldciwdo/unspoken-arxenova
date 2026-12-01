@@ -1,6 +1,3 @@
-// ============================================================================
-// ABOUT PAGE RENDERER & INTERACTIVE GALLERY (EXACT 1:1 MARKUP)
-// ============================================================================
 
 import { escapeHtml, CLOSE_SVG } from "./helpers.js";
 import { ABOUT_SIGNATURE_HTML } from "./svg-assets.js";

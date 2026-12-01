@@ -43,7 +43,6 @@
               xmlns="http://www.w3.org/2000/svg"
               aria-label="Muciw signature"
             >
-              <!-- Continuous cursive handwritten stroke: M - u - c - i - w -->
               <path
                 class="sig-stroke sig-main"
                 d="M 28 96 C 34 62, 46 22, 54 18 C 58 16, 56 68, 60 72 C 66 76, 86 20, 96 18 C 103 17, 94 86, 104 90 C 114 94, 128 56, 132 52 C 130 74, 132 90, 142 90 C 152 90, 164 62, 168 54 C 166 76, 170 90, 182 88 C 194 86, 204 54, 218 52 C 225 51, 228 56, 224 60 C 214 54, 198 62, 198 78 C 198 92, 214 92, 228 80 C 238 71, 246 58, 248 54 C 245 74, 248 89, 258 88 C 268 87, 278 62, 284 54 C 281 75, 285 89, 296 88 C 306 87, 316 64, 322 56 C 320 76, 326 90, 338 86 C 350 82, 362 60, 360 48 C 358 40, 348 48, 356 56 C 366 64, 386 56, 398 46"
@@ -52,7 +51,6 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
-              <!-- Dot on 'i' -->
               <path
                 class="sig-stroke sig-dot"
                 d="M 252 34 C 254 31, 257 32, 255 36"
@@ -60,7 +58,6 @@
                 stroke-width="4.2"
                 stroke-linecap="round"
               />
-              <!-- Signature underline flourish -->
               <path
                 class="sig-stroke sig-flourish"
                 d="M 52 112 C 138 100, 265 96, 382 104 C 352 110, 290 116, 246 120"
@@ -119,7 +116,6 @@ function stripOuterP(html = "") {
   return html.replace(/^<p>/i, "").replace(/<\/p>$/i, "").trim();
 }
 
-// 1:1 About Leave animation (WR in DwAQhwlc.js) -> returns to previous Case page or Home!
 function closeAbout() {
   if (isClosing) return;
   isClosing = true;
@@ -156,7 +152,6 @@ onMounted(() => {
   window.scrollTo(0, 0);
   $lenis?.scrollTo?.(0, { immediate: true, force: true });
 
-  // 1:1 About Enter animation (KE in DwAQhwlc.js: duration 1s, power3.out)
   if ($gsap) {
     $lenis?.stop?.();
     const tl = $gsap.timeline({
@@ -174,7 +169,6 @@ onMounted(() => {
     tl.from(".about-gallery__images", { yPercent: -100, clearProps: "yPercent" }, 0);
     tl.from([".page-about__title", ".page-about__desc"], { opacity: 0, clearProps: "opacity" }, 0.3);
 
-    // Live handwritten pen-signing animation for "Muciw" when scrolled into view!
     if (sigWrapRef.value) {
       const paths = sigWrapRef.value.querySelectorAll<SVGPathElement>(".sig-stroke");
       paths.forEach((p) => {

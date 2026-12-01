@@ -1,8 +1,3 @@
-// ============================================================================
-// DATA 8 FOLDER ARSITEK / CASE STUDIES (MUDAH DIEDIT)
-// Ubah nama, warna folder, bio, foto, catatan (note), video, audio, atau
-// tambahkan folder baru dengan format yang sama di bawah ini!
-// ============================================================================
 
 export const CASES_DATA = {
   "frank-lloyd-wright": {

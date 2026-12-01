@@ -1,5 +1,4 @@
 <template>
-  <!-- content-note -->
   <div
     v-if="item.type === 'content-note'"
     ref="elRef"
@@ -23,7 +22,6 @@
     </div>
   </div>
 
-  <!-- content-photo -->
   <div
     v-else-if="item.type === 'content-photo'"
     ref="elRef"
@@ -57,7 +55,6 @@
     <img v-if="item.imageMask" class="mask" :src="item.imageMask" alt="" loading="lazy" data-v-474a7d3b />
   </div>
 
-  <!-- content-stack -->
   <div
     v-else-if="item.type === 'content-stack'"
     ref="elRef"
@@ -94,7 +91,6 @@
     </div>
   </div>
 
-  <!-- content-video -->
   <div
     v-else-if="item.type === 'content-video'"
     ref="elRef"
@@ -127,7 +123,6 @@
     </div>
   </div>
 
-  <!-- content-film-reel -->
   <div
     v-else-if="item.type === 'content-film-reel'"
     ref="elRef"
@@ -142,7 +137,6 @@
     <img class="content-film-reel__shadow" src="/images/avif/film_reel_shadow.avif" alt="" data-v-81295a53 />
   </div>
 
-  <!-- content-pdf -->
   <div
     v-else-if="item.type === 'content-pdf'"
     ref="elRef"
@@ -165,7 +159,6 @@
     <img :src="item.image" :alt="item.source || 'Document'" loading="lazy" data-v-23fce06f />
   </div>
 
-  <!-- content-audio -->
   <div
     v-else-if="item.type === 'content-audio'"
     ref="elRef"
@@ -212,12 +205,10 @@
     <div class="note-overlay" data-v-5f0098f2 />
   </div>
 
-  <!-- content-ruler -->
   <div v-else-if="item.type === 'content-ruler'" class="content-ruler" v-bind="parentScopeAttr" data-v-fe309eb4>
     <img class="content-ruler__image" src="/images/avif/ruler.avif" alt="Ruler" data-v-fe309eb4 />
   </div>
 
-  <!-- content-paperclip -->
   <div
     v-else-if="item.type === 'content-paperclip'"
     class="content-paperclip"
@@ -306,7 +297,6 @@ function onPdfClick() {
   });
 }
 
-// Audio player logic
 const isPlaying = ref(false);
 const currentTime = ref(0);
 const duration = ref(0);
@@ -345,7 +335,6 @@ function seekAudio(e: MouseEvent) {
   audio.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * audio.duration;
 }
 
-// Pointer drag-and-drop for draggable items
 onMounted(() => {
   const el = elRef.value;
   if (!el || !props.item.draggable) return;

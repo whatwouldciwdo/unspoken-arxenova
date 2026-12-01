@@ -1,27 +1,19 @@
-/* ==========================================================================
-   CUSTOM THEME & EASY OVERRIDES
-   Edit bagian ini jika ingin mengubah warna global, font, atau animasi!
-   ========================================================================== */
 
 :root {
-  /* Warna dasar website — ubah sesuai selera */
   --custom-page-bg: #191919;
   --custom-text-light: #ffffff;
   --custom-text-dark: #191919;
 }
 
-/* Smooth fade-in on initial load & route switch */
 .__app {
   min-height: 100vh;
   width: 100%;
 }
 
-/* Remove debug blue pseudo-element below __app if visible */
 .__app:after {
   display: none !important;
 }
 
-/* ---- Page Transition Animations (1:1 Mosby's Files feel) ---- */
 .__page {
   transition: opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1), transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
   will-change: opacity, transform;
@@ -33,7 +25,6 @@
   pointer-events: none;
 }
 
-/* Home entrance animations */
 @keyframes mosbyFadeUp {
   from {
     opacity: 0;
@@ -66,12 +57,10 @@
   animation: mosbyStackRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-/* About entrance animation */
 .page-about.is-entering .page-about__inner {
   animation: mosbyFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Case Hero split-character reveal + 3D folder entrance */
 .case-hero-title .char {
   display: inline-block;
   opacity: 0;
@@ -129,13 +118,11 @@
   animation: mosbySheetRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
-/* Smooth overscroll lift on case content */
 .page-case__content {
   transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
   width: 100%;
 }
 
-/* CaseNextWidget link reset */
 .case-next-widget {
   text-decoration: none;
 }
@@ -144,7 +131,6 @@
   text-decoration: none;
 }
 
-/* Interactive cursor hints */
 .stack-page {
   cursor: pointer;
 }
@@ -168,7 +154,6 @@
   z-index: 999 !important;
 }
 
-/* Subtle hover lift on interactive photos and film reel */
 .content-film-reel .content-film-reel__image {
   transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
 }
@@ -176,12 +161,10 @@
   transform: rotate(35deg) scale(1.03);
 }
 
-/* Interactive stacked photo deck */
 .content-stack__inner .content-photo {
   transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.35s ease;
 }
 
-/* About gallery smooth stacking & active slide */
 .about-gallery__images {
   cursor: pointer;
 }
@@ -189,7 +172,6 @@
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-/* Audio player waveform bar */
 .audio-player__waves {
   cursor: pointer;
   position: relative;
@@ -210,7 +192,6 @@
   opacity: 1;
 }
 
-/* Lightbox Popup Modal */
 .mosby-popup {
   position: fixed;
   inset: 0;
@@ -337,7 +318,6 @@
   }
 }
 
-/* Sub-header nav controls on case page */
 .the-sub-header__controls {
   position: absolute;
   right: var(--container-offset, 2rem);

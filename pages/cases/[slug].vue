@@ -326,8 +326,6 @@ function closeToHome() {
   });
 }
 
-// Exact 1:1 PageTurnLeave (Pct in DwAQhwlc.js):
-// Closes the 3D folder cover first, then swaps to the sibling tab and opens its cover!
 function triggerPageTurn(targetSlug: string) {
   if (isLeavingNext.value || !targetSlug || targetSlug === caseObj.value?.slug) return;
   isLeavingNext.value = true;
@@ -358,7 +356,6 @@ function triggerPageTurn(targetSlug: string) {
   tl.fromTo(".case-folder__cover__front__shadow", { opacity: 0 }, { opacity: 1 }, 0.15);
 }
 
-// 1:1 FolderNextLeave animation (exact match to jct in DwAQhwlc.js)
 function triggerFolderNext() {
   if (isLeavingNext.value || !nextCase.value?.slug) return;
   isLeavingNext.value = true;
@@ -393,7 +390,6 @@ function triggerFolderNext() {
     }
   };
 
-  // If clicked before reaching the bottom, smoothly scroll to the bottom first just like mosbyfiles.com!
   const limit = $lenis?.limit || Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const currentY = $lenis?.scroll ?? window.scrollY;
   if (!overscrollActive.value && isDesktop && currentY < limit - 20) {
@@ -416,12 +412,9 @@ onMounted(() => {
   const mode = transitionMode.value;
   transitionMode.value = "default";
 
-  // 1. GSAP 1:1 Entrance Timeline (FolderOpenEnter kct, FolderNextEnter Sct, or default)
   if ($gsap) {
     const isDesktop = window.innerWidth >= 1024;
     if (mode === "folder-open" && $Flip && folderRef.value && tempInnerRef.value) {
-      // Exact 1:1 FolderOpenEnter (kct in DwAQhwlc.js):
-      // Folder starts horizontal (-90deg) inside .case-temp__inner, rotates upright into .case-content__inner while opening its 3D cover!
       window.scrollTo(0, 0);
       $lenis?.scrollTo?.(0, { immediate: true, force: true });
       $lenis?.stop?.();
@@ -473,8 +466,6 @@ onMounted(() => {
       });
       hideBeforeAnim.value = false;
     } else if (mode === "about-to-case") {
-      // Exact 1:1 AboutToCaseEnter (_ct in DwAQhwlc.js):
-      // Restores previous scroll position and slides Case content back in from the left!
       const savedY = aboutReturn.value?.scrollY || 0;
       aboutReturn.value = { path: "/", scrollY: 0 };
       window.scrollTo(0, savedY);
@@ -493,8 +484,6 @@ onMounted(() => {
       tl.from(".scrapbook-item", { x: "-100vw", clearProps: "x" }, 0);
       hideBeforeAnim.value = false;
     } else if (mode === "page-turn") {
-      // Exact 1:1 PageTurnEnter (Kct in DwAQhwlc.js):
-      // Cover opens from 0deg -> -180deg while title chars & scrapbook reveal!
       window.scrollTo(0, 0);
       $lenis?.scrollTo?.(0, { immediate: true, force: true });
       $lenis?.stop?.();
@@ -523,7 +512,6 @@ onMounted(() => {
       }
       hideBeforeAnim.value = false;
     } else if (mode === "folder-next" && isDesktop) {
-      // Exact 1:1 FolderNextEnter (Sct in DwAQhwlc.js)
       window.scrollTo(0, 0);
       $lenis?.scrollTo?.(0, { immediate: true, force: true });
       $lenis?.stop?.();
@@ -567,11 +555,9 @@ onMounted(() => {
       if (visibleTags.length) {
         tl.from(visibleTags, { y: "100%", duration: 0.75, ease: "power3.out", stagger: -0.05, clearProps: "y" }, 0.05);
       }
-      // Reveal synchronously right after GSAP has applied initial positions — zero 1-frame blink!
       hideBeforeAnim.value = false;
     } else {
       hideBeforeAnim.value = false;
-      // Standard case entrance (split-char hero + folder rise + cover open)
       $lenis?.start?.();
       const tl = $gsap.timeline({ defaults: { ease: "power3.out" } });
       const chars = heroTitleRef.value?.querySelectorAll(".gsap-char");
@@ -590,7 +576,6 @@ onMounted(() => {
     }
   }
 
-  // 2. Exact ScrapbookItem ResizeObserver positioning
   const updatePositions = () => {
     scrapbookRefs.value.forEach((el) => {
       if (!el) return;
@@ -604,7 +589,6 @@ onMounted(() => {
   const ro = new ResizeObserver(updatePositions);
   scrapbookRefs.value.forEach((el) => el && ro.observe(el));
 
-  // 3. GSAP ScrollTrigger Parallax on scrapbook children (1:1 DuhkIXXy.js)
   const triggers: any[] = [];
   if ($gsap && $ScrollTrigger && window.innerWidth >= 1024) {
     scrapbookRefs.value.forEach((sb) => {
@@ -629,7 +613,6 @@ onMounted(() => {
     });
   }
 
-  // 4. Lenis Scroll + Bottom Overscroll Auto-Advance
   let overscrollAmt = 0;
   const maxOverscroll = 1800;
   let decayTimer: ReturnType<typeof setTimeout> | null = null;

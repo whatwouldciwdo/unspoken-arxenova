@@ -1,7 +1,3 @@
-// ============================================================================
-// DATA HALAMAN ABOUT (MUDAH DIEDIT)
-// Ubah judul, paragraf cerita, atau daftar foto & caption galeri di sini.
-// ============================================================================
 
 export const ABOUT_DATA = {
   "seo": {

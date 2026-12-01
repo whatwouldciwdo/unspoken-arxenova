@@ -1,6 +1,3 @@
-// ============================================================================
-// HOME PAGE RENDERER & 3D FOLDER STACK INTERACTIONS
-// ============================================================================
 
 import { escapeHtml, getTextColorForBg, renderTag, ARROW_DOWN_SVG } from "./helpers.js";
 
@@ -136,7 +133,6 @@ export function initHomeInteractions(container) {
   const unfoldAreas = [...stack.querySelectorAll(".stack-page__unfold-area")];
   const lastGroupIdx = groups.length - 1;
 
-  // Keep the bottom footer group unfolded so the architectural ruler & wind roses sit cleanly
   const lastCover = groups[lastGroupIdx]?.querySelector(".stack-cover");
   lastCover?.classList.add("is-unfolded");
 
@@ -161,7 +157,6 @@ export function initHomeInteractions(container) {
         return;
       }
 
-      // Groups in front of the hovered group tilt forward; if unfolded, they drop down to reveal description
       const isInFront = idx > gIdx;
       const isCurrent = idx === gIdx;
       const shouldUnfold = unfoldIdx !== -1 && idx > unfoldIdx;
@@ -207,7 +202,6 @@ export function initHomeInteractions(container) {
     applyStackState(-1, -1, -1);
   });
 
-  // Wind roses track the mouse cursor like architectural compasses (1:1 CVQ6qitU.js)
   const roses = [...container.querySelectorAll(".wind-rose")];
   const onMouseMove = (e) => {
     roses.forEach(roseEl => {

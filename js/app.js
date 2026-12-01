@@ -1,6 +1,3 @@
-// ============================================================================
-// MAIN APPLICATION ROUTER, SMOOTH SCROLL, PAGE TRANSITIONS & LIGHTBOX POPUP
-// ============================================================================
 
 import { SITE_CONFIG } from "../data/site-config.js";
 import { ABOUT_DATA } from "../data/about-data.js";
@@ -18,7 +15,6 @@ let cleanupCurrentView = null;
 let lastScrollY = 0;
 let isTransitioning = false;
 
-// ---- Lightbox Popup ----
 function ensurePopupDom() {
   let popup = document.getElementById("mosby-popup");
   if (popup) return popup;
@@ -100,7 +96,6 @@ function closePopup() {
   }, 300);
 }
 
-// ---- Header Auto-Hide on Smooth Scroll ----
 smoothScroll.onScroll((y) => {
   const header = document.getElementById("site-header");
   const subHeader = document.getElementById("case-sub-header");
@@ -115,7 +110,6 @@ smoothScroll.onScroll((y) => {
   lastScrollY = y;
 });
 
-// ---- SPA Router with Cinematic Page Transitions ----
 function getRoutePath() {
   return window.location.pathname.replace(/\/+$/, "") || "/";
 }
@@ -195,7 +189,6 @@ function renderRoute(path, push = false, immediate = false) {
   }
 }
 
-// Intercept internal navigation links
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-nav]");
   if (!link) return;
@@ -214,7 +207,6 @@ window.addEventListener("popstate", () => {
   renderRoute(getRoutePath(), false);
 });
 
-// Re-render case layout on breakpoint cross
 let lastWidthBucket = window.innerWidth <= 768 ? "sm" : window.innerWidth <= 1024 ? "md" : "lg";
 window.addEventListener("resize", () => {
   const bucket = window.innerWidth <= 768 ? "sm" : window.innerWidth <= 1024 ? "md" : "lg";
@@ -226,5 +218,4 @@ window.addEventListener("resize", () => {
   }
 });
 
-// Boot!
 renderRoute(getRoutePath(), false, true);

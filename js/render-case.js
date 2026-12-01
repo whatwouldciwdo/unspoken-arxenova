@@ -1,6 +1,3 @@
-// ============================================================================
-// CASE DOSSIER RENDERER & INTERACTIONS (ALL 8 ARCHITECTS + 10 BLOCK TYPES)
-// ============================================================================
 
 import {
   escapeHtml,
@@ -213,7 +210,6 @@ function renderContentAudio(item) {
   const bg = item.bgColor || "#79B2EF";
   const textColor = item.textColor === "light" ? "#fff" : "#000";
 
-  // Deterministic pseudo-waveform bars
   const bars = Array.from({ length: 36 }, (_, i) => {
     const h = 25 + Math.round(Math.abs(Math.sin(i * 0.75 + 1.2) * Math.cos(i * 0.35)) * 75);
     return `<span class="audio-player__bar" data-bar-idx="${i}" style="height:${h}%"></span>`;
@@ -277,7 +273,6 @@ function renderScrapbookChild(item, itemRegistry) {
 export function renderCase(caseObj, siteConfig, casesData) {
   const itemRegistry = new Map();
 
-  // Find which group this case belongs to
   const group =
     (siteConfig.groups || []).find(g => g.caseSlugs.includes(caseObj.slug)) ||
     siteConfig.groups[0];
@@ -286,7 +281,6 @@ export function renderCase(caseObj, siteConfig, casesData) {
     .filter(Boolean);
   const firstCase = groupCases[0] || caseObj;
 
-  // Compute prev/next across all cases
   const allSlugs = (siteConfig.groups || []).flatMap(g => g.caseSlugs);
   const curIdx = allSlugs.indexOf(caseObj.slug);
   const prevSlug = curIdx > 0 ? allSlugs[curIdx - 1] : allSlugs[allSlugs.length - 1];
@@ -297,7 +291,6 @@ export function renderCase(caseObj, siteConfig, casesData) {
   const nextBg = nextCase.color || "#D71E1E";
   const nextText = getTextColorForBg(nextBg, nextCase.theme);
 
-  // Split title into staggered characters for 1:1 entrance animation
   let charIdx = 0;
   const splitHeroTitle = escapeHtml(caseObj.name)
     .split(" ")
@@ -309,7 +302,6 @@ export function renderCase(caseObj, siteConfig, casesData) {
     })
     .join(" ");
 
-  // Side folder tabs (for switching between architects in the same group)
   const folderTagsHtml = groupCases
     .map((tabCase, tabIdx) => {
       const isCurrent = tabCase.slug === caseObj.slug;
@@ -346,13 +338,11 @@ export function renderCase(caseObj, siteConfig, casesData) {
     })
     .join("");
 
-  // Bio sheet
   const sheet = caseObj.sheet || {};
   const sheetClips = (sheet.paperclips || [])
     .map(c => renderPaperclip(c, "data-v-f4477a96"))
     .join("");
 
-  // Scrapbook items (store raw posX / posY so ResizeObserver computes exact 1:1 offset)
   const scrapbookHtml = (caseObj.scrapbook || [])
     .map(sb => {
       const t = resolveResponsiveTransform(sb.transforms) || {};
@@ -519,7 +509,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
   const cleanups = [];
   let topZ = 50;
 
-  // 0. Exact ScrapbookItem positioning (1:1 A27gjFwd.js formula)
   const sbItems = [...container.querySelectorAll(".scrapbook-item")];
   const updateScrapbookPositions = () => {
     sbItems.forEach(el => {
@@ -538,7 +527,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     cleanups.push(() => ro.disconnect());
   }
 
-  // 0b. Scroll parallax on scrapbook children (1:1 DuhkIXXy.js)
   const parallaxItems = [];
   sbItems.forEach(sb => {
     const inner = sb.querySelector(".scrapbook-item__inner");
@@ -562,7 +550,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     });
   };
 
-  // 0c. CaseNextWidget visibility & Overscroll auto-advance (1:1 DhJT0uft.js)
   const nextWidget = container.querySelector("#case-next-widget");
   const pageContent = container.querySelector("#case-page-content");
   const pageCase = container.querySelector(".page-case");
@@ -597,7 +584,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     });
   }
 
-  // 1. Sub-header title smooth scroll to top
   const subTitle = container.querySelector(".the-sub-header__title");
   if (subTitle) {
     const onTop = (e) => {
@@ -609,7 +595,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     cleanups.push(() => subTitle.removeEventListener("click", onTop));
   }
 
-  // 2. Draggable scrapbook items (mouse & touch)
   const draggables = [...container.querySelectorAll(".draggable-item")];
   draggables.forEach(el => {
     let startX = 0;
@@ -663,7 +648,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     });
   });
 
-  // 3. Popup lightbox triggers (photos, videos, film reels, PDFs)
   const popupTriggers = [...container.querySelectorAll("[data-popup-id]")];
   popupTriggers.forEach(el => {
     const onClick = (e) => {
@@ -676,7 +660,6 @@ export function initCaseInteractions(container, itemRegistry, openPopup, { smoot
     cleanups.push(() => el.removeEventListener("click", onClick));
   });
 
-  // 4. Interactive HTML5 Audio Players
   const players = [...container.querySelectorAll(".audio-player")];
   const audioInstances = [];
   players.forEach(playerEl => {

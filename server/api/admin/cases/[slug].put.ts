@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
   const cleanSlug = slug.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
   db.casesData[cleanSlug] = { ...body.caseData, slug: cleanSlug };
 
-  // Sync group membership if groupId is provided
   if (body.groupId) {
     for (const g of db.siteConfig.groups) {
       g.caseSlugs = g.caseSlugs.filter((s: string) => s !== cleanSlug);
@@ -24,7 +23,6 @@ export default defineEventHandler(async (event) => {
       }
     }
   } else {
-    // Ensure slug belongs to at least one group
     const existsInAny = db.siteConfig.groups.some((g: any) => g.caseSlugs.includes(cleanSlug));
     if (!existsInAny && db.siteConfig.groups.length > 0) {
       db.siteConfig.groups[0].caseSlugs.push(cleanSlug);

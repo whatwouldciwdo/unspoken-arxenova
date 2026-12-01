@@ -31,7 +31,6 @@ const server = http.createServer((req, res) => {
   let filePath = path.join(__dirname, urlPath === "/" ? "index.html" : urlPath);
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    // SPA fallback for /about, /cases/:slug, etc.
     filePath = path.join(__dirname, "index.html");
   }
 

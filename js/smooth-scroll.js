@@ -1,6 +1,3 @@
-// ============================================================================
-// REAL LENIS SMOOTH SCROLL (EXACT 1:1 CONFIG: lerp: 0.075) + OVERSCROLL
-// ============================================================================
 
 import Lenis from "./vendor/lenis.mjs";
 
@@ -21,13 +18,11 @@ export class SmoothScroll {
 
     this.lenis.on("scroll", ({ scroll }) => {
       this.onScrollListeners.forEach(fn => fn(scroll));
-      // If user scrolled away from bottom, clear overscroll immediately
       if (this.overscrollAmount > 0 && scroll < this.lenis.limit - 10) {
         this.resetOverscroll();
       }
     });
 
-    // Passive wheel listener for overscroll ONLY when already at the very bottom
     window.addEventListener(
       "wheel",
       (e) => {

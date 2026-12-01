@@ -1,6 +1,3 @@
-// ============================================================================
-// SHARED HELPERS & EXACT SVG COMPONENTS
-// ============================================================================
 
 import { MOSBY_LOGO_SVG } from "./svg-assets.js";
 
@@ -114,10 +111,8 @@ export function renderHeader(siteConfig, currentPath) {
 
 export function toEmbedUrl(rawUrl = "") {
   if (!rawUrl) return "";
-  // Extract iframe src if full iframe HTML was stored
   const iframeMatch = rawUrl.match(/src=["']([^"']+)["']/i);
   const url = iframeMatch ? iframeMatch[1] : rawUrl.trim();
-  // Convert standard YouTube watch URL to embed
   const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
   if (ytWatch) return `https://www.youtube.com/embed/${ytWatch[1]}?autoplay=1&rel=0`;
   const vimeo = url.match(/vimeo\.com\/(\d+)/);

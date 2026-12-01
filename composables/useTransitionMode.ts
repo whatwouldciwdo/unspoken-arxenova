@@ -12,8 +12,6 @@ export function useAboutReturnState() {
   return useState<{ path: string; scrollY: number }>("mosby-about-return", () => ({ path: "/", scrollY: 0 }));
 }
 
-// Shared 1:1 FolderCloseLeave (Rct in DwAQhwlc.js):
-// Closes the 3D cover while rotating the folder -90deg via GSAP Flip back into the horizontal stack!
 export function runFolderCloseToHome(groupIdx: number, onDone: () => void) {
   const { $gsap, $Flip, $lenis } = useNuxtApp() as any;
   const transitionMode = useTransitionMode();

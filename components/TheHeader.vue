@@ -64,7 +64,6 @@ const navItems = computed(() => data.value?.siteConfig?.nav || [{ text: "About",
 async function switchLang(lang: "en" | "de") {
   await setLocale(lang);
   if (lang === "de" && data.value) {
-    // Auto-translate any newly added content from /admin not yet in cache
     const d = data.value;
     const extra: string[] = [];
     if (d.siteConfig?.hero?.title) extra.push(d.siteConfig.hero.title);
@@ -106,7 +105,6 @@ function navigateWithTransition(targetUrl: string) {
     return;
   }
 
-  // 1:1 Home -> About leave animation (mat in DwAQhwlc.js)
   if (route.path === "/" && targetUrl === "/about") {
     isNavigating = true;
     aboutReturn.value = { path: "/", scrollY: 0 };
@@ -124,7 +122,6 @@ function navigateWithTransition(targetUrl: string) {
     return;
   }
 
-  // 1:1 Case -> About leave animation (aat in DwAQhwlc.js: duration 1s, sheet/scrapbook 0.9s)
   if (route.path.startsWith("/cases/") && targetUrl === "/about") {
     isNavigating = true;
     aboutReturn.value = { path: route.fullPath, scrollY: $lenis?.scroll ?? window.scrollY };
@@ -142,7 +139,6 @@ function navigateWithTransition(targetUrl: string) {
     return;
   }
 
-  // 1:1 Case -> Home leave animation (folder-close / Rct GSAP Flip -90deg rotation!)
   if (route.path.startsWith("/cases/") && targetUrl === "/") {
     isNavigating = true;
     const slug = route.path.replace("/cases/", "").split("/")[0];
@@ -155,7 +151,6 @@ function navigateWithTransition(targetUrl: string) {
     return;
   }
 
-  // 1:1 About -> Home leave animation (WR in DwAQhwlc.js: duration 0.75s)
   if (route.path === "/about" && targetUrl === "/") {
     isNavigating = true;
     $lenis?.stop?.();
@@ -188,7 +183,6 @@ onMounted(() => {
   const { $lenis } = useNuxtApp() as any;
   const onScroll = ({ scroll, limit, direction }: { scroll: number; limit: number; direction: number }) => {
     if (route.path === "/about") {
-      // On About: always hidden on mobile; on desktop only visible at very top (does not reappear on scroll up mid-page)
       isHidden.value = isMobile.value || scroll > 20;
       lastY = scroll;
       return;

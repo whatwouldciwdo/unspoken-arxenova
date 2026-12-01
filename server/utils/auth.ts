@@ -5,7 +5,6 @@ import type { H3Event } from "h3";
 
 const COOKIE_NAME = "mosby_admin_session";
 
-// Reads runtime .env directly from disk so ADMIN_PASSWORD works in PM2/Nitro production without needing NUXT_ prefix or rebuild!
 function readRuntimeEnv(): Record<string, string> {
   const out: Record<string, string> = {};
   try {
@@ -23,7 +22,6 @@ function readRuntimeEnv(): Record<string, string> {
       }
     }
   } catch {
-    // ignore
   }
   return out;
 }
