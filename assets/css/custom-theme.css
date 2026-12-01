@@ -81,6 +81,14 @@
   }
 }
 
+/* Handwritten "Muciw" signature on About page */
+.muciw-signature {
+  width: 13.5rem;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
 /* Home entrance animations */
 @keyframes mosbyFadeUp {
   from {

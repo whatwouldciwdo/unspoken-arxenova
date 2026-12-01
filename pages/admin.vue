@@ -5,21 +5,21 @@
       <div class="admin-card">
         <p class="admin-eyebrow">ARCHIVE CMS</p>
         <h1 class="admin-title">Admin Login</h1>
-        <p class="admin-sub">Masuk untuk menulis cerita, ubah warna folder, atau upload foto/audio.</p>
+        <p class="admin-sub">Sign in to edit stories, organize folders, and manage archive media.</p>
         <form class="admin-form" @submit.prevent="doLogin">
           <input
             v-model="password"
             type="password"
             class="admin-input"
-            placeholder="Masukkan password admin..."
+            placeholder="Admin password"
             required
           />
           <p v-if="loginError" class="admin-error">{{ loginError }}</p>
           <button type="submit" class="admin-btn admin-btn--primary" :disabled="busy">
-            {{ busy ? "Memeriksa..." : "Masuk ke Dashboard" }}
+            {{ busy ? "Checking..." : "Sign in" }}
           </button>
         </form>
-        <NuxtLink to="/" class="admin-back">← Kembali ke Website</NuxtLink>
+        <NuxtLink to="/" class="admin-back">← Back to the archive</NuxtLink>
       </div>
     </div>
 
@@ -28,7 +28,7 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <span class="admin-logo">ARCHIVE ADMIN</span>
-          <NuxtLink to="/" target="_blank" class="admin-pill">Lihat Web ↗</NuxtLink>
+          <NuxtLink to="/" target="_blank" class="admin-pill">View archive ↗</NuxtLink>
         </div>
         <div class="admin-topbar__right">
           <span v-if="toast" class="admin-toast">{{ toast }}</span>
@@ -37,16 +37,16 @@
       </header>
 
       <nav class="admin-tabs">
-        <button :class="{ active: tab === 'cases' }" @click="tab = 'cases'">Folder Cerita</button>
-        <button :class="{ active: tab === 'home' }" @click="tab = 'home'">Home & Kategori</button>
-        <button :class="{ active: tab === 'about' }" @click="tab = 'about'">Halaman About</button>
+        <button :class="{ active: tab === 'cases' }" @click="tab = 'cases'">Story folders</button>
+        <button :class="{ active: tab === 'home' }" @click="tab = 'home'">Home & categories</button>
+        <button :class="{ active: tab === 'about' }" @click="tab = 'about'">About page</button>
       </nav>
 
       <!-- TAB 1: FOLDER CERITA -->
       <section v-if="tab === 'cases' && db" class="admin-grid">
         <aside class="admin-sidebar">
           <button type="button" class="admin-btn admin-btn--primary" style="width:100%;margin-bottom:1rem;" @click="createNewFolder">
-            + Tambah Folder Baru
+            + New folder
           </button>
           <div class="folder-list">
             <button
@@ -65,30 +65,35 @@
 
         <div v-if="editingCase" class="admin-editor">
           <div class="editor-head">
-            <h2>{{ editingCase.name || "Folder Baru" }}</h2>
+            <h2>{{ editingCase.name || "New folder" }}</h2>
             <div class="editor-actions">
               <NuxtLink :to="`/cases/${editingCase.slug}`" target="_blank" class="admin-btn">Preview ↗</NuxtLink>
-              <button type="button" class="admin-btn admin-btn--danger" @click="deleteCurrentCase">Hapus</button>
+              <button type="button" class="admin-btn admin-btn--danger" @click="deleteCurrentCase">Delete</button>
               <button type="button" class="admin-btn admin-btn--primary" :disabled="busy" @click="saveCurrentCase">
-                {{ busy ? "Menyimpan..." : "Simpan Folder" }}
+                {{ busy ? "Saving..." : "Save folder" }}
               </button>
             </div>
           </div>
 
+          <div class="edition-bar" role="group" aria-label="Story language">
+            <strong>Story edition</strong>
+            <button v-for="edition in editions" :key="edition" class="admin-pill" type="button" :aria-pressed="language === edition" @click="language = edition">{{ edition === 'en' ? 'English' : 'Deutsch' }}</button>
+          </div>
+          <p class="admin-sub">Edit the {{ language === 'en' ? 'English' : 'German' }} text. Both editions save together. Media, layout and folder settings are shared.</p>
           <div class="form-row">
             <label class="field">
-              <span>Judul / Nama Folder</span>
-              <input v-model="editingCase.name" class="admin-input" placeholder="Misal: Malam di Jakarta" />
+              <span>Story title / folder name</span>
+              <input v-model="storyText.name" class="admin-input" placeholder="A night in Jakarta" />
             </label>
             <label class="field">
               <span>Slug URL (/cases/...)</span>
-              <input v-model="editingCase.slug" class="admin-input" placeholder="malam-di-jakarta" />
+              <input v-model="editingCase.slug" class="admin-input" placeholder="a-night-in-jakarta" />
             </label>
           </div>
 
           <div class="form-row form-row--3">
             <label class="field">
-              <span>Kelompok / Kategori</span>
+              <span>Group / category</span>
               <select v-model="editingGroupId" class="admin-input">
                 <option v-for="g in db.siteConfig.groups" :key="g.id" :value="g.id">
                   {{ g.category }}
@@ -96,52 +101,52 @@
               </select>
             </label>
             <label class="field">
-              <span>Warna Folder</span>
+              <span>Folder color</span>
               <div class="color-field">
                 <input v-model="editingCase.color" type="color" class="color-picker" />
                 <input v-model="editingCase.color" class="admin-input" />
               </div>
             </label>
             <label class="field">
-              <span>Warna Teks Tab</span>
+              <span>Tab text color</span>
               <select v-model="editingCase.theme" class="admin-input">
-                <option value="dark">Putih (untuk folder gelap)</option>
-                <option value="light">Hitam (untuk folder terang)</option>
+                <option value="dark">White (dark folder)</option>
+                <option value="light">Black (light folder)</option>
               </select>
             </label>
           </div>
 
           <hr class="admin-sep" />
-          <h3 class="section-label">Lembar Utama (Kertas Cerita)</h3>
+          <h3 class="section-label">Story sheet</h3>
 
           <div class="form-row">
             <label class="field">
-              <span>Label Info 1 (misal: Tanggal / Ditulis:)</span>
-              <input v-model="editingCase.sheet.bornLabel" class="admin-input" placeholder="Born:" />
+              <span>First detail label (e.g. Date)</span>
+              <input v-model="storyText.sheet.bornLabel" class="admin-input" placeholder="Born:" />
             </label>
             <label class="field">
-              <span>Isi Info 1</span>
-              <input v-model="editingCase.sheet.born" class="admin-input" placeholder="Misal: 12 Desember 2026" />
+              <span>First detail</span>
+              <input v-model="storyText.sheet.born" class="admin-input" placeholder="e.g. 12 December 2026" />
             </label>
           </div>
 
           <div class="form-row">
             <label class="field">
-              <span>Label Info 2 (misal: Lokasi / Mood:)</span>
-              <input v-model="editingCase.sheet.diedLabel" class="admin-input" placeholder="Died:" />
+              <span>Second detail label (e.g. Location)</span>
+              <input v-model="storyText.sheet.diedLabel" class="admin-input" placeholder="Died:" />
             </label>
             <label class="field">
-              <span>Isi Info 2 (kosongkan jika tidak perlu)</span>
-              <input v-model="editingCase.sheet.died" class="admin-input" placeholder="Misal: Hujan deras, kopi dingin" />
+              <span>Second detail (optional)</span>
+              <input v-model="storyText.sheet.died" class="admin-input" placeholder="e.g. Heavy rain, cold coffee" />
             </label>
           </div>
 
           <div class="field">
-            <span>Foto Utama di Kertas</span>
+            <span>Cover photograph</span>
             <div class="upload-row">
-              <input v-model="editingCase.sheet.photo" class="admin-input" placeholder="/uploads/... atau URL gambar" />
+              <input v-model="editingCase.sheet.photo" class="admin-input" placeholder="/uploads/... or image URL" />
               <label class="admin-btn upload-btn">
-                Upload Foto
+                Upload photo
                 <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (editingCase.sheet.photo = url))" />
               </label>
             </div>
@@ -149,16 +154,16 @@
           </div>
 
           <label class="field">
-            <span>Isi Cerita Utama (HTML / Paragraf)</span>
-            <textarea v-model="editingCase.sheet.descHtml" class="admin-textarea" rows="8" placeholder="<p>Tulis keresahanmu di sini...</p>" />
+            <span>Story body (HTML / paragraphs)</span>
+            <textarea v-model="storyText.sheet.descHtml" class="admin-textarea" rows="8" placeholder="<p>Write your story here...</p>" />
           </label>
 
           <hr class="admin-sep" />
           <div class="editor-head" style="margin-bottom:0.75rem;">
-            <h3 class="section-label" style="margin:0;">Scrapbook (Catatan Tempel, Foto, Audio, Video)</h3>
+            <h3 class="section-label" style="margin:0;">Scrapbook (notes, photos, audio, video)</h3>
             <div class="editor-actions">
               <button type="button" class="admin-btn" @click="addScrapbookItem('content-note')">+ Note</button>
-              <button type="button" class="admin-btn" @click="addScrapbookItem('content-photo')">+ Foto</button>
+              <button type="button" class="admin-btn" @click="addScrapbookItem('content-photo')">+ Photo</button>
               <button type="button" class="admin-btn" @click="addScrapbookItem('content-audio')">+ Audio</button>
               <button type="button" class="admin-btn" @click="addScrapbookItem('content-video')">+ Video</button>
             </div>
@@ -167,18 +172,18 @@
           <div class="sb-list">
             <div v-for="(sb, sbIdx) in editingCase.scrapbook" :key="sb.id || sbIdx" class="sb-card">
               <div class="sb-card__head">
-                <strong>Blok #{{ sbIdx + 1 }} — Posisi X: {{ sb.transforms?.positionX || 0 }}%, Y: {{ sb.transforms?.positionY || 0 }}%</strong>
+                <strong>Block #{{ sbIdx + 1 }} — Position X: {{ sb.transforms?.positionX || 0 }}%, Y: {{ sb.transforms?.positionY || 0 }}%</strong>
                 <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" @click="editingCase.scrapbook.splice(sbIdx, 1)">
-                  Hapus Blok
+                  Delete block
                 </button>
               </div>
               <div class="form-row">
                 <label class="field">
-                  <span>Posisi X (%)</span>
+                  <span>Position X (%)</span>
                   <input v-model="sb.transforms.positionX" type="number" class="admin-input" />
                 </label>
                 <label class="field">
-                  <span>Posisi Y (%)</span>
+                  <span>Position Y (%)</span>
                   <input v-model="sb.transforms.positionY" type="number" class="admin-input" />
                 </label>
               </div>
@@ -188,10 +193,10 @@
 
                 <template v-if="item.type === 'content-note'">
                   <div class="form-row form-row--3">
-                    <label class="field"><span>Judul Note</span><input v-model="item.name" class="admin-input" /></label>
-                    <label class="field"><span>Tahun / Label</span><input v-model="item.year" class="admin-input" /></label>
+                    <label class="field"><span>Note title</span><input v-model="itemText(item).name" class="admin-input" /></label>
+                    <label class="field"><span>Year / label</span><input v-model="itemText(item).year" class="admin-input" /></label>
                     <label class="field">
-                      <span>Warna Kertas</span>
+                      <span>Paper color</span>
                       <div class="color-field">
                         <input v-model="item.bgColor" type="color" class="color-picker" />
                         <input v-model="item.bgColor" class="admin-input" />
@@ -199,14 +204,14 @@
                     </label>
                   </div>
                   <label class="field">
-                    <span>Isi Catatan</span>
-                    <textarea v-model="item.descHtml" class="admin-textarea" rows="3" />
+                    <span>Note text</span>
+                    <textarea v-model="itemText(item).descHtml" class="admin-textarea" rows="3" />
                   </label>
                 </template>
 
                 <template v-else-if="item.type === 'content-photo'">
                   <div class="upload-row">
-                    <input v-model="item.image" class="admin-input" placeholder="URL / path foto" />
+                    <input v-model="item.image" class="admin-input" placeholder="Photo URL or path" />
                     <label class="admin-btn upload-btn">
                       Upload
                       <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (item.image = url))" />
@@ -217,8 +222,8 @@
 
                 <template v-else-if="item.type === 'content-audio'">
                   <div class="form-row">
-                    <label class="field"><span>Judul Audio / Voice Note</span><input v-model="item.title" class="admin-input" /></label>
-                    <label class="field"><span>Subjudul</span><input v-model="item.caption" class="admin-input" /></label>
+                    <label class="field"><span>Audio / voice note title</span><input v-model="itemText(item).title" class="admin-input" /></label>
+                    <label class="field"><span>Subtitle</span><input v-model="itemText(item).caption" class="admin-input" /></label>
                   </div>
                   <div class="upload-row">
                     <input v-model="item.audioSrc" class="admin-input" placeholder="/uploads/... (mp3/m4a/wav)" />
@@ -231,7 +236,7 @@
 
                 <template v-else-if="item.type === 'content-video'">
                   <div class="form-row">
-                    <label class="field"><span>Judul Video</span><input v-model="item.title" class="admin-input" /></label>
+                    <label class="field"><span>Video title</span><input v-model="itemText(item).title" class="admin-input" /></label>
                     <label class="field"><span>Link YouTube / Vimeo Embed</span><input v-model="item.embed" class="admin-input" /></label>
                   </div>
                   <div class="upload-row">
@@ -244,7 +249,7 @@
                 </template>
 
                 <template v-else>
-                  <p class="admin-sub" style="margin:0;">Elemen visual ({{ item.type }}) — posisi & konten bawaan tetap terjaga.</p>
+                  <p class="admin-sub" style="margin:0;">Visual element ({{ item.type }}) — original position and content are preserved.</p>
                 </template>
               </div>
             </div>
@@ -255,48 +260,48 @@
       <!-- TAB 2: HOME & KATEGORI -->
       <section v-if="tab === 'home' && db" class="admin-editor" style="max-width:900px;margin:0 auto;">
         <div class="editor-head">
-          <h2>Pengaturan Home & Kategori Folder</h2>
+          <h2>Home & folder settings</h2>
           <button type="button" class="admin-btn admin-btn--primary" :disabled="busy" @click="saveSiteAndAbout">
-            {{ busy ? "Menyimpan..." : "Simpan Perubahan" }}
+            {{ busy ? "Saving..." : "Save changes" }}
           </button>
         </div>
 
         <label class="field">
-          <span>Logo Teks Header</span>
+          <span>Header wordmark</span>
           <input v-model="db.siteConfig.logoText" class="admin-input" placeholder="DZUL'S FILE" />
         </label>
         <label class="field">
-          <span>Judul Browser (SEO Title)</span>
+          <span>Browser title (SEO)</span>
           <input v-model="db.siteConfig.seo.title" class="admin-input" />
         </label>
         <label class="field">
-          <span>Judul Besar Hero</span>
+          <span>Hero heading</span>
           <input v-model="db.siteConfig.hero.title" class="admin-input" />
         </label>
         <label class="field">
-          <span>Deskripsi Hero</span>
+          <span>Hero description</span>
           <textarea v-model="db.siteConfig.hero.descHtml" class="admin-textarea" rows="3" />
         </label>
         <div class="form-row">
           <label class="field">
-            <span>Tahun Footer</span>
+            <span>Footer year</span>
             <input v-model="db.siteConfig.footer.year" class="admin-input" />
           </label>
           <label class="field">
-            <span>Teks Kredit Footer (HTML)</span>
+            <span>Footer credit (HTML)</span>
             <input v-model="db.siteConfig.footer.creditHtml" class="admin-input" placeholder="Crafted with 🤍 by ..." />
           </label>
         </div>
 
         <hr class="admin-sep" />
-        <h3 class="section-label">Kelompok / Rak Folder di Halaman Utama</h3>
+        <h3 class="section-label">Homepage folder groups</h3>
         <div v-for="(grp, idx) in db.siteConfig.groups" :key="grp.id" class="sb-card" style="margin-bottom:1rem;">
           <label class="field">
-            <span>Nama Kategori #{{ idx + 1 }}</span>
+            <span>Category name #{{ idx + 1 }}</span>
             <input v-model="grp.category" class="admin-input" />
           </label>
           <label class="field">
-            <span>Deskripsi Kategori</span>
+            <span>Category description</span>
             <textarea v-model="grp.descHtml" class="admin-textarea" rows="2" />
           </label>
         </div>
@@ -305,35 +310,35 @@
       <!-- TAB 3: ABOUT -->
       <section v-if="tab === 'about' && db" class="admin-editor" style="max-width:900px;margin:0 auto;">
         <div class="editor-head">
-          <h2>Halaman About</h2>
+          <h2>About page</h2>
           <button type="button" class="admin-btn admin-btn--primary" :disabled="busy" @click="saveSiteAndAbout">
-            {{ busy ? "Menyimpan..." : "Simpan About" }}
+            {{ busy ? "Saving..." : "Save About page" }}
           </button>
         </div>
 
         <label class="field">
-          <span>Judul Besar About</span>
+          <span>About heading</span>
           <input v-model="db.aboutData.title" class="admin-input" />
         </label>
         <label class="field">
-          <span>Isi Cerita About (HTML / Paragraf)</span>
+          <span>About text (HTML / paragraphs)</span>
           <textarea v-model="db.aboutData.descHtml" class="admin-textarea" rows="12" />
         </label>
 
         <hr class="admin-sep" />
         <div class="editor-head" style="margin-bottom:0.75rem;">
-          <h3 class="section-label" style="margin:0;">Galeri Foto About</h3>
-          <button type="button" class="admin-btn" @click="addAboutPhoto">+ Tambah Foto</button>
+          <h3 class="section-label" style="margin:0;">About photo gallery</h3>
+          <button type="button" class="admin-btn" @click="addAboutPhoto">+ Add photo</button>
         </div>
         <div v-for="(item, idx) in db.aboutData.gallery" :key="item.id || idx" class="sb-card" style="margin-bottom:1rem;">
           <div class="sb-card__head">
-            <strong>Foto #{{ idx + 1 }}</strong>
+            <strong>Photo #{{ idx + 1 }}</strong>
             <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" @click="db.aboutData.gallery.splice(idx, 1)">
-              Hapus
+              Delete
             </button>
           </div>
           <div class="upload-row">
-            <input v-model="item.image" class="admin-input" placeholder="URL / path foto" />
+            <input v-model="item.image" class="admin-input" placeholder="Photo URL or path" />
             <label class="admin-btn upload-btn">
               Upload
               <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (item.image = url))" />
@@ -363,6 +368,18 @@ const db = ref<any>(null);
 const selectedSlug = ref("");
 const editingCase = ref<any>(null);
 const editingGroupId = ref("");
+const editions = ['en', 'de'] as const;
+const language = ref<'en' | 'de'>('en');
+function itemText(item: any) {
+  if (language.value === 'en') return item;
+  item.translations ??= {};
+  return item.translations.de ??= {};
+}
+const storyText = computed(() => {
+  const text = itemText(editingCase.value);
+  text.sheet ??= {};
+  return text;
+});
 
 useHead({ title: "Admin Dashboard — Archive CMS" });
 
@@ -398,22 +415,23 @@ function selectCase(slug: string) {
 }
 
 function createNewFolder() {
-  const slug = `cerita-${Date.now().toString(36)}`;
+  language.value = 'en';
+  const slug = `story-${Date.now().toString(36)}`;
   editingCase.value = {
     slug,
-    name: "Judul Cerita Baru",
-    seoTitle: "Judul Cerita Baru",
+    name: "Untitled story",
+    seoTitle: "Untitled story",
     color: "#1E4BD7",
     theme: "dark",
     bottomOffsetLg: "30",
     bottomOffsetMd: "30",
     bottomOffsetSm: "30",
     sheet: {
-      bornLabel: "Tanggal:",
-      born: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }),
-      diedLabel: "Suasana:",
+      bornLabel: "Date:",
+      born: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+      diedLabel: "Mood:",
       died: "",
-      descHtml: "<p>Tulis cerita atau keresahanmu di sini...</p>",
+      descHtml: "<p>Write your story here...</p>",
       photo: "",
       paperclips: [],
     },
@@ -433,11 +451,11 @@ function addScrapbookItem(type: string) {
     transforms: { width: "80", positionX: "10", positionY: "10", rotation: "1", zIndex: "1" },
   };
   if (type === "content-note") {
-    Object.assign(child, { name: "Catatan", year: "2026", descHtml: "<p>Isi catatan tempel...</p>", bgColor: "#FFDE7A", textColor: "dark", size: "m", mask: "0", marks: "1" });
+    Object.assign(child, { name: "Note", year: "2026", descHtml: "<p>Write a note here...</p>", bgColor: "#FFDE7A", textColor: "dark", size: "m", mask: "0", marks: "1" });
   } else if (type === "content-photo") {
     Object.assign(child, { image: "", alt: "", popup: null });
   } else if (type === "content-audio") {
-    Object.assign(child, { title: "Voice Note", caption: "Rekaman pribadi", descHtml: "", bgColor: "#79B2EF", textColor: "dark", audioSrc: "" });
+    Object.assign(child, { title: "Voice Note", caption: "Personal recording", descHtml: "", bgColor: "#79B2EF", textColor: "dark", audioSrc: "" });
   } else if (type === "content-video") {
     Object.assign(child, { title: "Video", descHtml: "", embed: "", thumbnail: "" });
   }
@@ -455,7 +473,7 @@ function addAboutPhoto() {
     id: `gal-${Date.now().toString(36)}`,
     image: "",
     alt: "",
-    captionHtml: "<p>Caption foto...</p>",
+    captionHtml: "<p>Photo caption...</p>",
   });
 }
 
@@ -469,9 +487,9 @@ async function uploadToTarget(e: Event, setter: (url: string) => void) {
     fd.append("file", file);
     const res = await $fetch<{ ok: boolean; url: string }>("/api/admin/upload", { method: "POST", body: fd });
     setter(res.url);
-    showToast("File berhasil diupload!");
+    showToast("File uploaded.");
   } catch (err: any) {
-    showToast(err?.data?.statusMessage || "Gagal upload");
+    showToast(err?.data?.statusMessage || "Upload failed.");
   } finally {
     busy.value = false;
     input.value = "";
@@ -490,9 +508,9 @@ async function saveCurrentCase() {
     await fetchSiteData(true);
     db.value = JSON.parse(JSON.stringify(res.db));
     selectCase(res.slug);
-    showToast("Folder berhasil disimpan!");
+    showToast("Folder saved.");
   } catch (err: any) {
-    showToast(err?.data?.statusMessage || "Gagal menyimpan");
+    showToast(err?.data?.statusMessage || "Could not save changes.");
   } finally {
     busy.value = false;
   }
@@ -500,7 +518,7 @@ async function saveCurrentCase() {
 
 async function deleteCurrentCase() {
   if (!editingCase.value?.slug) return;
-  if (!confirm(`Yakin ingin menghapus folder "${editingCase.value.name}"?`)) return;
+  if (!confirm(`Delete folder "${editingCase.value.name}"?`)) return;
   busy.value = true;
   try {
     const res = await $fetch<any>(`/api/admin/cases/${editingCase.value.slug}`, { method: "DELETE" });
@@ -509,7 +527,7 @@ async function deleteCurrentCase() {
     selectedSlug.value = "";
     editingCase.value = null;
     if (allCases.value.length) selectCase(allCases.value[0].slug);
-    showToast("Folder dihapus");
+    showToast("Folder deleted.");
   } finally {
     busy.value = false;
   }
@@ -523,9 +541,9 @@ async function saveSiteAndAbout() {
       body: { siteConfig: db.value.siteConfig, aboutData: db.value.aboutData },
     });
     await fetchSiteData(true);
-    showToast("Pengaturan berhasil disimpan!");
+    showToast("Settings saved.");
   } catch (err: any) {
-    showToast(err?.data?.statusMessage || "Gagal menyimpan");
+    showToast(err?.data?.statusMessage || "Could not save changes.");
   } finally {
     busy.value = false;
   }
@@ -540,7 +558,7 @@ async function doLogin() {
     password.value = "";
     await loadAll();
   } catch {
-    loginError.value = "Password salah. Cek ADMIN_PASSWORD di file .env";
+    loginError.value = "Unable to sign in. Check your password and try again.";
   } finally {
     busy.value = false;
   }
@@ -876,4 +894,13 @@ onMounted(async () => {
   text-transform: uppercase;
   margin-bottom: 0.5rem;
 }
+</style>
+
+<style scoped>
+.admin-wrap { background: var(--custom-page-bg, #191919); }
+.admin-logo, .admin-title, .editor-head h2 { font-family: "Founders Grotesk", sans-serif; }
+.admin-logo { text-transform: uppercase; letter-spacing: .02em; }
+.edition-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; border-top:1px solid currentColor; padding-top:1rem; }
+.edition-bar strong { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin-right:auto; }
+.edition-bar [aria-pressed="true"] { background:#fdfaf7; color:#191919; }
 </style>

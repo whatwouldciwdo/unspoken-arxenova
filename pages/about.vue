@@ -35,7 +35,46 @@
           <div class="page-about__desc">
             <span class="rich-text" v-html="tr(aboutData?.descHtml)" />
           </div>
-          <div class="page-about__signature" v-html="aboutData?.signatureHtml || ABOUT_SIGNATURE_HTML" />
+          <div ref="sigWrapRef" class="page-about__signature">
+            <svg
+              class="muciw-signature"
+              viewBox="0 0 420 135"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Muciw signature"
+            >
+              <!-- Continuous cursive handwritten stroke: M - u - c - i - w -->
+              <path
+                class="sig-stroke sig-main"
+                d="M 28 96 C 34 62, 46 22, 54 18 C 58 16, 56 68, 60 72 C 66 76, 86 20, 96 18 C 103 17, 94 86, 104 90 C 114 94, 128 56, 132 52 C 130 74, 132 90, 142 90 C 152 90, 164 62, 168 54 C 166 76, 170 90, 182 88 C 194 86, 204 54, 218 52 C 225 51, 228 56, 224 60 C 214 54, 198 62, 198 78 C 198 92, 214 92, 228 80 C 238 71, 246 58, 248 54 C 245 74, 248 89, 258 88 C 268 87, 278 62, 284 54 C 281 75, 285 89, 296 88 C 306 87, 316 64, 322 56 C 320 76, 326 90, 338 86 C 350 82, 362 60, 360 48 C 358 40, 348 48, 356 56 C 366 64, 386 56, 398 46"
+                stroke="#191919"
+                stroke-width="3.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Dot on 'i' -->
+              <path
+                class="sig-stroke sig-dot"
+                d="M 252 34 C 254 31, 257 32, 255 36"
+                stroke="#191919"
+                stroke-width="4.2"
+                stroke-linecap="round"
+              />
+              <!-- Signature underline flourish -->
+              <path
+                class="sig-stroke sig-flourish"
+                d="M 52 112 C 138 100, 265 96, 382 104 C 352 110, 290 116, 246 120"
+                stroke="#191919"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p>
+              <span>Dzulfikar Adam Sangaji,</span> IT Infrastructure &amp; Web Developer of
+              <a href="https://arxenovasocial.com" target="_blank" rel="noopener noreferrer">Arxenova-Social</a>
+            </p>
+          </div>
         </div>
       </div>
       <div class="page-about__bg" />
@@ -68,6 +107,7 @@ useHead(() => ({
 
 const activeIdx = ref(0);
 const hideBeforeAnim = ref(import.meta.client);
+const sigWrapRef = ref<HTMLElement | null>(null);
 let isClosing = false;
 
 function nextSlide() {
@@ -112,7 +152,7 @@ function closeAbout() {
 let timer: ReturnType<typeof setInterval> | null = null;
 
 onMounted(() => {
-  const { $gsap, $lenis } = useNuxtApp() as any;
+  const { $gsap, $ScrollTrigger, $lenis } = useNuxtApp() as any;
   window.scrollTo(0, 0);
   $lenis?.scrollTo?.(0, { immediate: true, force: true });
 
@@ -124,6 +164,7 @@ onMounted(() => {
       onComplete: () => {
         $lenis?.start?.();
         $lenis?.resize?.();
+        $ScrollTrigger?.refresh?.();
       },
     });
     tl.from(".page-about__inner", { y: "60vh", opacity: 0, clearProps: "all" }, 0);
@@ -132,6 +173,37 @@ onMounted(() => {
     tl.from(".about-gallery__inner", { yPercent: 100, clearProps: "yPercent" }, 0);
     tl.from(".about-gallery__images", { yPercent: -100, clearProps: "yPercent" }, 0);
     tl.from([".page-about__title", ".page-about__desc"], { opacity: 0, clearProps: "opacity" }, 0.3);
+
+    // Live handwritten pen-signing animation for "Muciw" when scrolled into view!
+    if (sigWrapRef.value) {
+      const paths = sigWrapRef.value.querySelectorAll<SVGPathElement>(".sig-stroke");
+      paths.forEach((p) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+      });
+
+      const playSignature = () => {
+        const sigTl = $gsap.timeline();
+        const main = sigWrapRef.value?.querySelector<SVGPathElement>(".sig-main");
+        const dot = sigWrapRef.value?.querySelector<SVGPathElement>(".sig-dot");
+        const flourish = sigWrapRef.value?.querySelector<SVGPathElement>(".sig-flourish");
+        if (main) sigTl.to(main, { strokeDashoffset: 0, duration: 1.85, ease: "power1.inOut" }, 0);
+        if (dot) sigTl.to(dot, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, 1.65);
+        if (flourish) sigTl.to(flourish, { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 1.85);
+      };
+
+      if ($ScrollTrigger) {
+        $ScrollTrigger.create({
+          trigger: sigWrapRef.value,
+          start: "top 90%",
+          once: true,
+          onEnter: playSignature,
+        });
+      } else {
+        setTimeout(playSignature, 900);
+      }
+    }
   }
   hideBeforeAnim.value = false;
 
