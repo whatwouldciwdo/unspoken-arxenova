@@ -365,6 +365,35 @@ const editingCase = ref<any>(null);
 const editingGroupId = ref("");
 const editions = ['en', 'de'] as const;
 const language = ref<'en' | 'de'>('en');
+const { deMap, loadDeTranslations } = useLocale();
+
+watch([language, editingCase], async ([edition, story], _, onCleanup) => {
+  if (edition !== 'de' || !story) return;
+  let active = true;
+  onCleanup(() => { active = false; });
+  await loadDeTranslations();
+  if (!active) return;
+
+  function fill(source: any, target: any, keys: string[]) {
+    for (const key of keys) {
+      const original = source?.[key];
+      if (target[key] === undefined && typeof original === 'string' && Object.hasOwn(deMap.value, original)) {
+        target[key] = deMap.value[original];
+      }
+    }
+  }
+
+  const german = itemText(story);
+  fill(story, german, ['name']);
+  fill(story.sheet, german.sheet ??= {}, ['bornLabel', 'born', 'diedLabel', 'died', 'descHtml']);
+  for (const block of story.scrapbook || []) {
+    for (const item of block.items || []) {
+      if (['content-note', 'content-video', 'content-audio'].includes(item.type)) {
+        fill(item, itemText(item), ['name', 'year', 'title', 'caption', 'descHtml']);
+      }
+    }
+  }
+});
 function itemText(item: any) {
   if (language.value === 'en') return item;
   item.translations ??= {};
