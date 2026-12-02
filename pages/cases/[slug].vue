@@ -74,7 +74,7 @@
                     @click.prevent="triggerPageTurn(slotCase.slug)"
                   >
                     <FolderTag
-                      :label="slotCase.name"
+                      :label="localizedCaseName(slotCase)"
                       :text-color="getTextColorForBg(tabCase.color, tabCase.theme)"
                       :bg-color="tabCase.color"
                       :visible="slotIdx === tabIdx"
@@ -199,7 +199,7 @@
         @click.prevent="triggerFolderNext"
       >
         <div class="case-next-folder__inner" data-v-dc037976>
-          <h2 class="case-hero-title heading-2" data-v-dc037976 data-v-965558e3>{{ nextCase.name }}</h2>
+          <h2 class="case-hero-title heading-2" data-v-dc037976 data-v-965558e3>{{ localizedCaseName(nextCase) }}</h2>
         </div>
       </a>
     </div>
@@ -220,8 +220,8 @@
     >
       <div class="case-next-widget__info" data-v-6b97b7b7>
         <div class="case-next-widget__info__inner" data-v-6b97b7b7>
-          <div class="case-next-widget__name" data-v-6b97b7b7>{{ nextCase.name }}</div>
-          <div class="case-next-widget__category" data-v-6b97b7b7>{{ tr(nextCategory) }}</div>
+          <div class="case-next-widget__name" data-v-6b97b7b7>{{ localizedCaseName(nextCase) }}</div>
+          <div class="case-next-widget__category" data-v-6b97b7b7>{{ nextCategory }}</div>
         </div>
       </div>
       <div class="case-next-widget__action" data-v-6b97b7b7>
@@ -293,7 +293,8 @@ const nextCase = computed(() => casesData.value[nextSlug.value] || caseObj.value
 const nextText = computed(() => getTextColorForBg(nextCase.value?.color, nextCase.value?.theme));
 const nextCategory = computed(() => {
   const g = (siteConfig.value?.groups || []).find((grp: any) => grp.caseSlugs?.includes(nextCase.value?.slug));
-  return g?.category || "";
+  if (locale.value === "de" && g?.translations?.de?.category) return g.translations.de.category;
+  return tr(g?.category || "");
 });
 
 const titleWords = computed(() => localizedCaseName(caseObj.value).split(" "));

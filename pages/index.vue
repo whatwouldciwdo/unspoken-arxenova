@@ -109,7 +109,7 @@
                 <FolderTag
                   v-for="(tabCase, tIdx) in group.cases"
                   :key="tabCase.slug"
-                  :label="tabCase.name"
+                  :label="localizedField(tabCase, 'name')"
                   :text-color="c.textColor"
                   :bg-color="c.color"
                   :visible="tIdx === pIdx"

@@ -1,8 +1,8 @@
 {
   "siteConfig": {
-    "logoText": "DZUL'S FILE",
+    "logoText": "Dzul's Files",
     "seo": {
-      "title": "Dzul’s File—Unspoken Archives",
+      "title": "Dzul's Files—Unspoken Archives",
       "description": "A personal archive chronicling the unspoken weight of everyday life—capturing quiet frustrations, fleeting reflections, and the winding journey of becoming who I am today."
     },
     "nav": [
@@ -63,31 +63,43 @@
     "groups": [
       {
         "id": "45facb0f-ac53-4ef5-9333-71c9c093c77f",
-        "category": "Organic & Early Modernism",
-        "descHtml": "<p>The movement that broke from European convention before Europe finished writing its manifesto. Buildings designed around human life, natural landscape, and open space — where structure followed environment, not the other way around. The root system beneath everything American Modernism would later become.</p>",
+        "category": "The Unspoken & Midnight Notes",
+        "descHtml": "<p>Thoughts carried alone long after the day goes quiet. A collection of unvoiced grievances, late-night reckonings, and mental drafts never meant for polite conversation—preserved here so they no longer have to echo solely inside one head.</p>",
         "color": "#191919",
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
           "frank-lloyd-wright",
           "irving-gill"
-        ]
+        ],
+        "translations": {
+          "de": {
+            "category": "Ungesagtes & Mitternachtsnotizen",
+            "descHtml": "<p>Gedanken, die allein getragen werden, lange nachdem der Tag verstummt ist. Eine Sammlung unausgesprochener Beschwerden, nächtlicher Abrechnungen und innerer Entwürfe, die nie für höfliche Gespräche bestimmt waren – hier bewahrt, damit sie nicht länger nur in einem einzigen Kopf widerhallen.</p>"
+          }
+        }
       },
       {
         "id": "179ecd1e-2b1d-4b12-891a-72fedb12c4e0",
-        "category": "Expressive",
-        "descHtml": "<p>Where function alone was never enough. These architects pushed form, material, and structure into territory that was confrontational, sculptural, and deeply personal. Every surface carried an argument, every material choice a point of view. Buildings that refused to stand quietly in the background and never apologized for it.</p>",
+        "category": "Lost Sparks & Quiet Scars",
+        "descHtml": "<p>Records of withdrawal, invisible wounds, and the slow reckoning with past trauma. Here lie the chapters where distance felt safer than connection—honest accounts of losing momentum, falling short, and learning how to endure the silence.</p>",
         "color": "#191919",
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
           "frank-gehry"
-        ]
+        ],
+        "translations": {
+          "de": {
+            "category": "Verlorene Funken & Stille Narben",
+            "descHtml": "<p>Aufzeichnungen über Rückzug, unsichtbare Wunden und die langsame Auseinandersetzung mit vergangenen Traumata. Hier liegen die Kapitel, in denen Distanz sicherer schien als Nähe – ehrliche Berichte über verlorene Energie, Rückschläge und die Kunst, die Stille auszuhalten.</p>"
+          }
+        }
       },
       {
         "id": "20a77ccd-5a5d-40c5-a6ff-0a84b77a4573",
-        "category": "Monumental Modernism",
-        "descHtml": "<p>Architecture at the scale of civilization — civic, institutional, and built to outlast the moment. These buildings draw on mass, geometry, and the precise control of light to create spaces that feel both inevitable and timeless. Modernism stripped of sentimentality, left with only what matters.</p>",
+        "category": "Craft, Love & Rekindled Light",
+        "descHtml": "<p>Proof that quietness never extinguished the will to build. These dossiers trace the anchors that steady his days: the joy of creating digital systems from scratch, the discipline of meaningful work, and the rare, grounding warmth of the people he loves.</p>",
         "color": "#191919",
         "bgColor": "#EBEBEB",
         "theme": "light",
@@ -95,26 +107,38 @@
           "louis-kahn",
           "i-m-pei",
           "paul-rudolph"
-        ]
+        ],
+        "translations": {
+          "de": {
+            "category": "Schaffen, Liebe & Neues Licht",
+            "descHtml": "<p>Ein Beweis dafür, dass die Stille den Willen zum Gestalten nie ausgelöscht hat. Diese Akten zeichnen die Anker nach, die seine Tage tragen: die Freude, digitale Systeme aus dem Nichts zu erschaffen, die Disziplin sinnvoller Arbeit und die seltene, erdende Wärme der Menschen, die er liebt.</p>"
+          }
+        }
       },
       {
         "id": "a61b6495-617c-4fc0-bffd-d5faa11adc1b",
-        "category": "Contextual & Transitional Architecture",
-        "descHtml": "<p>Architecture shaped by place, culture, and continuity rather than formal invention alone. Mix of tradition and modernity through local materials, historical reference, and environmental logic that resist the impulse to impose and choose instead to belong. A quiet but foundational thread in the fabric of American architectural identity.</p>",
+        "category": "Fragments & Hidden Ciphers",
+        "descHtml": "<p>Small photographs, passing moments, and deliberate riddles tucked between the margins. Not every detail in this archive declares itself openly; some truths are folded into puzzles, waiting patiently for the reader willing to look twice.</p>",
         "color": "#191919",
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
           "mary-colter",
           "louis-sullivan"
-        ]
+        ],
+        "translations": {
+          "de": {
+            "category": "Fragmente & Verborgene Rätsel",
+            "descHtml": "<p>Kleine Fotografien, flüchtige Augenblicke und bewusste Rätsel, versteckt zwischen den Zeilen. Nicht jedes Detail in diesem Archiv gibt sich offen zu erkennen; manche Wahrheiten sind in Rätsel gefaltet und warten geduldig auf jene, die bereit sind, ein zweites Mal hinzusehen.</p>"
+          }
+        }
       }
     ]
   },
   "aboutData": {
     "seo": {
-      "title": "About Mosby’s Files—The Archive & The Idea",
-      "description": "Why American Modernism deserves a seat next to Bauhaus. The story behind Mosbyfiles, its editorial approach, and the architects we chose."
+      "title": "About Dzul's Files—The Archive & The Idea",
+      "description": "Why American Modernism deserves a seat next to Bauhaus. The story behind Dzul's Files, its editorial approach, and the architects we chose."
     },
     "title": "Bauhaus. Bauhaus. Bauhaus. Say the word and watch every designer in the room nod.",
     "descHtml": "<p>\"What principles guided your design system?\" \"Well, you know—I'm a huge admirer of the Bauhaus school, so my work follows the same principles established in the early twentieth century...\"</p><p>That conversation plays on loop across design studios, architecture firms, editorial offices. And there's nothing wrong with it—digging into old movements is genuinely useful. It only becomes a problem when Bauhaus stops being a source of actual thought and becomes a shield against the absence of it. </p><p>Architecture, graphic design, fashion, interfaces, music—everywhere you look, someone's invoking the German school as an intellectual alibi. Fair enough: its influence is real and immense. But the story of modernism doesn't end in Dessau. Running parallel to it were Soviet Constructivism, Dutch De Stijl, and American Modernism. The last one gets the least airtime—which is a mistake, because its contribution to contemporary architecture and visual culture cuts just as deep.</p><p>The people behind this site studied architecture under the old post-Soviet educational system in Ukraine during the 2000s and 2010s. That came with its own specific flavor. More importantly, there was one real advantage: we were shown modernism not as a single linear story, but as a network of parallel movements. Similar ideas erupting in different corners of the world almost simultaneously. Artists, architects, and engineers, all searching for a new language for a new era: standardization, industry, function, simplicity, the refusal of unnecessary ornament. The only difference was which flags those ideas flew under—and which political regimes would later amplify them, mutate them, or bury them alive.</p><p>Alongside the European modernists—Bauhaus, Jan Tschichold, Gerrit Rietveld—emerged Soviet Constructivists. Both movements drove toward modernization, standardization, industrial logic. Both built a new grammar of minimalism, function, and form. But these ideas fractured across wildly different social, political, and cultural realities. In the USSR, Stalinist repression erased the modernists entirely. El Lissitzky, one of the most electrifying minds Soviet Constructivism produced, left behind almost nothing built. A single realized project was a staircase at a sanatorium in Kislovodsk. The rest—the manifestos, the spatial experiments, the radical typography—lived on paper, because paper was safer than concrete.</p><p>Meanwhile, Germany had its own way of killing good ideas. Tschichold—the man who essentially wrote the rulebook for modern typography—publicly renounced his own revolutionary ideas under Nazi pressure, retreating into classicism. And Hitler, with characteristic irony, began mandating pitched roofs and timber-frame construction across the Reich. There's a street near the Uncle Tom's Cabin U-Bahn station in suburban Berlin that makes this collision almost unbearably visible: modernist minimal housing on one side, Nazi-era buildings on the other—stone-faced, medieval-looking, built in the 1930s. Same decade, same city, but totally different civilizations.<br>American Modernism was the third force, and it played by different rules entirely. Unlike its European and Soviet counterparts, American architecture never got strangled by political purges, ideological prohibitions, or the total erasure of war. It had room to breathe, to evolve, to take risks over decades. The United States in the early twentieth century was deep inside its second Industrial Revolution: mass production, assembly-line logic, rapid steel-frame construction, aggressive experimentation with glass, concrete, and new materials. That industrial reality rewired architectural thinking itself.</p><p>This site exists to give that third force its proper seat at the table.</p><p>In America, architecture stopped being a conversation about the art of facades and became a system: structure, function, space, material, production, and the human being inside all of it. And to be honest, architecture has never been a discipline operating in isolation—it breathes the same air as the era that produces it, and that breath moves through art, culture, and everything else. Looking at these architects means looking at the era itself.</p><p>These conditions gave the American Modernist tradition a handful of defining characteristics that shaped our selection of architects for this site:</p><ul><li><p>The use of industrial materials and systems that made it possible to build faster, higher, and with more audacity than anyone had before.</p></li><li><p>Revolutionary ideas about the integration of architecture into the natural environment—buildings that don't conquer a landscape but start a dialogue with it.</p></li><li><p>Bold formal moves dictated by function, structure, and clarity, not decoration for decoration's sake. </p></li></ul><p>We built this website to replicate the feeling of opening an old folder—a carefully assembled archive belonging to someone obsessed not just with history, but with the people who made it. It's not a dry catalog. Not a textbook. Think of it as a researcher's desk: folders, blueprints, clippings, margin notes, all pulled together in one place. </p><p>Some of the names here, like I.M. Pei or Frank Gehry, won't appear on a standard list of early American modernists. We included them not as members of a single period, but as carriers of a wider tradition. Architects who took modernism's core ideas and ran with them deep into the second half of the twentieth century, building the bridge to the architecture of today.</p><p>The folder's open. We won't tell you where to start.</p>",
@@ -148,10 +172,10 @@
   "casesData": {
     "frank-lloyd-wright": {
       "slug": "frank-lloyd-wright",
-      "name": "Frank Lloyd Wright",
-      "seoTitle": "Frank Lloyd Wright—Mosby’s Files",
-      "color": "#1E4BD7",
-      "theme": "light",
+      "name": "After Midnight",
+      "seoTitle": "After Midnight—Dzul's Files",
+      "color": "#77989C",
+      "theme": "dark",
       "bottomOffsetLg": "30",
       "bottomOffsetMd": "35",
       "bottomOffsetSm": "35",
@@ -651,13 +675,18 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nach Mitternacht"
+        }
+      }
     },
     "irving-gill": {
       "slug": "irving-gill",
-      "name": "Irving Gill",
-      "seoTitle": "Irving Gill—Mosby’s Files",
-      "color": "#D71E1E",
+      "name": "Unmailed Letters",
+      "seoTitle": "Unmailed Letters—Dzul's Files",
+      "color": "#57333E",
       "theme": "light",
       "bottomOffsetLg": "100",
       "bottomOffsetMd": "115",
@@ -1402,13 +1431,18 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ungesendete Briefe"
+        }
+      }
     },
     "frank-gehry": {
       "slug": "frank-gehry",
-      "name": "Frank Gehry",
-      "seoTitle": "Frank Gehry—Mosby’s Files",
-      "color": "#0C7866",
+      "name": "The Dimmed Spark",
+      "seoTitle": "The Dimmed Spark—Dzul's Files",
+      "color": "#906455",
       "theme": "light",
       "bottomOffsetLg": "105",
       "bottomOffsetMd": "105",
@@ -2041,14 +2075,19 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Der Matte Funke"
+        }
+      }
     },
     "louis-kahn": {
       "slug": "louis-kahn",
-      "name": "Louis Kahn",
-      "seoTitle": "Louis Kahn—Mosby’s Files",
-      "color": "#581E70",
-      "theme": "light",
+      "name": "Built From Zero",
+      "seoTitle": "Built From Zero—Dzul's Files",
+      "color": "#D3BB95",
+      "theme": "dark",
       "bottomOffsetLg": "85",
       "bottomOffsetMd": "85",
       "bottomOffsetSm": "85",
@@ -2789,13 +2828,18 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aus dem Nichts"
+        }
+      }
     },
     "i-m-pei": {
       "slug": "i-m-pei",
-      "name": "I. M. Pei",
-      "seoTitle": "I. M. Pei—Mosby’s Files",
-      "color": "#FFE927",
+      "name": "The Ones Who Stay",
+      "seoTitle": "The Ones Who Stay—Dzul's Files",
+      "color": "#EFE7CF",
       "theme": "dark",
       "bottomOffsetLg": "90",
       "bottomOffsetMd": "80",
@@ -3432,14 +3476,19 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Die, Die Bleiben"
+        }
+      }
     },
     "paul-rudolph": {
       "slug": "paul-rudolph",
-      "name": "Paul Rudolph",
-      "seoTitle": "Paul Rudolph—Mosby’s Files",
-      "color": "#000000",
-      "theme": "light",
+      "name": "Trials & Lessons",
+      "seoTitle": "Trials & Lessons—Dzul's Files",
+      "color": "#77989C",
+      "theme": "dark",
       "bottomOffsetLg": "150",
       "bottomOffsetMd": "140",
       "bottomOffsetSm": "150",
@@ -4198,13 +4247,18 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prüfungen & Lehren"
+        }
+      }
     },
     "mary-colter": {
       "slug": "mary-colter",
-      "name": "Mary Colter",
-      "seoTitle": "Mary Colter—Mosby’s Files",
-      "color": "#D71E1E",
+      "name": "Small Polaroids",
+      "seoTitle": "Small Polaroids—Dzul's Files",
+      "color": "#57333E",
       "theme": "light",
       "bottomOffsetLg": "95",
       "bottomOffsetMd": "90",
@@ -4838,14 +4892,19 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kleine Momente"
+        }
+      }
     },
     "louis-sullivan": {
       "slug": "louis-sullivan",
-      "name": "Louis Sullivan",
-      "seoTitle": "Louis Sullivan—Mosby’s Files",
-      "color": "#1E4BD7",
-      "theme": "light",
+      "name": "The Cipher",
+      "seoTitle": "The Cipher—Dzul's Files",
+      "color": "#EFE7CF",
+      "theme": "dark",
       "bottomOffsetLg": "120",
       "bottomOffsetMd": "110",
       "bottomOffsetSm": "110",
@@ -5314,7 +5373,12 @@
             }
           ]
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Die Chiffre"
+        }
+      }
     }
   }
 }

@@ -103,12 +103,24 @@
                 <input v-model="editingCase.color" type="color" class="color-picker" />
                 <input v-model="editingCase.color" class="admin-input" />
               </div>
+              <div class="palette-swatches" title="Antique Pages palette">
+                <button
+                  v-for="sw in ANTIQUE_PALETTE"
+                  :key="sw.hex"
+                  type="button"
+                  class="palette-swatch"
+                  :class="{ active: editingCase.color?.toUpperCase() === sw.hex }"
+                  :style="{ background: sw.hex }"
+                  :title="`${sw.name} (${sw.hex})`"
+                  @click="applyFolderSwatch(sw)"
+                />
+              </div>
             </label>
             <label class="field">
               <span>Tab text color</span>
               <select v-model="editingCase.theme" class="admin-input">
-                <option value="dark">White (dark folder)</option>
-                <option value="light">Black (light folder)</option>
+                <option value="light">White text (dark folder)</option>
+                <option value="dark">Black text (light folder)</option>
               </select>
             </label>
           </div>
@@ -467,6 +479,20 @@ function selectCase(slug: string) {
   editingGroupId.value = grp?.id || db.value?.siteConfig?.groups?.[0]?.id || "";
 }
 
+const ANTIQUE_PALETTE = [
+  { name: "Antique Burgundy", hex: "#57333E", theme: "light" },
+  { name: "Antique Umber", hex: "#906455", theme: "light" },
+  { name: "Antique Kraft", hex: "#D3BB95", theme: "dark" },
+  { name: "Antique Parchment", hex: "#EFE7CF", theme: "dark" },
+  { name: "Antique Slate", hex: "#77989C", theme: "dark" },
+];
+
+function applyFolderSwatch(sw: { hex: string; theme: string }) {
+  if (!editingCase.value) return;
+  editingCase.value.color = sw.hex;
+  editingCase.value.theme = sw.theme;
+}
+
 function createNewFolder() {
   language.value = 'en';
   const slug = `story-${Date.now().toString(36)}`;
@@ -474,8 +500,8 @@ function createNewFolder() {
     slug,
     name: "Untitled story",
     seoTitle: "Untitled story",
-    color: "#1E4BD7",
-    theme: "dark",
+    color: "#57333E",
+    theme: "light",
     bottomOffsetLg: "30",
     bottomOffsetMd: "30",
     bottomOffsetSm: "30",
@@ -956,4 +982,8 @@ onMounted(async () => {
 .edition-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; border-top:1px solid currentColor; padding-top:1rem; }
 .edition-bar strong { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin-right:auto; }
 .edition-bar [aria-pressed="true"] { background:#fdfaf7; color:#191919; }
+.palette-swatches { display:flex; gap:.45rem; margin-top:.45rem; flex-wrap:wrap; }
+.palette-swatch { width:24px; height:24px; border-radius:4px; border:2px solid rgba(255,255,255,.25); cursor:pointer; padding:0; transition:transform .15s ease, border-color .15s ease; }
+.palette-swatch:hover { transform:scale(1.1); border-color:#fff; }
+.palette-swatch.active { border-color:#ffe927; box-shadow:0 0 0 1px #ffe927; }
 </style>
