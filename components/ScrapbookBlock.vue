@@ -290,17 +290,31 @@ const videoThumbStyle = computed(() => {
   };
 });
 
+function resolveLocalizedPopup(rawPopup: any) {
+  if (!rawPopup) return rawPopup;
+  const deP = rawPopup?.translations?.de;
+  if (locale.value === "de" && deP) {
+    return {
+      ...rawPopup,
+      title: deP.title || rawPopup.title,
+      desc: deP.desc || rawPopup.desc,
+      source: deP.source || rawPopup.source,
+    };
+  }
+  return rawPopup;
+}
+
 function onPhotoClick() {
   if (justDragged.value || props.item.decorative) return;
-  openLightbox({ kind: "photo", image: props.item.image, alt: props.item.alt, popup: props.item.popup });
+  openLightbox({ kind: "photo", image: props.item.image, alt: props.item.alt, popup: resolveLocalizedPopup(props.item.popup) });
 }
 function onVideoClick() {
   if (justDragged.value) return;
   openLightbox({
     kind: "video",
     embed: props.item.embed,
-    title: props.item.title,
-    popup: props.item.popup || { desc: props.item.descHtml },
+    title: loc("title") || props.item.title,
+    popup: resolveLocalizedPopup(props.item.popup) || { desc: loc("descHtml") || props.item.descHtml },
   });
 }
 function onPdfClick() {
@@ -309,7 +323,7 @@ function onPdfClick() {
     kind: "pdf",
     image: props.item.image,
     pdfLink: props.item.pdfLink,
-    popup: props.item.popup || { desc: props.item.desc, source: props.item.source },
+    popup: resolveLocalizedPopup(props.item.popup) || { desc: loc("desc") || props.item.desc, source: props.item.source },
   });
 }
 

@@ -181,7 +181,10 @@
           <div class="sb-list">
             <div v-for="(sb, sbIdx) in editingCase.scrapbook" :key="sb.id || sbIdx" class="sb-card">
               <div class="sb-card__head">
-                <strong>Block #{{ sbIdx + 1 }} — Position X: {{ sb.transforms?.positionX || 0 }}%, Y: {{ sb.transforms?.positionY || 0 }}%</strong>
+                <strong>
+                  Block #{{ sbIdx + 1 }}{{ sb.name ? ` — ${sb.name}` : "" }}
+                  <span style="opacity:0.55;font-weight:400;">(X: {{ sb.transforms?.positionX || 0 }}%, Y: {{ sb.transforms?.positionY || 0 }}%)</span>
+                </strong>
                 <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" @click="editingCase.scrapbook.splice(sbIdx, 1)">
                   Delete block
                 </button>
@@ -197,75 +200,15 @@
                 </label>
               </div>
 
-              <div v-for="(item, iIdx) in sb.items" :key="item.id || iIdx" class="sb-child">
-                <div class="sb-child__type">{{ item.type }}</div>
-
-                <template v-if="item.type === 'content-note'">
-                  <div class="form-row form-row--3">
-                    <label class="field"><span>Note title</span><input v-model="itemText(item).name" class="admin-input" /></label>
-                    <label class="field"><span>Year / label</span><input v-model="itemText(item).year" class="admin-input" /></label>
-                    <label class="field">
-                      <span>Paper color</span>
-                      <div class="color-field">
-                        <input v-model="item.bgColor" type="color" class="color-picker" />
-                        <input v-model="item.bgColor" class="admin-input" />
-                      </div>
-                    </label>
-                  </div>
-                  <label class="field">
-                    <span>Note text</span>
-                    <textarea v-model="itemText(item).descHtml" class="admin-textarea" rows="3" />
-                  </label>
-                </template>
-
-                <template v-else-if="item.type === 'content-photo'">
-                  <div class="upload-row">
-                    <input v-model="item.image" class="admin-input" placeholder="Photo URL or path" />
-                    <label class="admin-btn upload-btn">
-                      Upload
-                      <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (item.image = url))" />
-                    </label>
-                  </div>
-                  <img v-if="item.image" :src="item.image" class="thumb-preview" />
-                </template>
-
-                <template v-else-if="item.type === 'content-audio'">
-                  <div class="form-row">
-                    <label class="field"><span>Audio / voice note title</span><input v-model="itemText(item).title" class="admin-input" /></label>
-                    <label class="field"><span>Subtitle</span><input v-model="itemText(item).caption" class="admin-input" /></label>
-                  </div>
-                  <div class="upload-row">
-                    <input v-model="item.audioSrc" class="admin-input" placeholder="/uploads/... (mp3/m4a/wav)" />
-                    <label class="admin-btn upload-btn">
-                      Upload Audio
-                      <input type="file" accept="audio/*" hidden @change="uploadToTarget($event, (url) => (item.audioSrc = url))" />
-                    </label>
-                  </div>
-                </template>
-
-                <template v-else-if="item.type === 'content-video'">
-                  <div class="form-row">
-                    <label class="field"><span>Video title</span><input v-model="itemText(item).title" class="admin-input" /></label>
-                    <label class="field"><span>Subtitle / caption</span><input v-model="itemText(item).descHtml" class="admin-input" placeholder="e.g. Song / Artist" /></label>
-                  </div>
-                  <label class="field">
-                    <span>Link YouTube / Vimeo Embed</span>
-                    <input v-model="item.embed" class="admin-input" placeholder="https://youtu.be/..." />
-                  </label>
-                  <div class="upload-row">
-                    <input v-model="item.thumbnail" class="admin-input" placeholder="Thumbnail URL" />
-                    <button type="button" class="admin-btn" @click="applyYoutubeThumb(item)">YouTube cover</button>
-                    <label class="admin-btn upload-btn">
-                      Upload Thumb
-                      <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => setVideoThumb(item, url))" />
-                    </label>
-                  </div>
-                </template>
-
-                <template v-else>
-                  <p class="admin-sub" style="margin:0;">Visual element ({{ item.type }}) — original position and content are preserved.</p>
-                </template>
-              </div>
+              <AdminScrapbookItem
+                v-for="(item, iIdx) in sb.items"
+                :key="item.id || iIdx"
+                :item="item"
+                :language="language"
+                :upload-file="uploadToTarget"
+                :notify="showToast"
+                @remove="sb.items.splice(iIdx, 1)"
+              />
             </div>
           </div>
         </div>
@@ -416,12 +359,21 @@ watch([language, editingCase, tab], async ([edition, story], _, onCleanup) => {
     const german = itemText(story);
     fill(story, german, ['name']);
     fill(story.sheet, german.sheet ??= {}, ['bornLabel', 'born', 'diedLabel', 'died', 'descHtml']);
-    for (const block of story.scrapbook || []) {
-      for (const item of block.items || []) {
-        if (['content-note', 'content-video', 'content-audio'].includes(item.type)) {
-          fill(item, itemText(item), ['name', 'year', 'title', 'caption', 'descHtml']);
-        }
+    const fillItem = (item: any) => {
+      if (['content-note', 'content-video', 'content-audio', 'content-pdf'].includes(item.type)) {
+        fill(item, itemText(item), ['name', 'year', 'title', 'caption', 'descHtml', 'desc']);
       }
+      if (item.popup && typeof item.popup.desc === 'string') {
+        item.popup.translations ??= {};
+        item.popup.translations.de ??= {};
+        fill(item.popup, item.popup.translations.de, ['title', 'desc']);
+      }
+      if (item.type === 'content-stack') {
+        for (const child of item.photos || []) fillItem(child);
+      }
+    };
+    for (const block of story.scrapbook || []) {
+      for (const item of block.items || []) fillItem(item);
     }
   }
 
@@ -578,30 +530,6 @@ async function uploadToTarget(e: Event, setter: (url: string) => void) {
     busy.value = false;
     input.value = "";
   }
-}
-
-function setVideoThumb(item: any, url: string) {
-  item.thumbnail = url;
-  item.thumbnailTransforms = {
-    positionX: "0",
-    positionY: "0",
-    xReversed: false,
-    yReversed: false,
-    width: "100",
-    rotation: "0",
-    transformOrigin: "center",
-  };
-}
-
-function applyYoutubeThumb(item: any) {
-  const raw = String(item?.embed || "");
-  const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-  if (!m) {
-    showToast("Paste a valid YouTube link first.");
-    return;
-  }
-  setVideoThumb(item, `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`);
-  showToast("YouTube cover applied.");
 }
 
 async function saveCurrentCase() {
@@ -1000,8 +928,12 @@ onMounted(async () => {
   font-size: 11px;
   color: #ffe927;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
 }
+.palette-swatches { display:flex; gap:.45rem; margin-top:.45rem; flex-wrap:wrap; }
+.palette-swatch { width:24px; height:24px; border-radius:4px; border:2px solid rgba(255,255,255,.25); cursor:pointer; padding:0; transition:transform .15s ease, border-color .15s ease; }
+.palette-swatch:hover { transform:scale(1.1); border-color:#fff; }
+.palette-swatch.active { border-color:#ffe927; box-shadow:0 0 0 1px #ffe927; }
 </style>
 
 <style scoped>
@@ -1011,8 +943,4 @@ onMounted(async () => {
 .edition-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; border-top:1px solid currentColor; padding-top:1rem; }
 .edition-bar strong { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin-right:auto; }
 .edition-bar [aria-pressed="true"] { background:#fdfaf7; color:#191919; }
-.palette-swatches { display:flex; gap:.45rem; margin-top:.45rem; flex-wrap:wrap; }
-.palette-swatch { width:24px; height:24px; border-radius:4px; border:2px solid rgba(255,255,255,.25); cursor:pointer; padding:0; transition:transform .15s ease, border-color .15s ease; }
-.palette-swatch:hover { transform:scale(1.1); border-color:#fff; }
-.palette-swatch.active { border-color:#ffe927; box-shadow:0 0 0 1px #ffe927; }
 </style>

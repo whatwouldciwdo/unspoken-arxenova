@@ -22,8 +22,8 @@
             {{ tr(payload.popup?.title || payload.title) }}
           </h3>
           <div v-if="payload.popup?.desc" class="mosby-popup__sidebar-desc" v-html="tr(payload.popup.desc)" />
-          <div v-if="payload.popup?.source" class="mosby-popup__sidebar-source">
-            {{ t("popup.source") }} {{ payload.popup.source }}
+          <div v-if="formattedSource" class="mosby-popup__sidebar-source">
+            {{ t("popup.source") }} {{ formattedSource }}
           </div>
           <a
             v-if="payload.pdfLink"
@@ -45,8 +45,16 @@ import { toEmbedUrl } from "~/utils/mosbyHelpers";
 
 const { isOpen, payload, closeLightbox } = useLightbox();
 const { t, tr } = useLocale();
+const formattedSource = computed(() => {
+  const src = payload.value?.popup?.source;
+  if (!src) return "";
+  if (Array.isArray(src)) {
+    return src.map((s: any) => (typeof s === "string" ? s : s?.text || s?.link || "")).filter(Boolean).join(", ");
+  }
+  return String(src);
+});
 const hasSidebar = computed(
-  () => Boolean(payload.value?.popup?.title || payload.value?.title || payload.value?.popup?.desc || payload.value?.popup?.source || payload.value?.pdfLink)
+  () => Boolean(payload.value?.popup?.title || payload.value?.title || payload.value?.popup?.desc || formattedSource.value || payload.value?.pdfLink)
 );
 
 onMounted(() => {
