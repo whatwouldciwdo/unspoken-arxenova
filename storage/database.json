@@ -1460,11 +1460,11 @@
       "bottomOffsetMd": "105",
       "bottomOffsetSm": "105",
       "sheet": {
-        "bornLabel": "Born:",
-        "born": "February 28, 1929, Toronto, Ontario, Canada",
-        "diedLabel": "Died:",
-        "died": "December 5, 2025 (age 96 years), Santa Monica, California, US",
-        "descHtml": "<p>Frank Gehry made architecture misbehave—and then proved it could perform. His buildings look impulsive, almost improvised, yet behind the apparent disorder lies rigorous engineering. For Gehry, form becomes the script. You enter, turn, ascend, and discover space as a sequence, especially in museums and concert halls where movement is the medium.</p><p>Unlike Wright’s rooted organicism, Gehry works with reflection and atmosphere. His skins catch sky, wind, traffic, and time. Titanium and glass become instruments, not decoration. Crucially, his “impossible” curves were made buildable through digital precision: Gehry was among the first to scale aerospace software (CATIA) into architecture. Deconstructivism, in his hands, stopped being theory and entered the skyline—cultural, commercial, unapologetically public.<br></p>",
+        "bornLabel": "Period:",
+        "born": "Ramadan 2026",
+        "diedLabel": "Status:",
+        "died": "Still standing — Cipher [ _ _ _ ]",
+        "descHtml": "<p>It happened during Ramadan 2026—a month meant for quiet devotion and reflection, fractured instead by a betrayal from the very person he loved most. He had braced himself for many kinds of hardship in life, yet nothing had prepared him for the disorienting gravity of a heart breaking from the inside out.</p><p>What followed was neither loud nor dramatic, only relentlessly quiet. The enthusiasm he once felt for the things he genuinely loved began to fade without warning. Explanations started to feel futile, so he chose silence instead. Even in crowded rooms, he moved as though separated from everyone else by glass—living inside a mind that no longer trusted ordinary hours, and a body perpetually braced for an impact that had already landed. A brief clinical note eventually gave an official name to the aftermath, though ink on paper never softens a storm that refuses to stay in the past.</p><p>Still, he did not vanish. He kept going—not because the ache had subsided, nor because the spark had miraculously returned, but out of a quiet, unyielding duty to endure. He has to keep living, because he is a man; and some ruins must simply be carried forward on two steady feet.</p>",
         "photo": "https://a.storyblok.com/f/290489675855311/2670x3051/fe5585eaf8/frank-gehry.avif",
         "paperclips": [
           {
@@ -1481,7 +1481,7 @@
       "scrapbook": [
         {
           "id": "e7b921f2-51b9-4d17-9bbd-30f10b359c8a",
-          "name": "guggenheim",
+          "name": "when silence grew teeth",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -1567,15 +1567,22 @@
                     "rotation": "0",
                     "transformOrigin": "center"
                   },
-                  "name": "Guggenheim Museum Bilbao",
-                  "year": "1997",
-                  "descHtml": "<p>Titanium petals unfold along the Nervión River. A museum as urban catalyst — its fractured geometry rewired Bilbao’s economy and reframed architecture as a city-scale magnet.</p>",
-                  "bgColor": "#FFDE7A",
+                  "name": "When Silence Grew Teeth",
+                  "year": "Ramadan 2026",
+                  "descHtml": "<p>Fasting nights were already quiet, yet betrayal turned that stillness into something sharp. He never imagined that pain could dismantle a person so completely—especially when delivered by the hands he had trusted most.</p>",
+                  "bgColor": "#EFE7CF",
                   "textColor": "dark",
                   "size": "xs",
                   "mask": "2",
                   "marks": "",
-                  "rotation": "0"
+                  "rotation": "0",
+                  "translations": {
+                    "de": {
+                      "name": "Als die Stille Zähne Bekam",
+                      "year": "Ramadan 2026",
+                      "descHtml": "<p>Die Nächte des Fastenmonats waren ohnehin still, doch der Verrat verlieh dieser Ruhe eine schneidende Schärfe. Nie hätte er gedacht, dass Schmerz einen Menschen so grundlegend erschüttern kann – besonders aus den Händen, denen er am tiefsten vertraute.</p>"
+                    }
+                  }
                 }
               ],
               "paperclips": [
@@ -1622,8 +1629,8 @@
                   "yReversed": false
                 }
               },
-              "title": "Frank Gehry",
-              "descHtml": "THE BUILDING (2022)",
+              "title": "The Dimmed Spark",
+              "descHtml": "<p>Soundtrack — to be added</p>",
               "embed": "<div style=\"padding:56.25% 0 0 0;position:relative;\"><iframe src=\"https://player.vimeo.com/video/772351121?h=8d4f983669&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" title=\"Gehry original.mp4\"></iframe></div><script src=\"https://player.vimeo.com/api/player.js\"></script>",
               "thumbnail": "https://a.storyblok.com/f/290489675855311/1158x555/9b6a28912b/frank-gehry-08.avif",
               "thumbnailTransforms": {
@@ -1639,13 +1646,19 @@
                 "title": "",
                 "desc": "Frank Gehry Interview",
                 "source": "Vimeo"
+              },
+              "translations": {
+                "de": {
+                  "title": "Der Matte Funke",
+                  "descHtml": "<p>Soundtrack — folgt noch</p>"
+                }
               }
             }
           ]
         },
         {
           "id": "d98e4347-9ad2-45e1-b83d-f3672f87b2ad",
-          "name": "steeves house",
+          "name": "behind glass",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -1706,15 +1719,22 @@
                 "rotation": "0",
                 "transformOrigin": "center"
               },
-              "name": "Steeves House",
-              "year": "1958–1959",
-              "descHtml": "<p>The first major independent commission in which Gehry was free to strut his stuff. The house was built at the edge of a bluff overlooking the Sepulveda Pass, just in time to observe two years of construction as the 405 freeway was built down below.</p><p></p>",
-              "bgColor": "#DE96A1",
+              "name": "Behind Glass",
+              "year": "Aftermath",
+              "descHtml": "<p>The spark did not die all at once; it dimmed piece by piece. Passions lost their pull. Explaining himself grew exhausting, so he withdrew into silence—standing in crowded rooms yet feeling miles away, guarded by an alertness he could never quite switch off.</p>",
+              "bgColor": "#77989C",
               "textColor": "dark",
               "size": "l",
               "mask": "",
               "marks": "",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Hinter Glas",
+                  "year": "Nachhall",
+                  "descHtml": "<p>Der Funke erlosch nicht auf einmal; er verblasste Stück für Stück. Alte Leidenschaften verloren ihren Reiz. Sich zu erklären wurde zu mühsam, also zog er sich ins Schweigen zurück – mitten in vollen Räumen und doch meilenweit entfernt, gefangen in einer Wachsamkeit, die sich nicht mehr abschalten ließ.</p>"
+                }
+              }
             },
             {
               "id": "5bed51f7-64bc-4cff-81a5-c8dc10ed6203",
@@ -1785,7 +1805,7 @@
         },
         {
           "id": "15d926ce-d8b2-4bbe-b8e9-35778e96b261",
-          "name": "zirkel",
+          "name": "still frame",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -1840,7 +1860,7 @@
         },
         {
           "id": "2bb69926-c24b-40ec-8ef2-3f03f9613120",
-          "name": "walt disney concert hall",
+          "name": "the uncontested victor",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -1903,15 +1923,22 @@
                 "rotation": "1.50",
                 "transformOrigin": "center"
               },
-              "name": "Walt Disney Concert Hall",
-              "year": "2003",
-              "descHtml": "<p>Stainless-steel sails curve around a vineyard-style auditorium. The shell choreographs arrival and acoustics alike — an instrument you walk through before you hear.</p>",
-              "bgColor": "#8EACED",
+              "name": "The Uncontested Victor",
+              "year": "Unspoken",
+              "descHtml": "<p>What cuts deepest is not merely the betrayal itself, but having poured every ounce of effort and devotion into someone he never once wished to leave. There was no desire in him to walk away—yet what can devotion do when her past will always remain the victor?</p>",
+              "bgColor": "#D3BB95",
               "textColor": "dark",
               "size": "xl",
               "mask": "3",
               "marks": "",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Der Unangefochtene Sieger",
+                  "year": "Ungesagt",
+                  "descHtml": "<p>Am tiefsten schmerzt nicht allein der Verrat, sondern all die Hingabe und Mühe für jemanden, den er kein einziges Mal verlassen wollte. In ihm gab es keinen Wunsch zu gehen – doch was vermag Treue, wenn ihre Vergangenheit am Ende immer der Sieger bleibt?</p>"
+                }
+              }
             },
             {
               "id": "b0d62686-37aa-4bdb-8ebc-f8b0e0813ae5",
@@ -1983,7 +2010,7 @@
         },
         {
           "id": "4883e9bb-79b6-4dce-bce4-41c4256d5bf6",
-          "name": "vitra",
+          "name": "a man's arithmetic",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -2075,22 +2102,36 @@
                 "rotation": "0",
                 "transformOrigin": "center"
               },
-              "name": "Vitra Design Museum",
-              "year": "1989",
-              "descHtml": "<p>White volumes collide in controlled tension. An early manifesto in built form — fragmentation becomes composition, and deconstructivism steps out of theory into daylight.</p>",
-              "bgColor": "#FFDE7A",
-              "textColor": "dark",
+              "name": "A Man's Arithmetic",
+              "year": "Key [ _ _ _ ]",
+              "descHtml": "<p>He has to keep living—because he is a man, and a man learns to walk upright even while carrying ruin inside his chest.</p><p>For anyone reading closely, the tally of that season fits in three digits: zero desire to walk away; the third hour before dawn when the house fell silent; one shadow from her past that won without ever knocking. Keep the code—you will need it at the bottom of the stack.</p>",
+              "bgColor": "#57333E",
+              "textColor": "light",
               "size": "l",
               "mask": "",
               "marks": "2",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Die Rechnung eines Mannes",
+                  "year": "Schlüssel [ _ _ _ ]",
+                  "descHtml": "<p>Er muss weiterleben – weil er ein Mann ist, und ein Mann lernt, aufrecht zu gehen, selbst wenn er Trümmer in seiner Brust trägt.</p><p>Für jene, die genau lesen, passt die Bilanz jener Zeit in drei Ziffern: null Wille zu gehen; die dritte Stunde vor dem Morgengrauen, wenn das Haus verstummt; ein Schatten aus ihrer Vergangenheit, der gewann, ohne je anzuklopfen. Bewahre den Code – du wirst ihn ganz unten im Stapel brauchen.</p>"
+                }
+              }
             }
           ]
         }
       ],
       "translations": {
         "de": {
-          "name": "Der Matte Funke"
+          "name": "Der Matte Funke",
+          "sheet": {
+            "bornLabel": "Zeitraum:",
+            "born": "Ramadan 2026",
+            "diedLabel": "Status:",
+            "died": "Noch aufrecht — Chiffre [ _ _ _ ]",
+            "descHtml": "<p>Es geschah im Ramadan 2026 – einem Monat, der eigentlich stiller Einkehr gewidmet war und stattdessen durch den Verrat genau jenes Menschen zerbrach, den er am meisten liebte. Auf viele Härten des Lebens hatte er sich vorbereitet, doch nichts hatte ihn auf die verstörende Wucht eines Herzens vorbereitet, das von innen heraus zersplittert.</p><p>Was darauf folgte, war weder laut noch dramatisch, sondern nur unerbittlich still. Die Begeisterung für Dinge, die er einst aufrichtig geliebt hatte, verblasste ohne Vorwarnung. Erklärungen erschienen ihm plötzlich sinnlos, also wählte er das Schweigen. Selbst in vollen Räumen bewegte er sich wie hinter einer Glasscheibe – gefangen in einem Geist, der gewöhnlichen Stunden nicht mehr traute, und einem Körper, der fortwährend auf einen Schlag wartete, der längst gefallen war. Eine knappe ärztliche Notiz gab dem Nachhall schließlich einen Namen, doch Tinte auf Papier mildert keinen Sturm, der sich weigert, Vergangenheit zu bleiben.</p><p>Dennoch verschwand er nicht. Er ging weiter – nicht weil der Schmerz abgeklungen oder der Funke wundersam zurückgekehrt wäre, sondern aus einer stillen, unnachgiebigen Pflicht heraus. Er muss weiterleben, weil er ein Mann ist; und manche Trümmer trägt man schlicht auf zwei festen Füßen weiter.</p>"
+          }
         }
       }
     },
