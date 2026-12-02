@@ -81,8 +81,8 @@
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
-          "frank-lloyd-wright",
-          "irving-gill"
+          "after-midnight",
+          "unmailed-letters"
         ],
         "translations": {
           "de": {
@@ -99,7 +99,7 @@
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
-          "frank-gehry"
+          "the-dimmed-spark"
         ],
         "translations": {
           "de": {
@@ -116,9 +116,9 @@
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
-          "louis-kahn",
-          "i-m-pei",
-          "paul-rudolph"
+          "built-from-zero",
+          "the-ones-who-stay",
+          "trials-and-lessons"
         ],
         "translations": {
           "de": {
@@ -135,8 +135,8 @@
         "bgColor": "#EBEBEB",
         "theme": "light",
         "caseSlugs": [
-          "mary-colter",
-          "louis-sullivan"
+          "small-polaroids",
+          "the-cipher"
         ],
         "translations": {
           "de": {
@@ -182,8 +182,8 @@
     ]
   },
   "casesData": {
-    "frank-lloyd-wright": {
-      "slug": "frank-lloyd-wright",
+    "after-midnight": {
+      "slug": "after-midnight",
       "name": "After Midnight",
       "seoTitle": "After Midnight—Dzul's Files",
       "color": "#77989C",
@@ -694,8 +694,8 @@
         }
       }
     },
-    "irving-gill": {
-      "slug": "irving-gill",
+    "unmailed-letters": {
+      "slug": "unmailed-letters",
       "name": "Unmailed Letters",
       "seoTitle": "Unmailed Letters—Dzul's Files",
       "color": "#57333E",
@@ -1450,8 +1450,8 @@
         }
       }
     },
-    "frank-gehry": {
-      "slug": "frank-gehry",
+    "the-dimmed-spark": {
+      "slug": "the-dimmed-spark",
       "name": "The Dimmed Spark",
       "seoTitle": "The Dimmed Spark—Dzul's Files",
       "color": "#906455",
@@ -2094,8 +2094,8 @@
         }
       }
     },
-    "louis-kahn": {
-      "slug": "louis-kahn",
+    "built-from-zero": {
+      "slug": "built-from-zero",
       "name": "Built From Zero",
       "seoTitle": "Built From Zero—Dzul's Files",
       "color": "#D3BB95",
@@ -2847,8 +2847,8 @@
         }
       }
     },
-    "i-m-pei": {
-      "slug": "i-m-pei",
+    "the-ones-who-stay": {
+      "slug": "the-ones-who-stay",
       "name": "The Ones Who Stay",
       "seoTitle": "The Ones Who Stay—Dzul's Files",
       "color": "#EFE7CF",
@@ -3495,8 +3495,8 @@
         }
       }
     },
-    "paul-rudolph": {
-      "slug": "paul-rudolph",
+    "trials-and-lessons": {
+      "slug": "trials-and-lessons",
       "name": "Trials & Lessons",
       "seoTitle": "Trials & Lessons—Dzul's Files",
       "color": "#77989C",
@@ -4266,8 +4266,8 @@
         }
       }
     },
-    "mary-colter": {
-      "slug": "mary-colter",
+    "small-polaroids": {
+      "slug": "small-polaroids",
       "name": "Small Polaroids",
       "seoTitle": "Small Polaroids—Dzul's Files",
       "color": "#57333E",
@@ -4911,8 +4911,8 @@
         }
       }
     },
-    "louis-sullivan": {
-      "slug": "louis-sullivan",
+    "the-cipher": {
+      "slug": "the-cipher",
       "name": "The Cipher",
       "seoTitle": "The Cipher—Dzul's Files",
       "color": "#EFE7CF",
