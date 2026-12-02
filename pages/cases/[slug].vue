@@ -84,7 +84,56 @@
                 </div>
               </div>
 
-              <div class="case-folder-sheet-wrapper" data-v-a4205e7e data-v-f4477a96>
+              <div
+                v-if="caseObj.blurred"
+                class="case-sealed-overlay"
+                role="status"
+                aria-live="polite"
+              >
+                <div class="case-sealed-card">
+                  <p class="case-sealed-eyebrow">
+                    {{ locale === "de" ? "WIRD GERADE GESCHRIEBEN" : "CURRENTLY BEING WRITTEN" }}
+                  </p>
+                  <h2 class="case-sealed-title">
+                    {{
+                      locale === "de"
+                        ? "Dieses Kapitel wird noch geschrieben."
+                        : "This chapter is still being written."
+                    }}
+                  </h2>
+                  <p class="case-sealed-desc">
+                    {{
+                      locale === "de"
+                        ? "Der Autor fasst diese Gedanken noch in Worte. Manche Seiten brauchen mehr Zeit, um an die Oberfläche zu gelangen – schau bald wieder vorbei oder öffne eine bereits vollendete Akte im Archiv."
+                        : "The author is still putting these thoughts into words. Certain pages require more time before they surface—return soon, or open a completed dossier from the archive."
+                    }}
+                  </p>
+                  <div class="case-sealed-actions">
+                    <NuxtLink
+                      v-if="firstUnblurredCase"
+                      :to="`/cases/${firstUnblurredCase.slug}`"
+                      class="case-sealed-btn case-sealed-btn--primary"
+                    >
+                      {{
+                        locale === "de"
+                          ? `${localizedCaseName(firstUnblurredCase)} öffnen →`
+                          : `Open ${localizedCaseName(firstUnblurredCase)} →`
+                      }}
+                    </NuxtLink>
+                    <NuxtLink to="/" class="case-sealed-btn">
+                      {{ locale === "de" ? "← Zurück zum Archiv" : "← Return to Archive" }}
+                    </NuxtLink>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="case-folder-sheet-wrapper"
+                :class="{ 'is-blurred-dossier': caseObj.blurred }"
+                :aria-hidden="caseObj.blurred ? 'true' : undefined"
+                data-v-a4205e7e
+                data-v-f4477a96
+              >
                 <div ref="sheetRef" class="case-folder-sheet" data-v-f4477a96>
                   <div class="case-folder-sheet__inner" data-v-f4477a96>
                     <div class="case-folder-sheet__left" data-v-f4477a96>
@@ -123,6 +172,8 @@
 
               <div
                 class="case-folder-scrapbook"
+                :class="{ 'is-blurred-dossier': caseObj.blurred }"
+                :aria-hidden="caseObj.blurred ? 'true' : undefined"
                 :style="{
                   '--v67c6d980': `${caseObj.bottomOffsetLg || 30}rem`,
                   '--v67c6d8bd': `${caseObj.bottomOffsetMd || 30}rem`,
@@ -221,7 +272,9 @@
       <div class="case-next-widget__info" data-v-6b97b7b7>
         <div class="case-next-widget__info__inner" data-v-6b97b7b7>
           <div class="case-next-widget__name" data-v-6b97b7b7>{{ localizedCaseName(nextCase) }}</div>
-          <div class="case-next-widget__category" data-v-6b97b7b7>{{ nextCategory }}</div>
+          <div class="case-next-widget__category" data-v-6b97b7b7>
+            {{ nextCase.blurred ? (locale === "de" ? "Wird noch geschrieben" : "Still being written") : nextCategory }}
+          </div>
         </div>
       </div>
       <div class="case-next-widget__action" data-v-6b97b7b7>
@@ -290,6 +343,13 @@ const curIdx = computed(() => allSlugs.value.indexOf(caseObj.value?.slug));
 const prevSlug = computed(() => allSlugs.value[curIdx.value > 0 ? curIdx.value - 1 : allSlugs.value.length - 1] || "");
 const nextSlug = computed(() => allSlugs.value[curIdx.value < allSlugs.value.length - 1 ? curIdx.value + 1 : 0] || "");
 const nextCase = computed(() => casesData.value[nextSlug.value] || caseObj.value || {});
+const firstUnblurredCase = computed(() => {
+  for (const s of allSlugs.value) {
+    const c = casesData.value[s];
+    if (c && !c.blurred && c.slug !== caseObj.value?.slug) return c;
+  }
+  return null;
+});
 const nextText = computed(() => getTextColorForBg(nextCase.value?.color, nextCase.value?.theme));
 const nextCategory = computed(() => {
   const g = (siteConfig.value?.groups || []).find((grp: any) => grp.caseSlugs?.includes(nextCase.value?.slug));

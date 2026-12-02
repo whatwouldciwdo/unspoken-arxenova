@@ -499,3 +499,223 @@
     line-height: 1.38;
   }
 }
+
+/* Blurred / In-progress dossier mode (content only; titles stay sharp) */
+.is-blurred-dossier {
+  filter: blur(22px);
+  opacity: 0.68;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.case-folder-scrapbook.is-blurred-dossier {
+  max-height: 16rem;
+  overflow: hidden;
+  margin-bottom: 4rem !important;
+}
+.case-sealed-overlay {
+  position: absolute;
+  top: clamp(5rem, 15vh, 12rem);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding: 0 1.25rem;
+  pointer-events: none;
+}
+.case-sealed-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 36rem;
+  background: rgba(24, 21, 20, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(239, 231, 207, 0.22);
+  border-radius: 10px;
+  padding: 2.35rem 2.1rem;
+  color: #efe7cf;
+  text-align: center;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+.case-sealed-eyebrow {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d3bb95;
+  margin: 0 0 0.65rem;
+}
+.case-sealed-title {
+  font-family: "Founders Grotesk", sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fdfaf7;
+  margin: 0 0 1rem;
+}
+.case-sealed-desc {
+  font-family: Signifier, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(239, 231, 207, 0.84);
+  margin: 0 0 1.65rem;
+}
+.case-sealed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.case-sealed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 6px;
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #efe7cf;
+  border: 1px solid rgba(239, 231, 207, 0.28);
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.case-sealed-btn:hover {
+  background: rgba(239, 231, 207, 0.12);
+}
+.case-sealed-btn--primary {
+  background: #efe7cf;
+  color: #191919;
+  border-color: #efe7cf;
+  font-weight: 700;
+}
+.case-sealed-btn--primary:hover {
+  background: #d3bb95;
+  border-color: #d3bb95;
+  color: #191919;
+}
+@media only screen and (max-width: 640px) {
+  .case-sealed-overlay {
+    top: 4.5rem;
+  }
+  .case-sealed-card {
+    padding: 1.65rem 1.25rem;
+  }
+}
+
+/* Blurred / In-progress dossier mode (content only; titles stay sharp) */
+.is-blurred-dossier {
+  filter: blur(22px);
+  opacity: 0.68;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.case-folder-scrapbook.is-blurred-dossier {
+  max-height: 16rem;
+  overflow: hidden;
+  margin-bottom: 4rem !important;
+}
+.case-sealed-overlay {
+  position: absolute;
+  top: clamp(5rem, 15vh, 12rem);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding: 0 1.25rem;
+  pointer-events: none;
+}
+.case-sealed-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 36rem;
+  background: rgba(24, 21, 20, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(239, 231, 207, 0.22);
+  border-radius: 10px;
+  padding: 2.35rem 2.1rem;
+  color: #efe7cf;
+  text-align: center;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+.case-sealed-eyebrow {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d3bb95;
+  margin: 0 0 0.65rem;
+}
+.case-sealed-title {
+  font-family: "Founders Grotesk", sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fdfaf7;
+  margin: 0 0 1rem;
+}
+.case-sealed-desc {
+  font-family: Signifier, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(239, 231, 207, 0.84);
+  margin: 0 0 1.65rem;
+}
+.case-sealed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.case-sealed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 6px;
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #efe7cf;
+  border: 1px solid rgba(239, 231, 207, 0.28);
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.case-sealed-btn:hover {
+  background: rgba(239, 231, 207, 0.12);
+}
+.case-sealed-btn--primary {
+  background: #efe7cf;
+  color: #191919;
+  border-color: #efe7cf;
+  font-weight: 700;
+}
+.case-sealed-btn--primary:hover {
+  background: #d3bb95;
+  border-color: #d3bb95;
+  color: #191919;
+}
+@media only screen and (max-width: 640px) {
+  .case-sealed-overlay {
+    top: 4.5rem;
+  }
+  .case-sealed-card {
+    padding: 1.65rem 1.25rem;
+  }
+}

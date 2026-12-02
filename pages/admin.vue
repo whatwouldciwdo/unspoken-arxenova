@@ -42,21 +42,53 @@
 
       <section v-if="tab === 'cases' && db" class="admin-grid">
         <aside class="admin-sidebar">
-          <button type="button" class="admin-btn admin-btn--primary" style="width:100%;margin-bottom:1rem;" @click="createNewFolder">
+          <button type="button" class="admin-btn admin-btn--primary" style="width:100%;margin-bottom:0.6rem;" @click="createNewFolder">
             + New folder
           </button>
-          <div class="folder-list">
+          <div class="blur-bulk-bar">
             <button
+              type="button"
+              class="admin-btn admin-btn--sm"
+              :disabled="busy || !editingCase"
+              title="Blur semua folder kecuali folder yang sedang dipilih"
+              @click="bulkBlur('only-unblur')"
+            >
+              Blur lainnya
+            </button>
+            <button
+              type="button"
+              class="admin-btn admin-btn--sm"
+              :disabled="busy"
+              title="Buka blur semua folder"
+              @click="bulkBlur('unblur-all')"
+            >
+              Buka semua
+            </button>
+          </div>
+          <div class="folder-list">
+            <div
               v-for="c in allCases"
               :key="c.slug"
-              type="button"
               class="folder-item"
-              :class="{ active: selectedSlug === c.slug }"
+              :class="{ active: selectedSlug === c.slug, 'is-blurred-row': c.blurred }"
+              role="button"
+              tabindex="0"
               @click="selectCase(c.slug)"
+              @keydown.enter="selectCase(c.slug)"
             >
               <span class="folder-dot" :style="{ background: c.color }" />
               <span class="folder-name">{{ c.name }}</span>
-            </button>
+              <button
+                type="button"
+                class="blur-switch blur-switch--sm"
+                role="switch"
+                :aria-checked="Boolean(c.blurred)"
+                :title="c.blurred ? 'Blur ON — klik untuk buka' : 'Blur OFF — klik untuk blur'"
+                @click.stop="toggleCaseBlur(c)"
+              >
+                <span class="blur-switch__thumb" />
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -77,6 +109,29 @@
             <button v-for="edition in editions" :key="edition" class="admin-pill" type="button" :aria-pressed="language === edition" @click="language = edition">{{ edition === 'en' ? 'English' : 'Deutsch' }}</button>
           </div>
           <p class="admin-sub">Edit the {{ language === 'en' ? 'English' : 'German' }} text. Both editions save together. Media, layout and folder settings are shared.</p>
+
+          <div class="blur-banner" :class="{ 'is-on': editingCase.blurred }">
+            <div class="blur-banner__info">
+              <strong>Blur / Sealed Mode — {{ editingCase.blurred ? "ON" : "OFF" }}</strong>
+              <span>
+                {{
+                  editingCase.blurred
+                    ? "Folder & isinya diblur untuk pengunjung (mode draft / terkunci)."
+                    : "Folder terbuka penuh dan bisa dibaca pengunjung."
+                }}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="blur-switch"
+              role="switch"
+              :aria-checked="Boolean(editingCase.blurred)"
+              :disabled="busy"
+              @click="toggleCurrentBlur"
+            >
+              <span class="blur-switch__thumb" />
+            </button>
+          </div>
           <div class="form-row">
             <label class="field">
               <span>Story title / folder name</span>
@@ -532,6 +587,64 @@ async function uploadToTarget(e: Event, setter: (url: string) => void) {
   }
 }
 
+async function toggleCaseBlur(c: any) {
+  if (!c?.slug || busy.value) return;
+  const next = !c.blurred;
+  busy.value = true;
+  try {
+    const res = await $fetch<any>("/api/admin/blur", {
+      method: "POST",
+      body: { mode: "single", slug: c.slug, blurred: next },
+    });
+    db.value = JSON.parse(JSON.stringify(res.db));
+    if (editingCase.value?.slug === c.slug) {
+      editingCase.value.blurred = next;
+    }
+    await fetchSiteData(true);
+    showToast(next ? `"${c.name}" diblur (ON).` : `"${c.name}" dibuka (OFF).`);
+  } catch (err: any) {
+    showToast(err?.data?.statusMessage || "Gagal mengubah status blur.");
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function toggleCurrentBlur() {
+  if (!editingCase.value) return;
+  const existsInDb = Boolean(db.value?.casesData?.[editingCase.value.slug]);
+  if (!existsInDb) {
+    editingCase.value.blurred = !editingCase.value.blurred;
+    return;
+  }
+  await toggleCaseBlur(editingCase.value);
+}
+
+async function bulkBlur(mode: "only-unblur" | "unblur-all") {
+  if (busy.value) return;
+  busy.value = true;
+  try {
+    const slug = editingCase.value?.slug;
+    const res = await $fetch<any>("/api/admin/blur", {
+      method: "POST",
+      body: { mode, slug },
+    });
+    db.value = JSON.parse(JSON.stringify(res.db));
+    if (editingCase.value?.slug && db.value?.casesData?.[editingCase.value.slug]) {
+      editingCase.value.blurred = Boolean(db.value.casesData[editingCase.value.slug].blurred);
+    }
+    await fetchSiteData(true);
+    showToast(
+      mode === "only-unblur"
+        ? `Semua folder lain diblur — hanya "${editingCase.value?.name}" yang terbuka.`
+        : "Blur semua folder dimatikan (OFF)."
+    );
+  } catch (err: any) {
+    showToast(err?.data?.statusMessage || "Gagal mengubah status blur.");
+  } finally {
+    busy.value = false;
+  }
+}
+
 async function saveCurrentCase() {
   if (!editingCase.value?.slug) return;
   busy.value = true;
@@ -982,4 +1095,19 @@ onMounted(async () => {
 .edition-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; border-top:1px solid currentColor; padding-top:1rem; }
 .edition-bar strong { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin-right:auto; }
 .edition-bar [aria-pressed="true"] { background:#fdfaf7; color:#191919; }
+.blur-bulk-bar { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-bottom:.85rem; }
+.folder-name { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.folder-item.is-blurred-row .folder-name { opacity:.55; }
+.blur-banner { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 1rem; margin-bottom:1.15rem; border-radius:8px; background:#141414; border:1px solid rgba(255,255,255,.12); }
+.blur-banner.is-on { border-color:rgba(211,187,149,.55); background:rgba(87,51,62,.22); }
+.blur-banner__info { display:flex; flex-direction:column; gap:.2rem; min-width:0; }
+.blur-banner__info strong { font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#efe7cf; }
+.blur-banner__info span { font-size:12px; opacity:.72; line-height:1.4; }
+.blur-switch { position:relative; width:46px; height:26px; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:#2a2a2a; cursor:pointer; flex-shrink:0; padding:0; transition:background .2s ease, border-color .2s ease; }
+.blur-switch__thumb { position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#d4d4d4; transition:transform .2s ease, background .2s ease; }
+.blur-switch[aria-checked="true"] { background:#d3bb95; border-color:#d3bb95; }
+.blur-switch[aria-checked="true"] .blur-switch__thumb { transform:translateX(20px); background:#191919; }
+.blur-switch--sm { width:34px; height:20px; }
+.blur-switch--sm .blur-switch__thumb { width:14px; height:14px; }
+.blur-switch--sm[aria-checked="true"] .blur-switch__thumb { transform:translateX(14px); }
 </style>
