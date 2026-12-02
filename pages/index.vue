@@ -27,7 +27,7 @@
           class="section-hero__desc par-1"
           :style="initialFolderClose ? { opacity: 0 } : undefined"
           data-v-c295aa87
-          v-html="tr(siteConfig?.hero?.descHtml)"
+          v-html="localizedHeroDesc"
         />
       </div>
     </section>
@@ -73,10 +73,10 @@
               data-v-6315b3c1
             >
               <div class="stack-cover__desc caption" data-v-6315b3c1>
-                <span class="rich-text" data-v-6315b3c1 v-html="tr(group.descHtml)" />
+                <span class="rich-text" data-v-6315b3c1 v-html="localizedField(group, 'descHtml')" />
               </div>
               <div class="stack-cover__category caption" data-v-6315b3c1>
-                <span data-v-6315b3c1>{{ tr(group.category) }}</span>
+                <span data-v-6315b3c1>{{ localizedField(group, 'category') }}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="iconify iconify--custom" width="1em" height="1em" viewBox="0 0 12 12" data-v-6315b3c1>
                   <g fill="none">
                     <path d="M2.5 3.75L6.17542 8.25L9.5 3.75" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
@@ -134,14 +134,25 @@ import { getTextColorForBg } from "~/utils/mosbyHelpers";
 
 const router = useRouter();
 const { data } = useSiteData();
-const { tr } = useLocale();
+const { locale, tr } = useLocale();
 const siteConfig = computed(() => data.value?.siteConfig || {});
 const casesData = computed(() => data.value?.casesData || {});
-const heroWords = computed(() => tr(siteConfig.value?.hero?.title || "Unspoken archives").split(" "));
+
+function localizedField(obj: any, field: string) {
+  if (locale.value === "de" && obj?.translations?.de?.[field]) {
+    return obj.translations.de[field];
+  }
+  return tr(obj?.[field]);
+}
+
+const heroWords = computed(() =>
+  (localizedField(siteConfig.value?.hero, "title") || "Unspoken archives").split(" ")
+);
+const localizedHeroDesc = computed(() => localizedField(siteConfig.value?.hero, "descHtml"));
 let isOpening = false;
 
 useHead(() => ({
-  title: siteConfig.value?.seo?.title || "Mosby’s Files",
+  title: localizedField(siteConfig.value?.seo, "title") || "Dzul's Files",
 }));
 
 const groups = computed(() => {

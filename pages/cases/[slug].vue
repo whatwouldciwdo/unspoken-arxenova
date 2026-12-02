@@ -9,7 +9,7 @@
     <header class="the-sub-header" :class="{ 'is-hidden': !showSubHeader }" data-v-26cc3512 data-v-20d2d4d9>
       <div class="the-sub-header__content container" data-v-20d2d4d9>
         <a class="the-sub-header__title logo" href="#hero" data-v-20d2d4d9 @click.prevent="scrollToTop">
-          {{ caseObj.name }}
+          {{ localizedCaseName(caseObj) }}
         </a>
       </div>
     </header>
@@ -99,18 +99,18 @@
                         />
                       </div>
                       <div class="case-folder-sheet__info-wrapper" data-v-f4477a96>
-                        <div v-if="caseObj.sheet?.born" class="case-folder-sheet__info" data-v-f4477a96>
-                          <p data-v-f4477a96>{{ tr(caseObj.sheet?.bornLabel || "Born:") }}</p>
-                          <p data-v-f4477a96>{{ tr(caseObj.sheet.born) }}</p>
+                        <div v-if="localizedSheet('born')" class="case-folder-sheet__info" data-v-f4477a96>
+                          <p data-v-f4477a96>{{ localizedSheet('bornLabel') || t('case.born') }}</p>
+                          <p data-v-f4477a96>{{ localizedSheet('born') }}</p>
                         </div>
-                        <div v-if="caseObj.sheet?.died" class="case-folder-sheet__info" data-v-f4477a96>
-                          <p data-v-f4477a96>{{ tr(caseObj.sheet?.diedLabel || "Died:") }}</p>
-                          <p data-v-f4477a96>{{ tr(caseObj.sheet.died) }}</p>
+                        <div v-if="localizedSheet('died')" class="case-folder-sheet__info" data-v-f4477a96>
+                          <p data-v-f4477a96>{{ localizedSheet('diedLabel') || t('case.died') }}</p>
+                          <p data-v-f4477a96>{{ localizedSheet('died') }}</p>
                         </div>
                       </div>
                     </div>
                     <div class="case-folder-sheet__right" data-v-f4477a96>
-                      <span class="rich-text case-folder-sheet__desc" data-v-f4477a96 v-html="tr(caseObj.sheet?.descHtml || '')" />
+                      <span class="rich-text case-folder-sheet__desc" data-v-f4477a96 v-html="localizedSheet('descHtml')" />
                     </div>
                   </div>
                   <div class="case-folder-sheet__clip" data-v-f4477a96>
@@ -248,7 +248,7 @@ import { getTextColorForBg, resolveResponsiveTransform } from "~/utils/mosbyHelp
 const route = useRoute();
 const router = useRouter();
 const { data } = useSiteData();
-const { t, tr } = useLocale();
+const { locale, t, tr } = useLocale();
 const transitionMode = useTransitionMode();
 const aboutReturn = useAboutReturnState();
 
@@ -258,8 +258,20 @@ const siteConfig = computed(() => data.value?.siteConfig || {});
 const casesData = computed(() => data.value?.casesData || {});
 const caseObj = computed(() => casesData.value[slug.value] || Object.values(casesData.value)[0]);
 
+function localizedCaseName(c: any) {
+  if (locale.value === "de" && c?.translations?.de?.name) return c.translations.de.name;
+  return c?.name || "";
+}
+
+function localizedSheet(field: string) {
+  if (locale.value === "de" && caseObj.value?.translations?.de?.sheet?.[field]) {
+    return caseObj.value.translations.de.sheet[field];
+  }
+  return tr(caseObj.value?.sheet?.[field] || "");
+}
+
 useHead(() => ({
-  title: caseObj.value?.seoTitle || `${caseObj.value?.name || "File"}—Mosby’s Files`,
+  title: caseObj.value?.seoTitle || `${localizedCaseName(caseObj.value) || "File"}—Dzul's Files`,
 }));
 
 const totalGroups = computed(() => (siteConfig.value?.groups || []).length || 4);
@@ -284,7 +296,7 @@ const nextCategory = computed(() => {
   return g?.category || "";
 });
 
-const titleWords = computed(() => (caseObj.value?.name || "").split(" "));
+const titleWords = computed(() => localizedCaseName(caseObj.value).split(" "));
 
 function getSbPos(sb: any) {
   const t = resolveResponsiveTransform(sb.transforms, viewportWidth.value);

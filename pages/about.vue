@@ -3,7 +3,7 @@
     <div class="page-about__inner">
       <div class="page-about__content">
         <div class="page-about__left">
-          <h1 class="page-about__title">{{ tr(aboutData?.title) }}</h1>
+          <h1 class="page-about__title">{{ localizedAboutTitle }}</h1>
           <div class="page-about__gallery">
             <div class="about-gallery" data-v-1db14a0f>
               <div class="about-gallery__inner" data-v-1db14a0f>
@@ -24,7 +24,7 @@
                   :key="item.id || idx"
                   :class="{ 'is-active': idx === activeIdx }"
                   data-v-1db14a0f
-                  v-html="stripOuterP(tr(item.captionHtml))"
+                  v-html="stripOuterP(localizedCaption(item))"
                 />
               </div>
             </div>
@@ -52,7 +52,7 @@
             </button>
           </div>
           <div class="page-about__desc">
-            <span class="rich-text" v-html="tr(aboutData?.descHtml)" />
+            <span class="rich-text" v-html="localizedAboutDesc" />
           </div>
           <div ref="sigWrapRef" class="page-about__signature">
             <svg
@@ -113,22 +113,43 @@ const router = useRouter();
 const { data } = useSiteData();
 const { locale, setLocale, ensureTranslated, tr } = useLocale();
 const transitionMode = useTransitionMode();
+const aboutReturn = useAboutReturnState();
+const aboutData = computed(() => data.value?.aboutData || {});
+const gallery = computed(() => aboutData.value?.gallery || []);
+
+const localizedAboutTitle = computed(() => {
+  if (locale.value === "de" && aboutData.value?.translations?.de?.title) {
+    return aboutData.value.translations.de.title;
+  }
+  return tr(aboutData.value?.title);
+});
+
+const localizedAboutDesc = computed(() => {
+  if (locale.value === "de" && aboutData.value?.translations?.de?.descHtml) {
+    return aboutData.value.translations.de.descHtml;
+  }
+  return tr(aboutData.value?.descHtml);
+});
+
+function localizedCaption(item: any) {
+  if (locale.value === "de" && item?.translations?.de?.captionHtml) {
+    return item.translations.de.captionHtml;
+  }
+  return tr(item?.captionHtml);
+}
 
 async function switchAboutLang(lang: "en" | "de") {
   await setLocale(lang);
   if (lang === "de") {
     const texts: string[] = [];
-    if (aboutData.value?.title) texts.push(aboutData.value.title);
-    if (aboutData.value?.descHtml) texts.push(aboutData.value.descHtml);
+    if (aboutData.value?.title && !aboutData.value?.translations?.de?.title) texts.push(aboutData.value.title);
+    if (aboutData.value?.descHtml && !aboutData.value?.translations?.de?.descHtml) texts.push(aboutData.value.descHtml);
     (gallery.value || []).forEach((item: any) => {
-      if (item?.captionHtml) texts.push(item.captionHtml);
+      if (item?.captionHtml && !item?.translations?.de?.captionHtml) texts.push(item.captionHtml);
     });
-    ensureTranslated(texts);
+    if (texts.length) ensureTranslated(texts);
   }
 }
-const aboutReturn = useAboutReturnState();
-const aboutData = computed(() => data.value?.aboutData || {});
-const gallery = computed(() => aboutData.value?.gallery || []);
 
 useHead(() => ({
   title: aboutData.value?.seo?.title || "About",

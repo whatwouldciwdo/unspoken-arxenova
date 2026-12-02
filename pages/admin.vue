@@ -262,21 +262,27 @@
           </button>
         </div>
 
+        <div class="edition-bar" role="group" aria-label="Home language">
+          <strong>Home edition</strong>
+          <button v-for="edition in editions" :key="edition" class="admin-pill" type="button" :aria-pressed="language === edition" @click="language = edition">{{ edition === 'en' ? 'English' : 'Deutsch' }}</button>
+        </div>
+        <p class="admin-sub">Edit the {{ language === 'en' ? 'English' : 'German' }} homepage text. Both editions save together.</p>
+
         <label class="field">
           <span>Header wordmark</span>
-          <input v-model="db.siteConfig.logoText" class="admin-input" placeholder="DZUL'S FILE" />
+          <input v-model="db.siteConfig.logoText" class="admin-input" placeholder="Dzul's Files" />
         </label>
         <label class="field">
           <span>Browser title (SEO)</span>
-          <input v-model="db.siteConfig.seo.title" class="admin-input" />
+          <input v-model="itemText(db.siteConfig.seo).title" class="admin-input" />
         </label>
         <label class="field">
           <span>Hero heading</span>
-          <input v-model="db.siteConfig.hero.title" class="admin-input" />
+          <input v-model="itemText(db.siteConfig.hero).title" class="admin-input" />
         </label>
         <label class="field">
           <span>Hero description</span>
-          <textarea v-model="db.siteConfig.hero.descHtml" class="admin-textarea" rows="3" />
+          <textarea v-model="itemText(db.siteConfig.hero).descHtml" class="admin-textarea" rows="3" />
         </label>
         <div class="form-row">
           <label class="field">
@@ -285,7 +291,7 @@
           </label>
           <label class="field">
             <span>Footer credit (HTML)</span>
-            <input v-model="db.siteConfig.footer.creditHtml" class="admin-input" placeholder="Crafted with 🤍 by ..." />
+            <input v-model="itemText(db.siteConfig.footer).creditHtml" class="admin-input" placeholder="Crafted with 🤍 by ..." />
           </label>
         </div>
 
@@ -294,11 +300,11 @@
         <div v-for="(grp, idx) in db.siteConfig.groups" :key="grp.id" class="sb-card" style="margin-bottom:1rem;">
           <label class="field">
             <span>Category name #{{ idx + 1 }}</span>
-            <input v-model="grp.category" class="admin-input" />
+            <input v-model="itemText(grp).category" class="admin-input" />
           </label>
           <label class="field">
             <span>Category description</span>
-            <textarea v-model="grp.descHtml" class="admin-textarea" rows="2" />
+            <textarea v-model="itemText(grp).descHtml" class="admin-textarea" rows="2" />
           </label>
         </div>
       </section>
@@ -311,13 +317,19 @@
           </button>
         </div>
 
+        <div class="edition-bar" role="group" aria-label="About language">
+          <strong>About edition</strong>
+          <button v-for="edition in editions" :key="edition" class="admin-pill" type="button" :aria-pressed="language === edition" @click="language = edition">{{ edition === 'en' ? 'English' : 'Deutsch' }}</button>
+        </div>
+        <p class="admin-sub">Edit the {{ language === 'en' ? 'English' : 'German' }} About content. Both editions save together.</p>
+
         <label class="field">
           <span>About heading</span>
-          <input v-model="db.aboutData.title" class="admin-input" />
+          <input v-model="itemText(db.aboutData).title" class="admin-input" />
         </label>
         <label class="field">
           <span>About text (HTML / paragraphs)</span>
-          <textarea v-model="db.aboutData.descHtml" class="admin-textarea" rows="12" />
+          <textarea v-model="itemText(db.aboutData).descHtml" class="admin-textarea" rows="12" />
         </label>
 
         <hr class="admin-sep" />
@@ -341,8 +353,8 @@
           </div>
           <img v-if="item.image" :src="item.image" class="thumb-preview" />
           <label class="field" style="margin-top:0.5rem;">
-            <span>Caption</span>
-            <input v-model="item.captionHtml" class="admin-input" />
+            <span>Caption ({{ language === 'en' ? 'English' : 'Deutsch' }})</span>
+            <input v-model="itemText(item).captionHtml" class="admin-input" />
           </label>
         </div>
       </section>
@@ -367,8 +379,8 @@ const editions = ['en', 'de'] as const;
 const language = ref<'en' | 'de'>('en');
 const { deMap, loadDeTranslations } = useLocale();
 
-watch([language, editingCase], async ([edition, story], _, onCleanup) => {
-  if (edition !== 'de' || !story) return;
+watch([language, editingCase, tab], async ([edition, story], _, onCleanup) => {
+  if (edition !== 'de') return;
   let active = true;
   onCleanup(() => { active = false; });
   await loadDeTranslations();
@@ -377,20 +389,37 @@ watch([language, editingCase], async ([edition, story], _, onCleanup) => {
   function fill(source: any, target: any, keys: string[]) {
     for (const key of keys) {
       const original = source?.[key];
-      if (target[key] === undefined && typeof original === 'string' && Object.hasOwn(deMap.value, original)) {
+      if ((target[key] === undefined || target[key] === '') && typeof original === 'string' && Object.hasOwn(deMap.value, original)) {
         target[key] = deMap.value[original];
       }
     }
   }
 
-  const german = itemText(story);
-  fill(story, german, ['name']);
-  fill(story.sheet, german.sheet ??= {}, ['bornLabel', 'born', 'diedLabel', 'died', 'descHtml']);
-  for (const block of story.scrapbook || []) {
-    for (const item of block.items || []) {
-      if (['content-note', 'content-video', 'content-audio'].includes(item.type)) {
-        fill(item, itemText(item), ['name', 'year', 'title', 'caption', 'descHtml']);
+  if (story) {
+    const german = itemText(story);
+    fill(story, german, ['name']);
+    fill(story.sheet, german.sheet ??= {}, ['bornLabel', 'born', 'diedLabel', 'died', 'descHtml']);
+    for (const block of story.scrapbook || []) {
+      for (const item of block.items || []) {
+        if (['content-note', 'content-video', 'content-audio'].includes(item.type)) {
+          fill(item, itemText(item), ['name', 'year', 'title', 'caption', 'descHtml']);
+        }
       }
+    }
+  }
+
+  if (db.value?.siteConfig) {
+    fill(db.value.siteConfig.seo, itemText(db.value.siteConfig.seo), ['title']);
+    fill(db.value.siteConfig.hero, itemText(db.value.siteConfig.hero), ['title', 'descHtml']);
+    for (const grp of db.value.siteConfig.groups || []) {
+      fill(grp, itemText(grp), ['category', 'descHtml']);
+    }
+  }
+
+  if (db.value?.aboutData) {
+    fill(db.value.aboutData, itemText(db.value.aboutData), ['title', 'descHtml']);
+    for (const item of db.value.aboutData.gallery || []) {
+      fill(item, itemText(item), ['captionHtml']);
     }
   }
 });
@@ -524,7 +553,7 @@ async function saveCurrentCase() {
   if (!editingCase.value?.slug) return;
   busy.value = true;
   try {
-    editingCase.value.seoTitle = editingCase.value.name;
+    editingCase.value.seoTitle = `${editingCase.value.name}—Dzul's Files`;
     const res = await $fetch<any>(`/api/admin/cases/${editingCase.value.slug}`, {
       method: "PUT",
       body: { caseData: editingCase.value, groupId: editingGroupId.value },

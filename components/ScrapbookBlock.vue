@@ -13,10 +13,10 @@
     data-v-3c094211
   >
     <div :class="`--size-${item.size || 'm'} --mask-${item.mask || 0} --marks-${item.marks || 0} content-note`" data-v-3c094211>
-      <h3 v-if="item.name" class="content-note__title heading-4 --upp" data-v-3c094211>
-        {{ item.year ? `${tr(item.name)} (${item.year})` : tr(item.name) }}
+      <h3 v-if="item.name || item.translations?.de?.name" class="content-note__title heading-4 --upp" data-v-3c094211>
+        {{ loc('year') ? `${loc('name')} (${loc('year')})` : loc('name') }}
       </h3>
-      <span class="rich-text content-note__desc par-2" data-v-3c094211 v-html="tr(item.descHtml || '')" />
+      <span class="rich-text content-note__desc par-2" data-v-3c094211 v-html="loc('descHtml')" />
       <div class="note-overlay" data-v-3c094211 />
       <div class="note-marks" data-v-3c094211 />
     </div>
@@ -117,8 +117,8 @@
       </svg>
     </div>
     <div class="content-video__info caption" data-v-81f41c7c>
-      <strong v-if="item.title" data-v-81f41c7c>{{ tr(item.title) }}</strong>
-      <div class="rich-text" data-v-81f41c7c v-html="tr(item.descHtml || '')" />
+      <strong v-if="loc('title')" data-v-81f41c7c>{{ loc('title') }}</strong>
+      <div class="rich-text" data-v-81f41c7c v-html="loc('descHtml')" />
       <div class="note-overlay" data-v-81f41c7c />
     </div>
   </div>
@@ -178,9 +178,9 @@
     data-v-5f0098f2
   >
     <div class="content-audio__info" data-v-5f0098f2>
-      <div v-if="item.title" class="content-audio__title" data-v-5f0098f2>{{ tr(item.title) }}</div>
-      <div v-if="item.caption" class="content-audio__caption" data-v-5f0098f2>{{ tr(item.caption) }}</div>
-      <div v-if="item.descHtml" class="content-audio__desc" data-v-5f0098f2 v-html="tr(item.descHtml)" />
+      <div v-if="loc('title')" class="content-audio__title" data-v-5f0098f2>{{ loc('title') }}</div>
+      <div v-if="loc('caption')" class="content-audio__caption" data-v-5f0098f2>{{ loc('caption') }}</div>
+      <div v-if="loc('descHtml')" class="content-audio__desc" data-v-5f0098f2 v-html="loc('descHtml')" />
     </div>
     <div class="audio-player" data-v-5f0098f2 data-v-cb9d91d8>
       <button type="button" class="audio-player__button" aria-label="Play audio" data-v-cb9d91d8 @click.stop="toggleAudio">
@@ -250,8 +250,15 @@ const props = withDefaults(
 );
 
 const { openLightbox } = useLightbox();
-const { tr } = useLocale();
+const { locale, tr } = useLocale();
 const elRef = ref<HTMLElement | null>(null);
+
+function loc(field: string) {
+  if (locale.value === "de" && props.item?.translations?.de?.[field]) {
+    return props.item.translations.de[field];
+  }
+  return tr(props.item?.[field] || "");
+}
 const justDragged = ref(false);
 
 const parentScopeAttr = computed(() => {

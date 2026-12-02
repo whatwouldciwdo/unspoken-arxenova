@@ -30,7 +30,10 @@
         data-v-f982321c
       >
         <span class="rich-text" style="display:inline-flex;align-items:center;line-height:1;" data-v-f982321c>
-          <p style="margin:0;line-height:1;" v-html="locale === 'de' ? t('footer.credit') : (footer.creditHtml || t('footer.credit'))" />
+          <p
+            style="margin:0;line-height:1;"
+            v-html="locale === 'de' ? (footer.translations?.de?.creditHtml || t('footer.credit')) : (footer.creditHtml || t('footer.credit'))"
+          />
         </span>
         <img
           :src="footer.studioLogo || '/images/arxenovasocial-logo.webp'"
