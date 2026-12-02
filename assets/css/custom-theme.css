@@ -79,6 +79,39 @@
   overflow: visible;
 }
 
+.page-about__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(25, 25, 25, 0.42);
+}
+.page-about__lang-btn {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.2rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.page-about__lang-btn:hover {
+  color: #191919;
+}
+.page-about__lang-btn.is-active {
+  color: #191919;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.page-about__lang-sep {
+  opacity: 0.4;
+  user-select: none;
+}
+
 @keyframes mosbyFadeUp {
   from {
     opacity: 0;

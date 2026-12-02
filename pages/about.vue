@@ -32,6 +32,25 @@
         </div>
 
         <div class="page-about__right">
+          <div class="page-about__lang" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              class="page-about__lang-btn"
+              :class="{ 'is-active': locale === 'en' }"
+              @click="switchAboutLang('en')"
+            >
+              EN
+            </button>
+            <span class="page-about__lang-sep">/</span>
+            <button
+              type="button"
+              class="page-about__lang-btn"
+              :class="{ 'is-active': locale === 'de' }"
+              @click="switchAboutLang('de')"
+            >
+              DE
+            </button>
+          </div>
           <div class="page-about__desc">
             <span class="rich-text" v-html="tr(aboutData?.descHtml)" />
           </div>
@@ -92,8 +111,21 @@ import { ABOUT_SIGNATURE_HTML } from "~/utils/mosbyHelpers";
 
 const router = useRouter();
 const { data } = useSiteData();
-const { tr } = useLocale();
+const { locale, setLocale, ensureTranslated, tr } = useLocale();
 const transitionMode = useTransitionMode();
+
+async function switchAboutLang(lang: "en" | "de") {
+  await setLocale(lang);
+  if (lang === "de") {
+    const texts: string[] = [];
+    if (aboutData.value?.title) texts.push(aboutData.value.title);
+    if (aboutData.value?.descHtml) texts.push(aboutData.value.descHtml);
+    (gallery.value || []).forEach((item: any) => {
+      if (item?.captionHtml) texts.push(item.captionHtml);
+    });
+    ensureTranslated(texts);
+  }
+}
 const aboutReturn = useAboutReturnState();
 const aboutData = computed(() => data.value?.aboutData || {});
 const gallery = computed(() => aboutData.value?.gallery || []);
@@ -142,7 +174,7 @@ function closeAbout() {
   tl.to(".about-gallery", { y: "-60vh" }, 0);
   tl.to(".about-gallery__inner", { yPercent: 100 }, 0);
   tl.to(".about-gallery__images", { yPercent: -100 }, 0);
-  tl.to([".page-about__title", ".page-about__desc"], { opacity: 0, duration: 0.3 }, 0);
+  tl.to([".page-about__title", ".page-about__lang", ".page-about__desc"], { opacity: 0, duration: 0.3 }, 0);
 }
 
 let timer: ReturnType<typeof setInterval> | null = null;
@@ -167,7 +199,7 @@ onMounted(() => {
     tl.from(".page-about__close", { y: "60vh", opacity: 0, clearProps: "all" }, 0);
     tl.from(".about-gallery__inner", { yPercent: 100, clearProps: "yPercent" }, 0);
     tl.from(".about-gallery__images", { yPercent: -100, clearProps: "yPercent" }, 0);
-    tl.from([".page-about__title", ".page-about__desc"], { opacity: 0, clearProps: "opacity" }, 0.3);
+    tl.from([".page-about__title", ".page-about__lang", ".page-about__desc"], { opacity: 0, clearProps: "opacity" }, 0.3);
 
     if (sigWrapRef.value) {
       const paths = sigWrapRef.value.querySelectorAll<SVGPathElement>(".sig-stroke");

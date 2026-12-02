@@ -13,7 +13,7 @@
         </a>
       </div>
       <nav class="the-nav" data-v-a5248def data-v-ef15606b>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <div v-if="route.path !== '/about'" class="lang-switcher" role="group" aria-label="Language switcher">
           <button
             type="button"
             class="lang-switcher__btn"
@@ -58,7 +58,7 @@ const { data } = useSiteData();
 const { locale, setLocale, ensureTranslated, t, tr } = useLocale();
 const transitionMode = useTransitionMode();
 const aboutReturn = useAboutReturnState();
-const logoText = computed(() => data.value?.siteConfig?.logoText || "DZUL'S FILE");
+const logoText = computed(() => data.value?.siteConfig?.logoText || "Dzul's Files");
 const navItems = computed(() => data.value?.siteConfig?.nav || [{ text: "About", url: "/about" }]);
 
 async function switchLang(lang: "en" | "de") {
