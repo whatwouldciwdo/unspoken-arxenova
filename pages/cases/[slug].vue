@@ -37,7 +37,7 @@
           <span
             v-for="(word, wIdx) in titleWords"
             :key="wIdx"
-            style="display:inline-block;white-space:nowrap;margin-right:0.22em;"
+            style="display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;margin-right:0.22em;padding-bottom:0.08em;"
           >
             <span v-for="(ch, cIdx) in word" :key="cIdx" class="gsap-char" style="display:inline-block;">{{ ch }}</span>
           </span>

@@ -19,7 +19,7 @@ const isAdminRoute = computed(() => route.path.startsWith("/admin"));
 onMounted(() => {
   const savedLang = localStorage.getItem("mosby-locale");
   if (savedLang === "de") {
-    setLocale("de");
+    setLocale("de", { animate: false });
   }
   requestAnimationFrame(() => {
     isLoading.value = false;
