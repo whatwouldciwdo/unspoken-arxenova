@@ -16,12 +16,12 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: "en" },
       bodyAttrs: { class: "__body" },
-      title: "Dzul’s File—Unspoken Archives",
+      title: "Dzul's Files—Unspoken Archives",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { property: "og:url", content: "https://unspoken.arxenovasocial.com" },
-        { property: "og:site_name", content: "Dzul's File — Unspoken Archives" },
+        { property: "og:site_name", content: "Dzul's Files — Unspoken Archives" },
       ],
       link: [
         {

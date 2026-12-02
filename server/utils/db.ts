@@ -18,7 +18,19 @@ export function readDb(): DatabaseSchema {
     });
   }
   const raw = fs.readFileSync(DB_PATH, "utf8");
-  return JSON.parse(raw) as DatabaseSchema;
+  const db = JSON.parse(raw) as DatabaseSchema;
+  function normalizeBrand(record: any, key: string) {
+    if (typeof record?.[key] === "string") {
+      record[key] = record[key].replace(/\b(?:Mosbyfiles|(?:Mosby|Dzul)['’]s Files?)\b/gi, "Dzul's Files");
+    }
+  }
+  normalizeBrand(db.siteConfig, "logoText");
+  for (const seo of [db.siteConfig?.seo, db.aboutData?.seo]) {
+    normalizeBrand(seo, "title");
+    normalizeBrand(seo, "description");
+  }
+  for (const story of Object.values(db.casesData)) normalizeBrand(story, "seoTitle");
+  return db;
 }
 
 export function writeDb(data: DatabaseSchema): void {

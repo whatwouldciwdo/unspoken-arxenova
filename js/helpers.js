@@ -1,5 +1,4 @@
 
-import { MOSBY_LOGO_SVG } from "./svg-assets.js";
 
 export function escapeHtml(str = "") {
   return String(str)
@@ -97,9 +96,7 @@ export function renderHeader(siteConfig, currentPath) {
     <header class="the-header" id="site-header" data-v-a5248def>
       <div class="the-header__content container" data-v-a5248def>
         <div class="the-header__logo" data-v-a5248def>
-          <a href="/" data-nav aria-label="Mosby's Files Home" data-v-a5248def>
-            ${MOSBY_LOGO_SVG}
-          </a>
+          <a href="/" data-nav class="the-header__logo-text" aria-label="Dzul's Files Home" data-v-a5248def>Dzul's Files</a>
         </div>
         <nav class="the-nav" data-v-a5248def data-v-ef15606b>
           ${navHtml}

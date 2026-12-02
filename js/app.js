@@ -131,14 +131,14 @@ function mountRoute(cleanPath, push) {
   let postInit = null;
 
   if (cleanPath === "/about") {
-    document.title = ABOUT_DATA.seo?.title || "About—Mosby’s Files";
+    document.title = ABOUT_DATA.seo?.title || "About—Dzul's Files";
     pageHtml = renderAbout(ABOUT_DATA);
     postInit = () => initAboutInteractions(appRoot);
   } else if (cleanPath.startsWith("/cases/")) {
     const slug = cleanPath.replace("/cases/", "").split("/")[0];
     const caseObj = CASES_DATA[slug];
     if (caseObj) {
-      document.title = caseObj.seoTitle || `${caseObj.name}—Mosby’s Files`;
+      document.title = caseObj.seoTitle || `${caseObj.name}—Dzul's Files`;
       const built = renderCase(caseObj, SITE_CONFIG, CASES_DATA);
       pageHtml = built.html;
       postInit = () =>

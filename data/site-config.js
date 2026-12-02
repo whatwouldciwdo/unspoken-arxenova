@@ -1,7 +1,7 @@
 
 export const SITE_CONFIG = {
   "seo": {
-    "title": "Mosby’s Files—American Modernist Architecture",
+    "title": "Dzul's Files—American Modernist Architecture",
     "description": "A research-driven archive exploring the architects who built American Modernism—independently of Europe, and on their own radical terms."
   },
   "nav": [

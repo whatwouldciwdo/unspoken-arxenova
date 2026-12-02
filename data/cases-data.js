@@ -3,7 +3,7 @@ export const CASES_DATA = {
   "frank-lloyd-wright": {
     "slug": "frank-lloyd-wright",
     "name": "Frank Lloyd Wright",
-    "seoTitle": "Frank Lloyd Wright—Mosby’s Files",
+    "seoTitle": "Frank Lloyd Wright—Dzul's Files",
     "color": "#1E4BD7",
     "theme": "light",
     "bottomOffsetLg": "30",
@@ -568,7 +568,7 @@ export const CASES_DATA = {
   "irving-gill": {
     "slug": "irving-gill",
     "name": "Irving Gill",
-    "seoTitle": "Irving Gill—Mosby’s Files",
+    "seoTitle": "Irving Gill—Dzul's Files",
     "color": "#D71E1E",
     "theme": "light",
     "bottomOffsetLg": "100",
@@ -1390,7 +1390,7 @@ export const CASES_DATA = {
   "frank-gehry": {
     "slug": "frank-gehry",
     "name": "Frank Gehry",
-    "seoTitle": "Frank Gehry—Mosby’s Files",
+    "seoTitle": "Frank Gehry—Dzul's Files",
     "color": "#0C7866",
     "theme": "light",
     "bottomOffsetLg": "105",
@@ -2105,7 +2105,7 @@ export const CASES_DATA = {
   "louis-kahn": {
     "slug": "louis-kahn",
     "name": "Louis Kahn",
-    "seoTitle": "Louis Kahn—Mosby’s Files",
+    "seoTitle": "Louis Kahn—Dzul's Files",
     "color": "#581E70",
     "theme": "light",
     "bottomOffsetLg": "85",
@@ -2874,7 +2874,7 @@ export const CASES_DATA = {
   "i-m-pei": {
     "slug": "i-m-pei",
     "name": "I. M. Pei",
-    "seoTitle": "I. M. Pei—Mosby’s Files",
+    "seoTitle": "I. M. Pei—Dzul's Files",
     "color": "#FFE927",
     "theme": "dark",
     "bottomOffsetLg": "90",
@@ -3590,7 +3590,7 @@ export const CASES_DATA = {
   "paul-rudolph": {
     "slug": "paul-rudolph",
     "name": "Paul Rudolph",
-    "seoTitle": "Paul Rudolph—Mosby’s Files",
+    "seoTitle": "Paul Rudolph—Dzul's Files",
     "color": "#000000",
     "theme": "light",
     "bottomOffsetLg": "150",
@@ -4439,7 +4439,7 @@ export const CASES_DATA = {
   "mary-colter": {
     "slug": "mary-colter",
     "name": "Mary Colter",
-    "seoTitle": "Mary Colter—Mosby’s Files",
+    "seoTitle": "Mary Colter—Dzul's Files",
     "color": "#D71E1E",
     "theme": "light",
     "bottomOffsetLg": "95",
@@ -5141,7 +5141,7 @@ export const CASES_DATA = {
   "louis-sullivan": {
     "slug": "louis-sullivan",
     "name": "Louis Sullivan",
-    "seoTitle": "Louis Sullivan—Mosby’s Files",
+    "seoTitle": "Louis Sullivan—Dzul's Files",
     "color": "#1E4BD7",
     "theme": "light",
     "bottomOffsetLg": "120",
