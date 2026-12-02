@@ -372,22 +372,192 @@ function addStackChild(type: "content-photo" | "content-note") {
 </script>
 
 <style scoped>
+.sb-child {
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 .sb-child__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+.sb-child__type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffe927;
+  text-transform: uppercase;
 }
 .sb-child--nested {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 6px;
-  padding: 0.85rem;
-  margin-top: 0.65rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.9rem;
+  margin-top: 0.7rem;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  min-width: 0;
+}
+.form-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1024px) {
+  .form-row--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .form-row,
+  .form-row--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+  min-width: 0;
+}
+.field > span {
+  font-size: 12px;
+  opacity: 0.72;
+}
+.admin-input,
+.admin-textarea {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #fff;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.admin-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.color-field {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+.color-field .admin-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.color-picker {
+  width: 44px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.palette-swatches {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  flex-wrap: wrap;
+}
+.palette-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.palette-swatch:hover {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+.palette-swatch.active {
+  border-color: #ffe927;
+  box-shadow: 0 0 0 1px #ffe927;
+}
+.upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+.upload-row .admin-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.upload-btn {
+  white-space: nowrap;
+}
+.thumb-preview {
+  width: 160px;
+  height: 110px;
+  max-width: 100%;
+  flex-shrink: 0;
+  display: block;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0d0d;
+}
+.admin-btn {
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.admin-btn:hover {
+  background: #363636;
+}
+.admin-btn--danger {
+  background: #7f1d1d;
+  border-color: #991b1b;
+}
+.admin-btn--danger:hover {
+  background: #991b1b;
+}
+.admin-btn--sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 12px;
+}
+.admin-sub {
+  opacity: 0.7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.editor-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 .stack-editor-bar {
   display: flex;
@@ -401,7 +571,7 @@ function addStackChild(type: "content-photo" | "content-note") {
 .stack-children {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
   min-width: 0;
   max-width: 100%;
 }
