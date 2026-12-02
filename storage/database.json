@@ -3,7 +3,13 @@
     "logoText": "Dzul's Files",
     "seo": {
       "title": "Dzul's Files—Unspoken Archives",
-      "description": "A personal archive chronicling the unspoken weight of everyday life—capturing quiet frustrations, fleeting reflections, and the winding journey of becoming who I am today."
+      "description": "A personal archive chronicling the unspoken weight of everyday life—capturing quiet grievances, fleeting midnight reflections, and the subtle riddles folded into the journey of becoming who he is today.",
+      "translations": {
+        "de": {
+          "title": "Dzul's Files—Ungesagte Archive",
+          "description": "Ein persönliches Archiv über die unausgesprochene Last des Alltags – es bewahrt stille Beschwerden, flüchtige Mitternachtsgedanken und die feinen Rätsel jenes Weges, der ihn zu dem gemacht hat, der er heute ist."
+        }
+      }
     },
     "nav": [
       {
@@ -13,7 +19,13 @@
     ],
     "hero": {
       "title": "Unspoken archives",
-      "descHtml": "A personal archive chronicling the unspoken weight of everyday life—capturing quiet frustrations, fleeting reflections, and the winding journey of becoming who I am today"
+      "descHtml": "A personal archive chronicling the unspoken weight of everyday life—capturing quiet grievances, fleeting midnight reflections, and the subtle riddles folded into the journey of becoming who he is today.",
+      "translations": {
+        "de": {
+          "title": "Ungesagte Archive",
+          "descHtml": "Ein persönliches Archiv über die unausgesprochene Last des Alltags – es bewahrt stille Beschwerden, flüchtige Mitternachtsgedanken und die feinen Rätsel jenes Weges, der ihn zu dem gemacht hat, der er heute ist."
+        }
+      }
     },
     "footer": {
       "year": "2026",
