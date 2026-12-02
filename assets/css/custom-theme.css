@@ -432,3 +432,70 @@
 .the-sub-header__back:hover {
   opacity: 1;
 }
+
+/* Video card: tidy framed cover & aligned player bar */
+.content-video__player[data-v-81f41c7c] {
+  overflow: hidden;
+  color: #fff;
+}
+.content-video__player[data-v-81f41c7c] > svg {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+.content-video__info[data-v-81f41c7c] {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  min-width: 0;
+  gap: 0.2rem;
+}
+.content-video__info[data-v-81f41c7c] strong {
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 0.92rem;
+}
+.content-video__info[data-v-81f41c7c] .rich-text p {
+  margin: 0;
+  opacity: 0.88;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.content-video[data-v-81f41c7c] .note-overlay {
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.28;
+}
+.content-video--framed[data-v-81f41c7c] {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  background: #141414;
+}
+.content-video--framed .content-video__thumbnail[data-v-81f41c7c] {
+  width: 100% !important;
+  transform: none !important;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+.content-video--framed .content-video__thumbnail img[data-v-81f41c7c] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.content-video--framed .content-video__player[data-v-81f41c7c] {
+  border-radius: 0;
+  padding: 0.95rem 1.25rem;
+}
+
+/* Keep longer 3-paragraph Story Sheets comfortably above Block 1 */
+@media only screen and (min-width: 1025px) {
+  .case-folder-sheet__desc[data-v-f4477a96] {
+    gap: 1.45rem;
+    font-size: clamp(18px, 1.45vw, 22px);
+    line-height: 1.38;
+  }
+}

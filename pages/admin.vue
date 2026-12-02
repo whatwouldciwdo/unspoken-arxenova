@@ -246,13 +246,18 @@
                 <template v-else-if="item.type === 'content-video'">
                   <div class="form-row">
                     <label class="field"><span>Video title</span><input v-model="itemText(item).title" class="admin-input" /></label>
-                    <label class="field"><span>Link YouTube / Vimeo Embed</span><input v-model="item.embed" class="admin-input" /></label>
+                    <label class="field"><span>Subtitle / caption</span><input v-model="itemText(item).descHtml" class="admin-input" placeholder="e.g. Song / Artist" /></label>
                   </div>
+                  <label class="field">
+                    <span>Link YouTube / Vimeo Embed</span>
+                    <input v-model="item.embed" class="admin-input" placeholder="https://youtu.be/..." />
+                  </label>
                   <div class="upload-row">
                     <input v-model="item.thumbnail" class="admin-input" placeholder="Thumbnail URL" />
+                    <button type="button" class="admin-btn" @click="applyYoutubeThumb(item)">YouTube cover</button>
                     <label class="admin-btn upload-btn">
                       Upload Thumb
-                      <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (item.thumbnail = url))" />
+                      <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => setVideoThumb(item, url))" />
                     </label>
                   </div>
                 </template>
@@ -573,6 +578,30 @@ async function uploadToTarget(e: Event, setter: (url: string) => void) {
     busy.value = false;
     input.value = "";
   }
+}
+
+function setVideoThumb(item: any, url: string) {
+  item.thumbnail = url;
+  item.thumbnailTransforms = {
+    positionX: "0",
+    positionY: "0",
+    xReversed: false,
+    yReversed: false,
+    width: "100",
+    rotation: "0",
+    transformOrigin: "center",
+  };
+}
+
+function applyYoutubeThumb(item: any) {
+  const raw = String(item?.embed || "");
+  const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+  if (!m) {
+    showToast("Paste a valid YouTube link first.");
+    return;
+  }
+  setVideoThumb(item, `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`);
+  showToast("YouTube cover applied.");
 }
 
 async function saveCurrentCase() {
