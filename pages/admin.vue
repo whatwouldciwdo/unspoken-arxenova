@@ -224,6 +224,82 @@
 
           <hr class="admin-sep" />
           <div class="editor-head" style="margin-bottom:0.75rem;">
+            <h3 class="section-label" style="margin:0;">Cipher Vault (Secret Codes)</h3>
+            <div class="editor-actions">
+              <button type="button" class="admin-btn" @click="addVaultEntry">+ Add secret code</button>
+            </div>
+          </div>
+          <div v-if="editingCase.vault && editingCase.vault.length" class="sb-list" style="margin-bottom:1rem;">
+            <label class="field" style="max-width:220px;">
+              <span>Total index slots</span>
+              <input v-model.number="editingCase.vaultSlots" type="number" min="1" class="admin-input" placeholder="7" />
+            </label>
+            <div v-for="(entry, vIdx) in editingCase.vault" :key="entry.id || vIdx" class="sb-card">
+              <div class="sb-card__head">
+                <strong>Code #{{ vIdx + 1 }} — {{ entry.code || "Untitled" }}</strong>
+                <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" @click="editingCase.vault.splice(vIdx, 1)">
+                  Delete code
+                </button>
+              </div>
+              <div class="form-row form-row--3">
+                <label class="field">
+                  <span>Secret code</span>
+                  <input v-model="entry.code" class="admin-input" placeholder="031" />
+                </label>
+                <label class="field">
+                  <span>Stamp ref label</span>
+                  <input v-model="entry.refLabel" class="admin-input" placeholder="REF. 031" />
+                </label>
+                <label class="field">
+                  <span>Source folder ({{ language === 'en' ? 'EN' : 'DE' }})</span>
+                  <input v-model="itemText(entry).sourceFolder" class="admin-input" placeholder="The Dimmed Spark" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Unlocked title ({{ language === 'en' ? 'EN' : 'DE' }})</span>
+                  <input v-model="itemText(entry).title" class="admin-input" />
+                </label>
+                <label class="field">
+                  <span>Subtitle ({{ language === 'en' ? 'EN' : 'DE' }})</span>
+                  <input v-model="itemText(entry).subtitle" class="admin-input" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Unlocked secret story (HTML, {{ language === 'en' ? 'EN' : 'DE' }})</span>
+                <textarea v-model="itemText(entry).bodyHtml" class="admin-textarea" rows="6" />
+              </label>
+              <div class="form-row">
+                <div class="field">
+                  <span>Attached photo (optional)</span>
+                  <div class="upload-row">
+                    <input v-model="entry.image" class="admin-input" placeholder="/uploads/... (optional)" />
+                    <label class="admin-btn upload-btn">
+                      Upload
+                      <input type="file" accept="image/*" hidden @change="uploadToTarget($event, (url) => (entry.image = url))" />
+                    </label>
+                  </div>
+                  <img v-if="entry.image" :src="entry.image" class="thumb-preview" />
+                </div>
+                <div class="field">
+                  <span>Attached audio (optional)</span>
+                  <div class="upload-row">
+                    <input v-model="entry.audioSrc" class="admin-input" placeholder="/uploads/...mp3 (optional)" />
+                    <label class="admin-btn upload-btn">
+                      Upload Audio
+                      <input type="file" accept="audio/*" hidden @change="uploadToTarget($event, (url) => (entry.audioSrc = url))" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p v-else class="admin-sub" style="margin-bottom:0.5rem;">
+            No secret codes attached to this folder. Click "+ Add secret code" to enable the archival verification form on this folder's Story Sheet.
+          </p>
+
+          <hr class="admin-sep" />
+          <div class="editor-head" style="margin-bottom:0.75rem;">
             <h3 class="section-label" style="margin:0;">Scrapbook (notes, photos, audio, video)</h3>
             <div class="editor-actions">
               <button type="button" class="admin-btn" @click="addScrapbookItem('content-note')">+ Note</button>
@@ -470,11 +546,29 @@ function showToast(msg: string) {
 const allCases = computed(() => Object.values(db.value?.casesData || {}) as any[]);
 
 async function loadAll() {
-  const res = await fetchSiteData(true);
+  const res = await $fetch<any>("/api/admin/db");
   db.value = JSON.parse(JSON.stringify(res));
   if (!selectedSlug.value && allCases.value.length) {
     selectCase(allCases.value[0].slug);
   }
+}
+
+function addVaultEntry() {
+  if (!editingCase.value) return;
+  if (!Array.isArray(editingCase.value.vault)) editingCase.value.vault = [];
+  if (!editingCase.value.vaultSlots) editingCase.value.vaultSlots = 7;
+  editingCase.value.vault.push({
+    id: `vault-${Date.now().toString(36)}`,
+    code: "",
+    refLabel: "",
+    sourceFolder: "",
+    title: "",
+    subtitle: "",
+    bodyHtml: "<p></p>",
+    image: "",
+    audioSrc: "",
+    translations: { de: {} },
+  });
 }
 
 function selectCase(slug: string) {

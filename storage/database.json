@@ -4962,11 +4962,11 @@
       "bottomOffsetMd": "110",
       "bottomOffsetSm": "110",
       "sheet": {
-        "bornLabel": "Born:",
-        "born": "September 3, 1856, Boston, Massachusetts, US",
-        "diedLabel": "Died:",
-        "died": "April 14, 1924 (age 67), Chicago, Illinois, US",
-        "descHtml": "<p>Louis Sullivan gave the skyscraper its  grammar. While steel frames were  already rising in Chicago, he made height legible. Not a stack of floors—a vertical organism with base, shaft, and crown. Structure became sentence.</p><p>In 1896, he wrote the line that would echo across continents: form ever follows function. For Sullivan, this wasn’t austerity. Function generated expression. Offices demanded vertical rhythm; retail demanded openness at the corner. Even his ornament—lush, botanical, tightly disciplined—grew from structure rather than masking it. Controlled organicism, never chaos.</p><p>Working within the Chicago School’s steel logic, he translated engineering into architecture people could read. And in his studio stood a young Frank Lloyd Wright, who later called him “dear master.” The lineage is direct. The skyline changed accordingly.<br></p>",
+        "bornLabel": "Index:",
+        "born": "Bottom of the Stack",
+        "diedLabel": "Active Keys:",
+        "died": "01 / 07",
+        "descHtml": "<p>Not everything kept quiet is meant to stay hidden forever. Some memories are simply too personal to leave sitting in plain view without context—so this folder places a thin, deliberate door between casual scrolling and the moments that actually cost something to write down.</p><p>Across the other folders in this archive lie small markers: a number counted in silence, a detail easily missed on a first pass. Most visitors will move straight past them, and that is entirely fine. Nothing here asks to be solved by everyone.</p><p>For anyone who noticed a sequence above and carried it down to the bottom of the stack, the verification line below is where it belongs. What opens is not a spectacle—only the plain record behind the pages.</p>",
         "photo": "https://a.storyblok.com/f/290489675855311/2670x3051/92172e41d8/louis-sullivan.avif",
         "paperclips": [
           {
@@ -4983,7 +4983,7 @@
       "scrapbook": [
         {
           "id": "497b68d8-fb75-43ba-8cd8-12e77b8a4242",
-          "name": "wainwright",
+          "name": "why keep a lock",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -5065,10 +5065,15 @@
                     "transformOrigin": "center"
                   },
                   "image": "https://a.storyblok.com/f/290489675855311/1284x1937/c80711de08/pdf2.avif",
-                  "desc": "First Floor Plan - Fallingwater, State Route 381 (Stewart Township), Ohiopyle, Fayette County, PA Drawings from Survey HABS PA-5346",
-                  "source": "San Diego history center",
+                  "desc": "Sealed Reference Sheet — replace with your own PDF in /admin",
+                  "source": "Dzul's Files — Personal Archive",
                   "pdfLink": "https://gbbym32af9tcgjfi.public.blob.vercel-storage.com/pdf/louis_sullivan.pdf",
-                  "popup": null
+                  "popup": null,
+                  "translations": {
+                    "de": {
+                      "desc": "Versiegeltes Referenzblatt — eigenes PDF im Admin-Bereich hochladen"
+                    }
+                  }
                 }
               ],
               "paperclips": [
@@ -5096,15 +5101,22 @@
               "type": "content-note",
               "draggable": false,
               "transforms": null,
-              "name": "Wainwright Building",
-              "year": "1890–1891",
-              "descHtml": "<p>One of the first true skyscrapers. Vertical piers pull the eye upward, turning height into architectural argument rather than mere accumulation of floors.</p>",
-              "bgColor": "#79B6B2",
+              "name": "Why Keep a Lock",
+              "year": "Note I",
+              "descHtml": "<p>A lock is rarely meant to shut everyone out. More often, it works as a quiet filter—separating passing curiosity from the patience required to actually pay attention.</p>",
+              "bgColor": "#D3BB95",
               "textColor": "dark",
               "size": "l",
               "mask": "",
               "marks": "",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Warum ein Schloss",
+                  "year": "Notiz I",
+                  "descHtml": "<p>Ein Schloss soll selten alle aussperren. Meist wirkt es nur als stiller Filter – es trennt flüchtige Neugier von der Geduld, die es braucht, um wirklich hinzuhören.</p>"
+                }
+              }
             },
             {
               "id": "a9dd56f9-080c-45f5-b28f-e63331d7bde4",
@@ -5139,7 +5151,7 @@
         },
         {
           "id": "014cbbce-18ae-4664-971e-8318754c6e97",
-          "name": "guaranty",
+          "name": "how the sequences work",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -5235,15 +5247,22 @@
                 "rotation": "0",
                 "transformOrigin": "center"
               },
-              "name": "Guaranty Building",
-              "year": "1894–1896",
-              "descHtml": "<p>Steel skeleton, terracotta skin. Structure speaks through ornament-dense vegetal patterns disciplined by a clear tripartite façade.</p>",
-              "bgColor": "#DE96A1",
+              "name": "How the Sequences Work",
+              "year": "Note II",
+              "descHtml": "<p>Nothing in this register is invented at random. Every active code is drawn from the folders above—hidden in plain sentences, margins, or figures a paragraph counts without naming.</p>",
+              "bgColor": "#77989C",
               "textColor": "dark",
               "size": "l",
               "mask": "",
               "marks": "",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Wie die Folgen Entstehen",
+                  "year": "Notiz II",
+                  "descHtml": "<p>Nichts in diesem Register ist willkürlich erfunden. Jeder aktive Code stammt aus den Akten weiter oben – verborgen in schlichten Sätzen, Randnotizen oder Zahlen, die ein Absatz nennt, ohne sie auszuschreiben.</p>"
+                }
+              }
             },
             {
               "id": "02a7b3e4-8d1c-4625-99d5-785152bbc81b",
@@ -5295,7 +5314,7 @@
         },
         {
           "id": "61aa6b3b-b62f-4792-88c3-816ee145af02",
-          "name": "farmers bank",
+          "name": "first entry on record",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -5385,15 +5404,22 @@
                   "yReversed": false
                 }
               },
-              "name": "National Farmers' Bank of Owatonna",
-              "year": "1908",
-              "descHtml": "<p>A small-town bank turned luminous. Compact scale, jewel-like ornament, modern structure wrapped in warmth rather than grandeur.</p>",
-              "bgColor": "#FFDE7A",
-              "textColor": "dark",
+              "name": "First Entry on Record",
+              "year": "Ref. 01",
+              "descHtml": "<p>Only one sequence is currently active in the index, carried down from the chapter where the spark went dim. As the remaining folders are finished and unsealed, the rest of the register will quietly fill in.</p>",
+              "bgColor": "#57333E",
+              "textColor": "light",
               "size": "l",
               "mask": "6",
               "marks": "3",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Erster Eintrag im Register",
+                  "year": "Ref. 01",
+                  "descHtml": "<p>Derzeit ist nur eine einzige Folge im Verzeichnis aktiv, mitgebracht aus dem Kapitel, in dem der Funke verblasste. Sobald die übrigen Akten fertiggestellt und entsiegelt sind, füllt sich der Rest des Registers nach und nach.</p>"
+                }
+              }
             },
             {
               "id": "dbd13bf1-09bd-400e-be1e-c9fa291ac34c",
@@ -5429,9 +5455,39 @@
       ],
       "translations": {
         "de": {
-          "name": "Die Chiffre"
+          "name": "Die Chiffre",
+          "sheet": {
+            "bornLabel": "Verzeichnis:",
+            "born": "Ganz unten im Stapel",
+            "diedLabel": "Aktive Schlüssel:",
+            "died": "01 / 07",
+            "descHtml": "<p>Nicht alles, was verschwiegen wird, soll für immer verborgen bleiben. Manche Erinnerungen sind schlicht zu persönlich, um ohne Zusammenhang offen dazuliegen – darum setzt diese Akte eine dünne, bewusste Tür zwischen flüchtiges Durchblättern und jene Momente, die tatsächlich Kraft kosteten, um aufgeschrieben zu werden.</p><p>In den übrigen Akten dieses Archivs liegen kleine Hinweise verstreut: eine leise gezählte Ziffer, ein Detail, das beim ersten Lesen leicht übersehen wird. Die meisten werden einfach daran vorbeigehen, und das ist völlig in Ordnung. Nichts hier verlangt, von jedem gelöst zu werden.</p><p>Wer jedoch weiter oben eine Zahlenfolge bemerkt und bis ganz nach unten mitgebracht hat, findet unterhalb dieser Zeilen die passende Stelle dafür. Was sich öffnet, ist kein Schauspiel – sondern schlicht die ungeschminkte Aufzeichnung hinter den Seiten.</p>"
+          }
         }
-      }
+      },
+      "blurred": false,
+      "vaultSlots": 7,
+      "vault": [
+        {
+          "id": "vault-031",
+          "code": "031",
+          "refLabel": "REF. 031",
+          "sourceFolder": "The Dimmed Spark",
+          "title": "Entry 031 — Reading Backwards",
+          "subtitle": "From Ramadan 2026 back to her birthday",
+          "bodyHtml": "<p>It surfaced during Ramadan, without him ever having to search for it. One by one, traces of a past she had never truly left behind came to light on their own—clear enough that even the quietest benefit of the doubt could no longer hold them back.</p><p>Only then did an ordinary day from earlier take on its real shape. Without his knowledge, she had still gone out with someone from her past—and returned carrying a lie steady enough that he never suspected a thing.</p><p>Step back one day further, and the sequence finally meets its origin: 031, her birthday. He had poured everything into that day—choosing a gift with care, bringing flowers, arranging dinner simply to make her feel cherished. Barely twenty-four hours later, before the flowers had even begun to fade, she was already walking beside yesterday.</p><p>That is why the number stays locked here. Not out of resentment, nor to keep score—only as a quiet record of how easily sincerity can stand right beside deceit, and not recognize it until time turns the page backwards.</p>",
+          "image": "",
+          "audioSrc": "",
+          "translations": {
+            "de": {
+              "sourceFolder": "Der Matte Funke",
+              "title": "Eintrag 031 — Rückwärts Gelesen",
+              "subtitle": "Vom Ramadan 2026 zurück zu ihrem Geburtstag",
+              "bodyHtml": "<p>Es kam im Ramadan ans Licht, ohne dass er jemals danach gesucht hätte. Stück für Stück tauchten Spuren einer Vergangenheit auf, die sie nie wirklich hinter sich gelassen hatte – so eindeutig, dass selbst das stillste Vertrauen sie nicht länger verdecken konnte.</p><p>Erst dadurch nahm ein scheinbar gewöhnlicher Tag von früher seine wahre Gestalt an. Ohne sein Wissen war sie noch immer mit jemandem aus ihrer Vergangenheit unterwegs gewesen – und war mit einer Lüge zurückgekehrt, die so ruhig wirkte, dass er nicht den geringsten Verdacht schöpfte.</p><p>Geht man noch einen einzigen Tag weiter zurück, erreicht die Zahlenfolge schließlich ihren Ursprung: 031, ihr Geburtstag. Er hatte alles in diesen Tag gelegt – ein Geschenk mit Bedacht ausgesucht, Blumen gebracht, ein Abendessen vorbereitet, allein um ihr das Gefühl zu geben, wirklich geliebt zu werden. Kaum vierundzwanzig Stunden später, noch bevor die Blumen zu welken begannen, ging sie bereits wieder an der Seite von gestern.</p><p>Darum bleibt diese Zahl hier verschlossen. Nicht aus Bitterkeit und nicht, um Buch zu führen – sondern als stille Notiz darüber, wie mühelos Aufrichtigkeit direkt neben Täuschung stehen kann, ohne sie zu erkennen, bis die Zeit die Seiten rückwärts blättert.</p>"
+            }
+          }
+        }
+      ]
     }
   }
 }

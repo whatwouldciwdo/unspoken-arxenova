@@ -58,6 +58,9 @@ const TEXT_SELECTORS = [
   ".case-next-widget__category",
   ".case-next-widget__button span",
   ".case-next-widget__progress-text span",
+  ".cipher-access__eyebrow",
+  ".cipher-access__counter",
+  ".cipher-access__submit",
 ].join(", ");
 
 function queryAnimTargets() {

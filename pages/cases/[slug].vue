@@ -160,6 +160,12 @@
                     </div>
                     <div class="case-folder-sheet__right" data-v-f4477a96>
                       <span class="rich-text case-folder-sheet__desc" data-v-f4477a96 v-html="localizedSheet('descHtml')" />
+                      <CipherVault
+                        v-if="!caseObj.blurred && (caseObj.vaultMeta?.enabled || (caseObj.vault && caseObj.vault.length))"
+                        :slug="caseObj.slug"
+                        :active-count="caseObj.vaultMeta?.activeCount ?? caseObj.vault?.length ?? 0"
+                        :total-slots="caseObj.vaultMeta?.totalSlots ?? caseObj.vaultSlots ?? 7"
+                      />
                     </div>
                   </div>
                   <div class="case-folder-sheet__clip" data-v-f4477a96>
