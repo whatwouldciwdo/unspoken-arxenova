@@ -385,6 +385,9 @@ function addStackChild(type: "content-photo" | "content-note") {
   border-radius: 6px;
   padding: 0.85rem;
   margin-top: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .stack-editor-bar {
   display: flex;
@@ -393,11 +396,14 @@ function addStackChild(type: "content-photo" | "content-note") {
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.4rem;
+  min-width: 0;
 }
 .stack-children {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .sb-preview-row {
   display: flex;
@@ -405,12 +411,16 @@ function addStackChild(type: "content-photo" | "content-note") {
   align-items: flex-start;
   gap: 0.85rem;
   margin-top: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .sb-preview-meta {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.25rem;
+  min-width: 0;
+  flex: 1 1 180px;
 }
 .sb-checkbox {
   display: inline-flex;

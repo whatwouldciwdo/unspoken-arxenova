@@ -733,21 +733,24 @@ onMounted(async () => {
 }
 .admin-grid {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.5rem;
   max-width: 1400px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
 }
 @media (max-width: 860px) {
   .admin-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .folder-list {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 .folder-item {
   display: flex;
@@ -776,6 +779,9 @@ onMounted(async () => {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .editor-head {
   display: flex;
@@ -797,16 +803,22 @@ onMounted(async () => {
 }
 .form-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  min-width: 0;
 }
 .form-row--3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1024px) {
+  .form-row--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 640px) {
   .form-row,
   .form-row--3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .field {
@@ -814,6 +826,7 @@ onMounted(async () => {
   flex-direction: column;
   gap: 0.35rem;
   margin-bottom: 1rem;
+  min-width: 0;
 }
 .field > span {
   font-size: 12px;
@@ -829,6 +842,8 @@ onMounted(async () => {
   font-family: inherit;
   font-size: 13px;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   box-sizing: border-box;
 }
 .admin-textarea {
@@ -839,25 +854,40 @@ onMounted(async () => {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  min-width: 0;
+}
+.color-field .admin-input {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .color-picker {
   width: 44px;
   height: 38px;
+  flex-shrink: 0;
   border: none;
   background: transparent;
   cursor: pointer;
 }
 .upload-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+  min-width: 0;
+}
+.upload-row .admin-input {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 .upload-btn {
   white-space: nowrap;
 }
 .thumb-preview {
-  max-height: 120px;
-  max-width: 220px;
+  width: 160px;
+  height: 110px;
+  max-width: 100%;
+  flex-shrink: 0;
+  display: block;
   object-fit: cover;
   border-radius: 6px;
   margin-top: 0.5rem;
@@ -906,23 +936,32 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 .sb-card {
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   padding: 1rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .sb-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
 .sb-child {
   border-top: 1px dashed rgba(255, 255, 255, 0.12);
   padding-top: 0.75rem;
   margin-top: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .sb-child__type {
   font-size: 11px;
@@ -937,7 +976,7 @@ onMounted(async () => {
 </style>
 
 <style scoped>
-.admin-wrap { background: var(--custom-page-bg, #191919); }
+.admin-wrap { background: var(--custom-page-bg, #191919); width: 100%; max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
 .admin-logo, .admin-title, .editor-head h2 { font-family: "Founders Grotesk", sans-serif; }
 .admin-logo { text-transform: uppercase; letter-spacing: .02em; }
 .edition-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; border-top:1px solid currentColor; padding-top:1rem; }
