@@ -2145,11 +2145,11 @@
       "bottomOffsetMd": "85",
       "bottomOffsetSm": "85",
       "sheet": {
-        "bornLabel": "Born:",
-        "born": "February 20, 1901, Kuressaare, Estonia",
-        "diedLabel": "Died:",
-        "died": "March 17, 1974 (age 73), Pennsylvania Station, New York City, US",
-        "descHtml": "<p>Louis Kahn treated architecture as a problem of order. A building, for him, had a moral anatomy: served spaces (the places we gather, think, learn) and servant spaces (the ducts, stairs, pipes that make it all possible). Out of that split came structure.</p><p>Kahn spoke of materials with ethical clarity: if a brick wanted an arch, it was the architect’s job to listen. And under his hand, it usually became a question: What does space want to be?</p><p>Where Wright made space flow, Kahn made it pause. Geometry, light, and void became instruments of focus. His architecture was deliberate, almost liturgical.</p>",
+        "bornLabel": "Origin:",
+        "born": "2012 (Tinkering) · 2022 (Power Utility)",
+        "diedLabel": "Next Horizon:",
+        "died": "Hamburg, Germany — Cipher [ _ _ _ ]",
+        "descHtml": "<p>He did not enter technology through a prestigious lecture hall or a carefully curated résumé. It began quietly in seventh grade back in 2012—tinkering with laptops, breaking local XAMPP stacks, learning how Apache and PHP spoke to one another simply because building something from nothing felt exhilarating. Years later, he was working behind an espresso bar when a state-owned power-generation utility chose that exact coffee shop as its recruitment venue. He stepped forward, applied, and passed.</p><p>What followed were nearly five years of learning by doing. Beginning as an entry-level IT staff member with only modest familiarity with networking, he steadily absorbed how enterprise systems breathe—eventually leading demanding projects such as migrating the entire office network from Class C to Class A addressing. Once the foundations held, he turned to the company's paper-heavy workflows, rebuilding them into living digital systems and discovering that every project also deepened the trust and camaraderie shared with the people beside him.</p><p>His guiding habit has never changed: he is never fully satisfied with what he already knows. Each solved problem simply reveals the next frontier—one that is now carrying a former coffee-shop barista beyond familiar ground, toward a new beginning in Hamburg.</p>",
         "photo": "https://a.storyblok.com/f/290489675855311/2670x3051/39bc9c7e86/louis-kahn.avif",
         "paperclips": [
           {
@@ -2166,7 +2166,7 @@
       "scrapbook": [
         {
           "id": "e93cb507-2f7b-4531-8fb3-aa61da7d22fb",
-          "name": "salk institute",
+          "name": "from behind the bar",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -2268,15 +2268,22 @@
                 "rotation": "1.00",
                 "transformOrigin": "center"
               },
-              "name": "Salk Institute",
-              "year": "1965",
-              "descHtml": "<p>Two monumental wings of labs, mirrored in form and function, split by a courtyard of sky, water, and silence. Concrete as a vessel for contemplation.</p><p></p>",
-              "bgColor": "#DE96A1",
+              "name": "From Behind the Bar",
+              "year": "2012 – 2022",
+              "descHtml": "<p>Long before an official title ever existed, there was a seventh-grader taking apart XAMPP, Apache, and PHP out of pure curiosity. Years later, while working as a barista, a state-owned power utility held recruitment inside the very coffee shop where he poured coffee. He applied without a technical résumé—and walked out with the beginning of his career.</p>",
+              "bgColor": "#EFE7CF",
               "textColor": "dark",
               "size": "l",
               "mask": "",
               "marks": "",
-              "rotation": "0"
+              "rotation": "0",
+              "translations": {
+                "de": {
+                  "name": "Hinter der Theke",
+                  "year": "2012 – 2022",
+                  "descHtml": "<p>Lange vor jedem offiziellen Titel gab es einen Siebtklässler, der aus reiner Neugier XAMPP, Apache und PHP erkundete. Jahre später, während er als Barista arbeitete, hielt ein staatliches Energieunternehmen ein Auswahlverfahren genau in jenem Café ab, in dem er Kaffee zubereitete. Er bewarb sich ohne technischen Lebenslauf – und ging mit dem Anfang seiner Laufbahn hinaus.</p>"
+                }
+              }
             },
             {
               "id": "3966599f-e094-41ce-8ca9-cdad8151c8a7",
@@ -2303,13 +2310,19 @@
                   "yReversed": false
                 }
               },
-              "title": "The Salk Institute",
-              "caption": "Part 2. Conservation for the Future",
+              "title": "Voice Note I — Before Hamburg",
+              "caption": "Personal recording — to be added",
               "descHtml": "Susan Macdonald, head of Getty Conservation Institute field projects, and Thomas Albright, professor and director of the Salk Institute’s Vision Center Laboratory, discuss the conservation of the Salk Institute and the architecture’s impact on the science performed there",
-              "bgColor": "#79B2EF",
-              "textColor": "dark",
-              "audioSrc": "https://gbbym32af9tcgjfi.public.blob.vercel-storage.com/audio/7ef30141-f14e-5364-a33c-6ae2038cc9ec.mp3",
-              "waveformSrc": ""
+              "bgColor": "#57333E",
+              "textColor": "light",
+              "audioSrc": "",
+              "waveformSrc": "",
+              "translations": {
+                "de": {
+                  "title": "Sprachnotiz I — Vor Hamburg",
+                  "caption": "Persönliche Aufnahme — folgt noch"
+                }
+              }
             },
             {
               "id": "396d5111-249c-4454-ac5b-67db65517916",
@@ -2337,13 +2350,19 @@
                   "yReversed": false
                 }
               },
-              "title": "The Salk Institute",
-              "caption": "Part 1. Founding and Forming",
+              "title": "Voice Note II — From Espresso to Ethernet",
+              "caption": "Personal recording — to be added",
               "descHtml": "Jonathan Salk and Nathaniel Kahn, sons of Jonas Salk and Louis Kahn respectively, discuss their fathers’ relationship to each other and to the Salk Institute.",
-              "bgColor": "#FFDE7A",
+              "bgColor": "#77989C",
               "textColor": "dark",
-              "audioSrc": "https://gbbym32af9tcgjfi.public.blob.vercel-storage.com/audio/b82469ae-0943-5b95-834d-e1b9e5f858b1.mp3",
-              "waveformSrc": ""
+              "audioSrc": "",
+              "waveformSrc": "",
+              "translations": {
+                "de": {
+                  "title": "Sprachnotiz II — Von Espresso zu Ethernet",
+                  "caption": "Persönliche Aufnahme — folgt noch"
+                }
+              }
             },
             {
               "id": "9cb0082d-bab3-4514-bf89-03bf356cfa03",
@@ -2386,7 +2405,7 @@
         },
         {
           "id": "13ff5fbd-5e88-4cda-ba96-9d316138a6c4",
-          "name": "kimbell",
+          "name": "class c to class a",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -2582,15 +2601,22 @@
                     "rotation": "0",
                     "transformOrigin": "center"
                   },
-                  "name": "Kimbell Art Museum",
-                  "year": "1972",
-                  "descHtml": "<p>Barrel vaults diffuse daylight across galleries with surgical precision. The architecture disappears into atmosphere — until you realize it’s doing everything.</p>",
-                  "bgColor": "#8F93F0",
+                  "name": "Class C to Class A",
+                  "year": "Infrastructure & Digitization",
+                  "descHtml": "<p>Starting as an ordinary IT staff member with only modest networking knowledge, he studied the workflow from the ground up until he could execute heavy infrastructure work—including migrating the entire office network from Class C to Class A addressing. From there, he turned his focus to legacy paper processes, replacing stacks of forms with clean digital workflows—and finding unexpected closeness with colleagues through every exchange of ideas along the way.</p>",
+                  "bgColor": "#77989C",
                   "textColor": "dark",
                   "size": "s",
                   "mask": "5",
                   "marks": "",
-                  "rotation": "0"
+                  "rotation": "0",
+                  "translations": {
+                    "de": {
+                      "name": "Von Klasse C zu Klasse A",
+                      "year": "Infrastruktur & Digitalisierung",
+                      "descHtml": "<p>Als einfacher IT-Mitarbeiter mit bescheidenen Netzwerkkenntnissen begann er, die Abläufe von Grund auf zu verstehen, bis er anspruchsvolle Infrastrukturprojekte stemmte – darunter die Migration des gesamten Büronetzwerks von Klasse-C- auf Klasse-A-Adressen. Danach wandte er sich papierbasierten Prozessen zu, ersetzte Aktenberge durch digitale Abläufe – und fand im gemeinsamen Austausch mit den Kollegen eine unerwartete Nähe.</p>"
+                    }
+                  }
                 }
               ],
               "paperclips": [
@@ -2617,7 +2643,7 @@
         },
         {
           "id": "1a9b6374-b65b-4f60-a9b0-c13eb0bda3a6",
-          "name": "ruler",
+          "name": "archive ruler",
           "customClass": "scrapbook-item--ruler",
           "draggable": true,
           "transforms": {
@@ -2652,7 +2678,7 @@
         },
         {
           "id": "4f3242a4-9fdd-4200-8274-11fd2afb85ee",
-          "name": "national assembly",
+          "name": "never satisfied",
           "customClass": "",
           "draggable": false,
           "transforms": {
@@ -2848,15 +2874,22 @@
                     "rotation": "0.00",
                     "transformOrigin": "center"
                   },
-                  "name": "National Assembly Building, Dhaka",
-                  "year": "1982",
-                  "descHtml": "<p>A geometric monolith of voids and mass. Completed posthumously under the supervision of Kahn’s associates, it became one of the most influential civic buildings of the 20th century.</p>",
-                  "bgColor": "#FFDE7A",
-                  "textColor": "dark",
+                  "name": "Never Satisfied",
+                  "year": "Key [ _ _ _ ]",
+                  "descHtml": "<p>One principle has quietly outlasted every obstacle: never growing comfortable with the skills he already possesses. What began in a local coffee shop and matured inside a power plant is now pointing north—toward a new chapter in Hamburg.</p><p>For anyone following the archive's register, the morning his career began fits into three digits: zero before the eighth day, followed by the eighth month of the year. Carry it down to the bottom of the stack.</p>",
+                  "bgColor": "#57333E",
+                  "textColor": "light",
                   "size": "m",
                   "mask": "",
                   "marks": "3",
-                  "rotation": "0"
+                  "rotation": "0",
+                  "translations": {
+                    "de": {
+                      "name": "Nie Zufrieden",
+                      "year": "Schlüssel [ _ _ _ ]",
+                      "descHtml": "<p>Ein Grundsatz hat jedes Hindernis still überdauert: sich niemals mit den Fähigkeiten zufriedenzugeben, die man bereits besitzt. Was in einem lokalen Café begann und in einem Kraftwerk reifte, weist nun nach Norden – auf ein neues Kapitel in Hamburg.</p><p>Für jene, die das Register dieses Archivs verfolgen, passt der Morgen, an dem seine Laufbahn begann, in drei Ziffern: eine Null vor dem achten Tag, gefolgt vom achten Monat des Jahres. Nimm sie mit bis ganz nach unten im Stapel.</p>"
+                    }
+                  }
                 }
               ],
               "paperclips": [
@@ -2884,9 +2917,17 @@
       ],
       "translations": {
         "de": {
-          "name": "Aus dem Nichts"
+          "name": "Aus dem Nichts",
+          "sheet": {
+            "bornLabel": "Ursprung:",
+            "born": "2012 (Anfänge) · 2022 (Kraftwerk)",
+            "diedLabel": "Nächstes Kapitel:",
+            "died": "Hamburg, Deutschland — Chiffre [ _ _ _ ]",
+            "descHtml": "<p>Er gelangte nicht über einen renommierten Hörsaal oder einen makellosen Lebenslauf in die Welt der Technologie. Es begann leise im Jahr 2012 in der siebten Klasse – mit Tüfteln an Laptops, ersten XAMPP-Installationen und der schlichten Neugier, wie Apache und PHP miteinander sprechen. Jahre später stand er als Barista hinter einer Kaffeetheke, als ein staatliches Energieunternehmen ausgerechnet jenes Café als Ort für ein Auswahlverfahren wählte. Er trat vor, bewarb sich – und bestand.</p><p>Es folgten beinahe fünf Jahre des Lernens aus der Praxis. Als einfacher IT-Mitarbeiter mit zunächst bescheidenen Netzwerkkenntnissen verstand er Schritt für Schritt, wie komplexe Systeme arbeiten – bis er anspruchsvolle Projekte wie die vollständige Migration des Büronetzwerks von Klasse-C- auf Klasse-A-Adressen umsetzte. Als das Fundament stand, wandte er sich den papierlastigen Arbeitsabläufen zu, überführte sie in digitale Systeme und erlebte dabei, wie jedes gemeinsame Projekt auch den Austausch und die Verbundenheit mit den Kollegen vertiefte.</p><p>Sein innerer Maßstab ist derselbe geblieben: Er gibt sich nie ganz mit dem zufrieden, was er bereits kann. Jedes gelöste Problem öffnet nur den Blick auf die nächste Aufgabe – eine Bewegung, die einen ehemaligen Barista nun über vertrautes Terrain hinaus zu einem neuen Kapitel nach Hamburg trägt.</p>"
+          }
         }
-      }
+      },
+      "blurred": false
     },
     "the-ones-who-stay": {
       "slug": "the-ones-who-stay",
@@ -4965,7 +5006,7 @@
         "bornLabel": "Index:",
         "born": "Bottom of the Stack",
         "diedLabel": "Active Keys:",
-        "died": "01 / 07",
+        "died": "02 / 07",
         "descHtml": "<p>Not everything kept quiet is meant to stay hidden forever. Some memories are simply too personal to leave sitting in plain view without context—so this folder places a thin, deliberate door between casual scrolling and the moments that actually cost something to write down.</p><p>Across the other folders in this archive lie small markers: a number counted in silence, a detail easily missed on a first pass. Most visitors will move straight past them, and that is entirely fine. Nothing here asks to be solved by everyone.</p><p>For anyone who noticed a sequence above and carried it down to the bottom of the stack, the verification line below is where it belongs. What opens is not a spectacle—only the plain record behind the pages.</p>",
         "photo": "https://a.storyblok.com/f/290489675855311/2670x3051/92172e41d8/louis-sullivan.avif",
         "paperclips": [
@@ -5404,9 +5445,9 @@
                   "yReversed": false
                 }
               },
-              "name": "First Entry on Record",
-              "year": "Ref. 01",
-              "descHtml": "<p>Only one sequence is currently active in the index, carried down from the chapter where the spark went dim. As the remaining folders are finished and unsealed, the rest of the register will quietly fill in.</p>",
+              "name": "Entries on Record",
+              "year": "Ref. 01–02",
+              "descHtml": "<p>Two sequences are currently active in the register—one carried down from the chapter where the spark went dim, another from the morning a barista walked into a power plant. As the remaining folders are finished and unsealed, the rest of the index will quietly fill in.</p>",
               "bgColor": "#57333E",
               "textColor": "light",
               "size": "l",
@@ -5415,9 +5456,9 @@
               "rotation": "0",
               "translations": {
                 "de": {
-                  "name": "Erster Eintrag im Register",
-                  "year": "Ref. 01",
-                  "descHtml": "<p>Derzeit ist nur eine einzige Folge im Verzeichnis aktiv, mitgebracht aus dem Kapitel, in dem der Funke verblasste. Sobald die übrigen Akten fertiggestellt und entsiegelt sind, füllt sich der Rest des Registers nach und nach.</p>"
+                  "name": "Einträge im Register",
+                  "year": "Ref. 01–02",
+                  "descHtml": "<p>Derzeit sind zwei Folgen im Verzeichnis aktiv – eine aus dem Kapitel, in dem der Funke verblasste, und eine weitere von jenem Morgen, an dem ein Barista ein Kraftwerk betrat. Sobald die übrigen Akten fertiggestellt und entsiegelt sind, füllt sich der Rest des Registers nach und nach.</p>"
                 }
               }
             },
@@ -5460,7 +5501,7 @@
             "bornLabel": "Verzeichnis:",
             "born": "Ganz unten im Stapel",
             "diedLabel": "Aktive Schlüssel:",
-            "died": "01 / 07",
+            "died": "02 / 07",
             "descHtml": "<p>Nicht alles, was verschwiegen wird, soll für immer verborgen bleiben. Manche Erinnerungen sind schlicht zu persönlich, um ohne Zusammenhang offen dazuliegen – darum setzt diese Akte eine dünne, bewusste Tür zwischen flüchtiges Durchblättern und jene Momente, die tatsächlich Kraft kosteten, um aufgeschrieben zu werden.</p><p>In den übrigen Akten dieses Archivs liegen kleine Hinweise verstreut: eine leise gezählte Ziffer, ein Detail, das beim ersten Lesen leicht übersehen wird. Die meisten werden einfach daran vorbeigehen, und das ist völlig in Ordnung. Nichts hier verlangt, von jedem gelöst zu werden.</p><p>Wer jedoch weiter oben eine Zahlenfolge bemerkt und bis ganz nach unten mitgebracht hat, findet unterhalb dieser Zeilen die passende Stelle dafür. Was sich öffnet, ist kein Schauspiel – sondern schlicht die ungeschminkte Aufzeichnung hinter den Seiten.</p>"
           }
         }
@@ -5484,6 +5525,25 @@
               "title": "Eintrag 031 — Rückwärts Gelesen",
               "subtitle": "Vom Ramadan 2026 zurück zu ihrem Geburtstag",
               "bodyHtml": "<p>Es kam im Ramadan ans Licht, ohne dass er jemals danach gesucht hätte. Stück für Stück tauchten Spuren einer Vergangenheit auf, die sie nie wirklich hinter sich gelassen hatte – so eindeutig, dass selbst das stillste Vertrauen sie nicht länger verdecken konnte.</p><p>Erst dadurch nahm ein scheinbar gewöhnlicher Tag von früher seine wahre Gestalt an. Ohne sein Wissen war sie noch immer mit jemandem aus ihrer Vergangenheit unterwegs gewesen – und war mit einer Lüge zurückgekehrt, die so ruhig wirkte, dass er nicht den geringsten Verdacht schöpfte.</p><p>Geht man noch einen einzigen Tag weiter zurück, erreicht die Zahlenfolge schließlich ihren Ursprung: 031, ihr Geburtstag. Er hatte alles in diesen Tag gelegt – ein Geschenk mit Bedacht ausgesucht, Blumen gebracht, ein Abendessen vorbereitet, allein um ihr das Gefühl zu geben, wirklich geliebt zu werden. Kaum vierundzwanzig Stunden später, noch bevor die Blumen zu welken begannen, ging sie bereits wieder an der Seite von gestern.</p><p>Darum bleibt diese Zahl hier verschlossen. Nicht aus Bitterkeit und nicht, um Buch zu führen – sondern als stille Notiz darüber, wie mühelos Aufrichtigkeit direkt neben Täuschung stehen kann, ohne sie zu erkennen, bis die Zeit die Seiten rückwärts blättert.</p>"
+            }
+          }
+        },
+        {
+          "id": "vault-088",
+          "code": "088",
+          "refLabel": "REF. 088",
+          "sourceFolder": "Built From Zero",
+          "title": "Entry 088 — Credit Borrowed, Skill Kept",
+          "subtitle": "August 8, 2022 — What never appeared on the CV",
+          "bodyHtml": "<p>August 8, 2022—the eighth day of the eighth month—was the morning he stepped into a state-owned power utility without a university degree in technology and without a single line of prior IT experience on his CV. In those early months, skepticism was easy to sense: to some, a high-school diploma was reason enough to underestimate what he could build.</p><p>There was also an early lesson that stung more quietly. One of his first genuine innovations—built during his earliest stretch as a newcomer—was taken and presented under a superior's name. He had neither the seniority nor the leverage to argue over credit, so he absorbed the silence and returned to his screen.</p><p>Looking back nearly five years later, he holds no bitterness over it. A signature on a proposal can be borrowed, but the understanding required to build a system from zero cannot be taken away. Those overlooked beginnings forged the habits, the friendships across every project, and the quiet resilience now carrying him from a local coffee shop all the way to Hamburg.</p>",
+          "image": "",
+          "audioSrc": "",
+          "translations": {
+            "de": {
+              "sourceFolder": "Aus dem Nichts",
+              "title": "Eintrag 088 — Geliehene Lorbeeren, Bleibendes Können",
+              "subtitle": "8. August 2022 — Was nie im Lebenslauf stand",
+              "bodyHtml": "<p>Der 8. August 2022 – der achte Tag des achten Monats – war der Morgen, an dem er ein staatliches Energieunternehmen betrat, ohne Informatikstudium und ohne eine einzige Zeile früherer IT-Erfahrung im Lebenslauf. In jenen ersten Monaten war die Skepsis deutlich spürbar: Für manche reichte ein bloßer Schulabschluss aus, um zu unterschätzen, wozu er fähig war.</p><p>Hinzu kam eine frühe Erfahrung, die leiser schmerzte. Eine seiner ersten eigenen Innovationen – entstanden ganz am Anfang, als er noch der Neue war – wurde von einem Vorgesetzten übernommen und unter fremdem Namen weitergetragen. Ihm fehlten damals Rang und Rückhalt, um über Urheberschaft zu streiten; also nahm er es still hin und kehrte an seinen Bildschirm zurück.</p><p>Beinahe fünf Jahre später blickt er ohne Verbitterung darauf zurück. Eine Unterschrift auf einem Konzept lässt sich leihen, doch das Verständnis, ein System aus dem Nichts zu erschaffen, kann niemand wegnehmen. Gerade jene übersehenen Anfänge formten die Disziplin, die gewachsene Nähe zu den Kollegen in jedem Projekt und die stille Beständigkeit, die ihn nun von einem kleinen Café bis nach Hamburg trägt.</p>"
             }
           }
         }

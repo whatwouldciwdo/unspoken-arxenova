@@ -26,18 +26,18 @@ Tracker progres penulisan, isi folder, palet warna, dan peta teka-teki (*cipher*
 
 ## 2. Ringkasan Status 8 Folder (`Cases`)
 
-**Progres:** `2 / 8` folder selesai
+**Progres:** `3 / 8` folder selesai
 
 | # | Grup | Folder (EN / DE) | Slug URL | Warna | Slot Media | Cipher / Kode | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | 1. The Unspoken & Midnight Notes | **After Midnight** / *Nach Mitternacht* | `/cases/after-midnight` | `#77989C` (teks hitam) | 3 notes · 6 foto · 1 video | *Belum ditentukan* | `[ ]` Blur / Draft |
 | 2 | 1. The Unspoken & Midnight Notes | **Unmailed Letters** / *Ungesendete Briefe* | `/cases/unmailed-letters` | `#57333E` (teks putih) | 4 notes · 10 foto · 1 PDF · 1 film reel | *Belum ditentukan* | `[ ]` Blur / Draft |
 | 3 | 2. Lost Sparks & Quiet Scars | **The Dimmed Spark** / *Der Matte Funke* | `/cases/the-dimmed-spark` | `#906455` (teks putih) | 4 notes · 8 foto · 1 video | **`031`** | `[x]` **Selesai (Live)** |
-| 4 | 3. Craft, Love & Rekindled Light | **Built From Zero** / *Aus dem Nichts* | `/cases/built-from-zero` | `#D3BB95` (teks hitam) | 3 notes · 11 foto · 2 audio | *Belum ditentukan* | `[ ]` Blur / Draft |
+| 4 | 3. Craft, Love & Rekindled Light | **Built From Zero** / *Aus dem Nichts* | `/cases/built-from-zero` | `#D3BB95` (teks hitam) | 3 notes · 11 foto · 2 audio | **`088`** | `[x]` **Selesai (Live)** |
 | 5 | 3. Craft, Love & Rekindled Light | **The Ones Who Stay** / *Die, Die Bleiben* | `/cases/the-ones-who-stay` | `#EFE7CF` (teks hitam) | 3 notes · 10 foto · 1 video | *Belum ditentukan* | `[ ]` Blur / Draft |
 | 6 | 3. Craft, Love & Rekindled Light | **Trials & Lessons** / *Prüfungen & Lehren* | `/cases/trials-and-lessons` | `#77989C` (teks hitam) | 4 notes · 13 foto · 1 video | *Belum ditentukan* | `[ ]` Blur / Draft |
 | 7 | 4. Fragments & Hidden Ciphers | **Small Polaroids** / *Kleine Momente* | `/cases/small-polaroids` | `#57333E` (teks putih) | 3 notes · 11 foto | *Belum ditentukan* | `[ ]` Blur / Draft |
-| 8 | 4. Fragments & Hidden Ciphers | **The Cipher** / *Die Chiffre* | `/cases/the-cipher` | `#EFE7CF` (teks hitam) | 3 notes · 8 foto · 1 PDF · **Vault (`031`)** | *Muara semua kode* | `[x]` **Selesai (Live)** |
+| 8 | 4. Fragments & Hidden Ciphers | **The Cipher** / *Die Chiffre* | `/cases/the-cipher` | `#EFE7CF` (teks hitam) | 3 notes · 8 foto · 1 PDF · **Vault (`031`, `088`)** | *Muara semua kode* | `[x]` **Selesai (Live)** |
 
 ---
 
@@ -94,14 +94,19 @@ Tracker progres penulisan, isi folder, palet warna, dan peta teka-teki (*cipher*
 ### Grup 3 — *Craft, Love & Rekindled Light* / *Schaffen, Liebe & Neues Licht*
 
 #### 4. `Built From Zero` (*Aus dem Nichts*) — `/cases/built-from-zero`
-- **Status:** `[ ]` Belum dibangun *(Blur ON)*
-- **Tema Rencana:** Kesenangan mencipta, membangun sistem, kerja & inovasi digitalisasi (*Arxenova-Social*, proyek kreatif).
-- **Checklist Slot:**
-  - [ ] Story Sheet (EN & DE + foto sampul)
-  - [ ] 3 Sticky Notes (EN & DE)
-  - [ ] 11 Foto + caption Lightbox
-  - [ ] 2 Audio / Voice Note (rekaman suara atau ambient kerja)
-  - [ ] Sisipan teka-teki / kode (opsional)
+- **Status:** `[x]` **Selesai & Live** *(Blur OFF — foto & 2 audio pribadi bisa diupload menyusul lewat `/admin`)*
+- **Tema:** Perjalanan otodidak dari SMP kelas 1 (2012 — laptop, XAMPP, Apache, PHP) → bekerja sebagai barista → rekrutmen BUMN pembangkit listrik di coffee shop tempatnya bekerja → mulai berkarier IT pada 8 Agustus 2022 → migrasi IP Class C ke Class A & digitalisasi proses bisnis dari kertas → tidak pernah puas belajar → bersiap melangkah ke Hamburg, Jerman.
+- **Story Sheet:**
+  - `Origin:` / `Ursprung:` → `2012 (Tinkering) · 2022 (Power Utility)` / `2012 (Anfänge) · 2022 (Kraftwerk)`
+  - `Next Horizon:` / `Nächstes Kapitel:` → `Hamburg, Germany — Cipher [ _ _ _ ]` / `Hamburg, Deutschland — Chiffre [ _ _ _ ]`
+  - Esai 3 paragraf C1 (EN & DE, sudut pandang ke-3)
+- **3 Sticky Notes (EN & DE):**
+  1. `From Behind the Bar` / *Hinter der Theke* (`2012 – 2022`) — kertas `#EFE7CF` (teks hitam)
+  2. `Class C to Class A` / *Von Klasse C zu Klasse A* (`Infrastructure & Digitization` / *Infrastruktur & Digitalisierung*) — kertas `#77989C` (teks hitam)
+  3. `Never Satisfied` / *Nie Zufrieden* (`Key [ _ _ _ ]` / *Schlüssel [ _ _ _ ]*) — kertas `#57333E` (teks putih) — **memuat teka-teki `088`**
+- **2 Audio / Voice Note Slots:** Dipertahankan dengan label rapi (`Voice Note I — Before Hamburg` & `Voice Note II — From Espresso to Ethernet`, audio siap diupload di `/admin`).
+- **Kunci Teka-Teki (`088`):**
+  - `08` (hari ke-8) + `8` (bulan ke-8, Agustus 2022) → **`088`** — membuka `Entry 088 — Credit Borrowed, Skill Kept` di **`The Cipher`** (tentang diremehkan karena lulusan SMA tanpa CV IT & karya inovasi awal yang diambil atasan, namun ilmu yang dimiliki tetap membawanya melangkah ke Hamburg).
 
 #### 5. `The Ones Who Stay` (*Die, Die Bleiben*) — `/cases/the-ones-who-stay`
 - **Status:** `[ ]` Belum dibangun *(Blur ON)*
@@ -141,15 +146,15 @@ Tracker progres penulisan, isi folder, palet warna, dan peta teka-teki (*cipher*
 - **Tema:** Ruang kunci / titik temu seluruh teka-teki di arsip — filosofis tenang, tidak berlebihan, menyatu langsung dengan lembar A4 Story Sheet lewat **Archive Access Verification Form** + modal *Declassified Dossier*.
 - **Story Sheet:**
   - `Index:` / `Verzeichnis:` → `Bottom of the Stack` / `Ganz unten im Stapel`
-  - `Active Keys:` / `Aktive Schlüssel:` → `01 / 07`
+  - `Active Keys:` / `Aktive Schlüssel:` → `02 / 07`
   - Esai 3 paragraf C1 (EN & DE, sudut pandang ke-3) + form verifikasi sandi langsung di bawah paragraf ke-3.
 - **3 Sticky Notes (EN & DE):**
   1. `Why Keep a Lock` / *Warum ein Schloss* (`Note I`) — kertas `#D3BB95` (teks hitam)
   2. `How the Sequences Work` / *Wie die Folgen Entstehen* (`Note II`) — kertas `#77989C` (teks hitam)
-  3. `First Entry on Record` / *Erster Eintrag im Register* (`Ref. 01`) — kertas `#57333E` (teks putih)
-- **Vault Aktif (`031` — Alur Mundur, EN & DE, sudut pandang ke-3):**
-  - `Entry 031 — Reading Backwards` / *Eintrag 031 — Rückwärts Gelesen* (`From Ramadan 2026 back to her birthday`)
-  - Alur mundur: bukti masa lalu terungkap sendiri di Ramadan → menengok ke belakang ke hari setelah ulang tahun saat ia diam-diam masih jalan bersama kekasih lamanya → berakhir di hari lahirnya (`031`) ketika semua usaha tulus (kado, bunga, makan malam) baru saja diberikan.
+  3. `Entries on Record` / *Einträge im Register* (`Ref. 01–02`) — kertas `#57333E` (teks putih)
+- **Vault Aktif (`031` & `088`, EN & DE, sudut pandang ke-3):**
+  - **`031`** — `Entry 031 — Reading Backwards` / *Eintrag 031 — Rückwärts Gelesen* *(alur mundur Ramadan → hari berikutnya → hari lahir `031`)*
+  - **`088`** — `Entry 088 — Credit Borrowed, Skill Kept` / *Eintrag 088 — Geliehene Lorbeeren, Bleibendes Können* *(8 Agustus 2022 — lulusan SMA tanpa CV IT, inovasi awal diambil atasan, namun kemampuan yang dibangun membawanya ke Hamburg)*
   - Slot foto & audio opsional tersedia di `/admin` → **Cipher Vault (Secret Codes)**.
 - **Media:** Slot PDF dipertahankan (siap diganti lewat `/admin`), foto-foto scrapbook dapat diganti/dihapus menyusul lewat `/admin`.
 
@@ -160,6 +165,7 @@ Tracker progres penulisan, isi folder, palet warna, dan peta teka-teki (*cipher*
 | Kode | Asal Folder | Cara Memecahkan | Isi Vault (`The Cipher`) |
 |---|---|---|---|
 | **`031`** | `The Dimmed Spark` (Note 4: *A Man's Arithmetic*) | `0` (zero desire to leave) · `3` (third hour before dawn) · `1` (one shadow from her past) | **`Entry 031 — Reading Backwards`** *(alur mundur Ramadan → hari berikutnya → ulang tahun `031`)* |
+| **`088`** | `Built From Zero` (Note 3: *Never Satisfied*) | `0` + `8` (eighth day) + `8` (eighth month — 8 Agustus 2022) | **`Entry 088 — Credit Borrowed, Skill Kept`** *(diremehkan karena lulusan SMA, inovasi diambil atasan, ilmu yang bertahan sampai Hamburg)* |
 | *(Menyusul)* | Folder berikutnya | — | Tambah via `/admin` → `The Cipher` → `Cipher Vault` |
 
 ---
