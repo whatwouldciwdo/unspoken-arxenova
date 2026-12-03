@@ -610,112 +610,73 @@
   }
 }
 
-/* Blurred / In-progress dossier mode (content only; titles stay sharp) */
-.is-blurred-dossier {
-  filter: blur(22px);
-  opacity: 0.68;
-  pointer-events: none !important;
-  user-select: none !important;
-}
-.case-folder-scrapbook.is-blurred-dossier {
-  max-height: 16rem;
-  overflow: hidden;
-  margin-bottom: 4rem !important;
-}
-.case-sealed-overlay {
-  position: absolute;
-  top: clamp(5rem, 15vh, 12rem);
-  left: 0;
-  right: 0;
-  z-index: 45;
-  display: flex;
-  justify-content: center;
-  padding: 0 1.25rem;
-  pointer-events: none;
-}
-.case-sealed-card {
-  pointer-events: auto;
-  width: 100%;
-  max-width: 36rem;
-  background: rgba(24, 21, 20, 0.92);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(239, 231, 207, 0.22);
-  border-radius: 10px;
-  padding: 2.35rem 2.1rem;
-  color: #efe7cf;
-  text-align: center;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
-}
-.case-sealed-eyebrow {
-  font-family: "Founders Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #d3bb95;
-  margin: 0 0 0.65rem;
-}
-.case-sealed-title {
-  font-family: "Founders Grotesk", sans-serif;
-  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #fdfaf7;
-  margin: 0 0 1rem;
-}
-.case-sealed-desc {
-  font-family: Signifier, serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(239, 231, 207, 0.84);
-  margin: 0 0 1.65rem;
-}
-.case-sealed-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-}
-.case-sealed-btn {
+/* Modern lock/unlock status icon on folder tabs */
+.tag__label {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.65rem 1.35rem;
-  border-radius: 6px;
-  font-family: "Founders Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #efe7cf;
-  border: 1px solid rgba(239, 231, 207, 0.28);
-  background: transparent;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  gap: 0.38em;
 }
-.case-sealed-btn:hover {
-  background: rgba(239, 231, 207, 0.12);
+.tag__lock {
+  width: 0.72em;
+  height: 0.72em;
+  flex-shrink: 0;
+  transform: translateY(-0.04em);
+  transition: opacity 0.2s ease;
 }
-.case-sealed-btn--primary {
-  background: #efe7cf;
-  color: #191919;
-  border-color: #efe7cf;
-  font-weight: 700;
+.tag__lock.is-locked {
+  opacity: 0.68;
 }
-.case-sealed-btn--primary:hover {
-  background: #d3bb95;
-  border-color: #d3bb95;
-  color: #191919;
+.tag__lock.is-unlocked {
+  opacity: 0.92;
 }
-@media only screen and (max-width: 640px) {
-  .case-sealed-overlay {
-    top: 4.5rem;
+
+/* Mobile fit for 3-tab rows (keeps .tag__start, .tag__end & .tag__side-dummy 100% aligned) */
+@media only screen and (max-width: 768px) {
+  .tag.is-compact-row[data-v-62db4139] {
+    font-size: clamp(11.5px, 2.25vw, 15px);
+    margin-left: -0.25rem;
+    margin-right: -0.75rem;
   }
-  .case-sealed-card {
-    padding: 1.65rem 1.25rem;
+  .tag.is-compact-row .tag__start[data-v-62db4139],
+  .tag.is-compact-row .tag__end[data-v-62db4139],
+  .tag.is-compact-row .tag__side-dummy[data-v-94de6103] {
+    width: 2.15rem;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .tag[data-v-62db4139] {
+    font-size: clamp(12.5px, 3.5vw, 14.5px);
+  }
+  .tag .tag__start[data-v-62db4139],
+  .tag .tag__end[data-v-62db4139],
+  .tag .tag__side-dummy[data-v-94de6103] {
+    width: 2.55rem;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .tag.is-compact-row[data-v-62db4139] {
+    font-size: clamp(9.5px, 2.75vw, 12px);
+    margin-left: -0.25rem;
+    margin-right: -0.55rem;
+  }
+  .tag.is-compact-row .tag__middle span[data-v-62db4139] {
+    margin-inline: -0.55rem;
+  }
+  .tag.is-compact-row .tag__start[data-v-62db4139],
+  .tag.is-compact-row .tag__end[data-v-62db4139],
+  .tag.is-compact-row .tag__side-dummy[data-v-94de6103] {
+    width: 1.5rem;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .tag.is-compact-row .tag__label {
+    gap: 0.25em;
+  }
+  .tag.is-compact-row .tag__lock {
+    width: 0.78em;
+    height: 0.78em;
   }
 }

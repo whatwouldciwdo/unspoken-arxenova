@@ -78,6 +78,9 @@
                       :text-color="getTextColorForBg(tabCase.color, tabCase.theme)"
                       :bg-color="tabCase.color"
                       :visible="slotIdx === tabIdx"
+                      :show-lock="true"
+                      :locked="Boolean(slotCase.blurred)"
+                      :compact="groupCases.length >= 3"
                       data-v-1d270748
                     />
                   </a>

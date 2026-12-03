@@ -113,6 +113,9 @@
                   :text-color="c.textColor"
                   :bg-color="c.color"
                   :visible="tIdx === pIdx"
+                  :show-lock="true"
+                  :locked="Boolean(tabCase.blurred)"
+                  :compact="group.cases.length >= 3"
                   data-v-4f4c0f3b
                 />
               </div>

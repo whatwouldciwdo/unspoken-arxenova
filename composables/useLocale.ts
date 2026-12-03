@@ -35,7 +35,7 @@ const TEXT_SELECTORS = [
   ".section-hero__desc",
   ".stack-cover__category span",
   ".stack-cover__desc",
-  ".tag.is-visible .tag__middle span",
+  ".tag.is-visible .tag__text",
   ".the-footer__signature p",
   ".page-about__title",
   ".page-about__desc p",
